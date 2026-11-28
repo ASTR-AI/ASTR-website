@@ -75,7 +75,8 @@ test('solutions.html links to all three domain hubs with Glisse Liquid Glass pil
 
   // Verify Glisse Liquid Glass bento cards are present in the pillar showcase
   assert.ok(
-    mainHtml.includes('glisse-glass') && mainHtml.includes('glisse-glass-sheen'),
+    mainHtml.includes('glisse-glass') &&
+      mainHtml.includes('glisse-glass-sheen'),
     'solutions.html pillar cards must use Glisse Liquid Glass classes (glisse-glass and glisse-glass-sheen)'
   );
 
