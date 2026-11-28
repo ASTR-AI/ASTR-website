@@ -41,25 +41,10 @@ class AstrNavbar extends HTMLElement {
             aria-haspopup="true"
             aria-expanded="false"
             aria-controls="solutionsMegaMenu"
-            class="nav-top-link max-[768px]:hidden inline-flex items-center gap-1.5 text-[0.875rem] font-lora font-medium text-white/70 transition-all duration-200 relative py-[8px] px-[16px] rounded-[24px] border border-transparent hover:text-white hover:text-shadow-glow focus-visible:ring-2 focus-visible:ring-gold/50 outline-none z-10 cursor-pointer"
+            class="nav-top-link max-[768px]:hidden inline-flex items-center text-[0.875rem] font-lora font-medium text-white/70 transition-all duration-200 relative py-[8px] px-[16px] rounded-[24px] border border-transparent hover:text-white hover:text-shadow-glow focus-visible:ring-2 focus-visible:ring-gold/50 outline-none z-10 cursor-pointer"
             href="solutions.html"
           >
             <span>Solutions</span>
-            <svg
-              class="w-3.5 h-3.5 opacity-60 transition-transform duration-150"
-              id="solutionsChevron"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              aria-hidden="true"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M6 9l6 6 6-6"
-              />
-            </svg>
           </a>
           <div
             class="hidden max-[768px]:flex flex-col items-center w-full max-w-[320px] z-10"
@@ -153,206 +138,144 @@ class AstrNavbar extends HTMLElement {
           <span></span>
         </button>
 
-        <!-- Glisse Liquid Glass Desktop Mega-Menu -->
+        <!-- Glisse Liquid Glass Desktop Mega-Menu (Frosted Minimalist) -->
         <div
           id="solutionsMegaMenu"
           role="region"
           aria-label="Solutions navigation"
-          class="glisse-glass glisse-mega-menu max-[768px]:hidden absolute top-[calc(100%+12px)] left-1/2 w-[min(92vw,960px)] rounded-[28px] z-[999] before:content-[''] before:absolute before:-top-4 before:inset-x-0 before:h-4"
+          class="glisse-glass glisse-mega-menu max-[768px]:hidden absolute top-[calc(100%+12px)] left-1/2 w-[min(92vw,780px)] rounded-[24px] z-[999] before:content-[''] before:absolute before:-top-4 before:inset-x-0 before:h-4 shadow-[0_24px_64px_-12px_rgba(0,0,0,0.85)]"
         >
           <div
-            class="glisse-glass-sheen absolute inset-x-0 top-0 h-24 rounded-t-[28px] pointer-events-none"
+            class="glisse-glass-sheen absolute inset-x-0 top-0 h-20 rounded-t-[24px] pointer-events-none"
           ></div>
           <div class="relative z-10 p-6 md:p-7">
-            <div class="grid grid-cols-3 gap-5">
+            <div class="grid grid-cols-3 gap-6">
               <!-- Column 1: Hardware & Infrastructure -->
-              <div data-menu-col="hardware" class="space-y-3">
-                <div class="px-2 pb-2 border-b border-white/10">
+              <div data-menu-col="hardware" class="flex flex-col">
+                <div class="pb-2 mb-2 border-b border-white/10">
                   <span
-                    class="font-mono text-[0.65rem] tracking-[2px] text-gold uppercase block"
+                    class="font-mono text-[0.65rem] tracking-[2px] text-gold uppercase block font-semibold"
                     >HARDWARE // 01</span
                   >
                 </div>
-                <div class="space-y-2">
+                <nav class="flex flex-col space-y-1">
                   <a
                     href="hardware.html#compute"
-                    class="glisse-glass-card block rounded-xl p-3 group focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
+                    class="group flex items-center justify-between text-[0.875rem] font-lora text-white/80 hover:text-white transition-all py-1.5 px-2 rounded-lg hover:bg-white/[0.04] focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
                   >
-                    <div
-                      class="text-[0.875rem] font-medium text-white group-hover:text-gold transition-colors"
-                    >
-                      GPU Clusters &amp; AI Compute
-                    </div>
-                    <div class="text-[0.75rem] text-white/55 mt-0.5 leading-snug">
-                      Multi-node GPU servers for training &amp; simulation.
-                    </div>
+                    <span class="group-hover:text-gold transition-colors font-medium">GPU Clusters &amp; AI Compute</span>
+                    <span class="text-[0.7rem] text-white/30 group-hover:text-gold opacity-0 group-hover:opacity-100 transition-all transform group-hover:translate-x-0.5">↗</span>
                   </a>
                   <a
                     href="hardware.html#compute"
-                    class="glisse-glass-card block rounded-xl p-3 group focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
+                    class="group flex items-center justify-between text-[0.875rem] font-lora text-white/80 hover:text-white transition-all py-1.5 px-2 rounded-lg hover:bg-white/[0.04] focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
                   >
-                    <div
-                      class="text-[0.875rem] font-medium text-white group-hover:text-gold transition-colors"
-                    >
-                      Workstations &amp; Desktops
-                    </div>
-                    <div class="text-[0.75rem] text-white/55 mt-0.5 leading-snug">
-                      High-throughput engineering rigs &amp; business fleets.
-                    </div>
+                    <span class="group-hover:text-gold transition-colors font-medium">Workstations &amp; Desktops</span>
+                    <span class="text-[0.7rem] text-white/30 group-hover:text-gold opacity-0 group-hover:opacity-100 transition-all transform group-hover:translate-x-0.5">↗</span>
                   </a>
                   <a
                     href="hardware.html#networking-surveillance"
-                    class="glisse-glass-card block rounded-xl p-3 group focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
+                    class="group flex items-center justify-between text-[0.875rem] font-lora text-white/80 hover:text-white transition-all py-1.5 px-2 rounded-lg hover:bg-white/[0.04] focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
                   >
-                    <div
-                      class="text-[0.875rem] font-medium text-white group-hover:text-gold transition-colors"
-                    >
-                      Networking &amp; Surveillance
-                    </div>
-                    <div class="text-[0.75rem] text-white/55 mt-0.5 leading-snug">
-                      CCTV infrastructure, structured cabling &amp; AI security.
-                    </div>
+                    <span class="group-hover:text-gold transition-colors font-medium">Networking &amp; CCTV</span>
+                    <span class="text-[0.7rem] text-white/30 group-hover:text-gold opacity-0 group-hover:opacity-100 transition-all transform group-hover:translate-x-0.5">↗</span>
                   </a>
                   <a
                     href="hardware.html#turnkey-labs"
-                    class="glisse-glass-card block rounded-xl p-3 group focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
+                    class="group flex items-center justify-between text-[0.875rem] font-lora text-white/80 hover:text-white transition-all py-1.5 px-2 rounded-lg hover:bg-white/[0.04] focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
                   >
-                    <div
-                      class="text-[0.875rem] font-medium text-white group-hover:text-gold transition-colors"
-                    >
-                      AV, Displays &amp; Turnkey Labs
-                    </div>
-                    <div class="text-[0.75rem] text-white/55 mt-0.5 leading-snug">
-                      Interactive panels, video walls, kiosks &amp; smart
-                      classrooms.
-                    </div>
+                    <span class="group-hover:text-gold transition-colors font-medium">AV, Displays &amp; Labs</span>
+                    <span class="text-[0.7rem] text-white/30 group-hover:text-gold opacity-0 group-hover:opacity-100 transition-all transform group-hover:translate-x-0.5">↗</span>
                   </a>
-                </div>
+                </nav>
               </div>
 
               <!-- Column 2: Software & Platforms -->
-              <div data-menu-col="software" class="space-y-3">
-                <div class="px-2 pb-2 border-b border-white/10">
+              <div data-menu-col="software" class="flex flex-col">
+                <div class="pb-2 mb-2 border-b border-white/10">
                   <span
-                    class="font-mono text-[0.65rem] tracking-[2px] text-gold uppercase block"
+                    class="font-mono text-[0.65rem] tracking-[2px] text-gold uppercase block font-semibold"
                     >SOFTWARE // 02</span
                   >
                 </div>
-                <div class="space-y-2">
+                <nav class="flex flex-col space-y-1">
                   <a
                     href="velocity.html"
-                    class="glisse-glass-card block rounded-xl p-3 group focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
+                    class="group flex items-center justify-between text-[0.875rem] font-lora text-white/80 hover:text-white transition-all py-1.5 px-2 rounded-lg hover:bg-white/[0.04] focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
                   >
-                    <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-1.5">
+                      <span class="group-hover:text-gold transition-colors font-medium">Velocity</span>
                       <span
-                        class="text-[0.875rem] font-medium text-white group-hover:text-gold transition-colors"
-                        >Velocity</span
-                      >
-                      <span
-                        class="font-mono text-[0.55rem] tracking-[1.5px] uppercase px-1.5 py-0.5 rounded border border-gold/30 text-gold/90"
+                        class="font-mono text-[0.55rem] tracking-[1.5px] uppercase px-1 py-0.2 rounded border border-gold/30 text-gold/90 bg-gold/5"
                         >ERP</span
                       >
                     </div>
-                    <div class="text-[0.75rem] text-white/55 mt-0.5 leading-snug">
-                      Enterprise pharmacy &amp; hospital management ERP.
-                    </div>
+                    <span class="text-[0.7rem] text-white/30 group-hover:text-gold opacity-0 group-hover:opacity-100 transition-all transform group-hover:translate-x-0.5">↗</span>
                   </a>
                   <a
                     href="software.html#orbit-ems"
-                    class="glisse-glass-card block rounded-xl p-3 group focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
+                    class="group flex items-center justify-between text-[0.875rem] font-lora text-white/80 hover:text-white transition-all py-1.5 px-2 rounded-lg hover:bg-white/[0.04] focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
                   >
-                    <div
-                      class="text-[0.875rem] font-medium text-white group-hover:text-gold transition-colors"
-                    >
-                      ORBIT EMS
-                    </div>
-                    <div class="text-[0.75rem] text-white/55 mt-0.5 leading-snug">
-                      Real-time workforce management &amp; HR intelligence.
-                    </div>
+                    <span class="group-hover:text-gold transition-colors font-medium">ORBIT EMS</span>
+                    <span class="text-[0.7rem] text-white/30 group-hover:text-gold opacity-0 group-hover:opacity-100 transition-all transform group-hover:translate-x-0.5">↗</span>
                   </a>
                   <a
                     href="software.html#custom-software"
-                    class="glisse-glass-card block rounded-xl p-3 group focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
+                    class="group flex items-center justify-between text-[0.875rem] font-lora text-white/80 hover:text-white transition-all py-1.5 px-2 rounded-lg hover:bg-white/[0.04] focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
                   >
-                    <div
-                      class="text-[0.875rem] font-medium text-white group-hover:text-gold transition-colors"
-                    >
-                      Custom Software Development
-                    </div>
-                    <div class="text-[0.75rem] text-white/55 mt-0.5 leading-snug">
-                      Bespoke web/mobile applications, AI integration &amp;
-                      automation engines.
-                    </div>
+                    <span class="group-hover:text-gold transition-colors font-medium">Custom Software Dev</span>
+                    <span class="text-[0.7rem] text-white/30 group-hover:text-gold opacity-0 group-hover:opacity-100 transition-all transform group-hover:translate-x-0.5">↗</span>
                   </a>
-                </div>
+                </nav>
               </div>
 
               <!-- Column 3: Drones & Robotics -->
-              <div data-menu-col="drones" class="space-y-3">
-                <div class="px-2 pb-2 border-b border-white/10">
+              <div data-menu-col="drones" class="flex flex-col">
+                <div class="pb-2 mb-2 border-b border-white/10">
                   <span
-                    class="font-mono text-[0.65rem] tracking-[2px] text-gold uppercase block"
+                    class="font-mono text-[0.65rem] tracking-[2px] text-gold uppercase block font-semibold"
                     >ROBOTICS &amp; DRONES // 03</span
                   >
                 </div>
-                <div class="space-y-2">
+                <nav class="flex flex-col space-y-1">
                   <a
                     href="drones.html#autonomous-systems"
-                    class="glisse-glass-card block rounded-xl p-3 group focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
+                    class="group flex items-center justify-between text-[0.875rem] font-lora text-white/80 hover:text-white transition-all py-1.5 px-2 rounded-lg hover:bg-white/[0.04] focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
                   >
-                    <div
-                      class="text-[0.875rem] font-medium text-white group-hover:text-gold transition-colors"
-                    >
-                      Autonomous Aerial Systems
-                    </div>
-                    <div class="text-[0.75rem] text-white/55 mt-0.5 leading-snug">
-                      Edge-compute UAVs &amp; custom payload integration.
-                    </div>
+                    <span class="group-hover:text-gold transition-colors font-medium">Autonomous Systems</span>
+                    <span class="text-[0.7rem] text-white/30 group-hover:text-gold opacity-0 group-hover:opacity-100 transition-all transform group-hover:translate-x-0.5">↗</span>
                   </a>
                   <a
                     href="drones.html#surveillance-drones"
-                    class="glisse-glass-card block rounded-xl p-3 group focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
+                    class="group flex items-center justify-between text-[0.875rem] font-lora text-white/80 hover:text-white transition-all py-1.5 px-2 rounded-lg hover:bg-white/[0.04] focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
                   >
-                    <div
-                      class="text-[0.875rem] font-medium text-white group-hover:text-gold transition-colors"
-                    >
-                      Survey &amp; Surveillance Drones
-                    </div>
-                    <div class="text-[0.75rem] text-white/55 mt-0.5 leading-snug">
-                      Industrial inspection, mapping &amp; perimeter monitoring.
-                    </div>
+                    <span class="group-hover:text-gold transition-colors font-medium">Surveillance Drones</span>
+                    <span class="text-[0.7rem] text-white/30 group-hover:text-gold opacity-0 group-hover:opacity-100 transition-all transform group-hover:translate-x-0.5">↗</span>
                   </a>
                   <a
                     href="drones.html#drone-labs"
-                    class="glisse-glass-card block rounded-xl p-3 group focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
+                    class="group flex items-center justify-between text-[0.875rem] font-lora text-white/80 hover:text-white transition-all py-1.5 px-2 rounded-lg hover:bg-white/[0.04] focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
                   >
-                    <div
-                      class="text-[0.875rem] font-medium text-white group-hover:text-gold transition-colors"
-                    >
-                      Turnkey Drone Labs
-                    </div>
-                    <div class="text-[0.75rem] text-white/55 mt-0.5 leading-snug">
-                      Academic &amp; corporate flight testing labs &amp;
-                      curriculum.
-                    </div>
+                    <span class="group-hover:text-gold transition-colors font-medium">Turnkey Drone Labs</span>
+                    <span class="text-[0.7rem] text-white/30 group-hover:text-gold opacity-0 group-hover:opacity-100 transition-all transform group-hover:translate-x-0.5">↗</span>
                   </a>
-                </div>
+                </nav>
               </div>
             </div>
 
             <!-- Bottom Quick Action Bar -->
             <div
-              class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between gap-4 px-2"
+              class="mt-5 pt-3.5 border-t border-white/10 flex items-center justify-between gap-4 px-1"
             >
-              <p class="text-[0.8rem] text-white/65 font-lora">
-                Need custom hardware architecture or proprietary software
-                development?
+              <p class="text-[0.75rem] text-white/50 font-mono">
+                Need custom hardware, CCTV architecture, or bespoke software?
               </p>
               <a
                 href="connect.html"
-                class="inline-flex items-center gap-1.5 text-[0.8rem] font-mono tracking-[1px] text-gold hover:text-gold-light whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-gold/50 rounded px-2 py-1 outline-none"
+                class="inline-flex items-center gap-1.5 text-[0.75rem] font-mono tracking-[1px] text-gold hover:text-gold-light whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-gold/50 rounded px-2 py-0.5 outline-none font-medium"
               >
-                Talk to an Architect &rarr;
+                <span>Talk to an Architect</span>
+                <span>&rarr;</span>
               </a>
             </div>
           </div>
