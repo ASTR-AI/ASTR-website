@@ -27,22 +27,115 @@ class AstrNavbar extends HTMLElement {
           />
         </a>
         <div
-          class="nav-links flex items-center gap-[16px] max-[1100px]:pl-0 max-[768px]:fixed max-[768px]:top-0 max-[768px]:left-0 max-[768px]:translate-x-full max-[768px]:opacity-0 max-[768px]:pointer-events-none max-[768px]:w-full max-[768px]:h-screen max-[768px]:bg-[#0a0a0a]/95 max-[768px]:backdrop-blur-[24px] max-[768px]:flex-col max-[768px]:justify-center max-[768px]:gap-[32px] max-[768px]:transition-all max-[768px]:duration-500 max-[768px]:z-[1000] [&.nav-active]:translate-x-0 [&.nav-active]:opacity-100 [&.nav-active]:pointer-events-auto relative"
+          class="nav-links flex items-center gap-[16px] max-[1100px]:pl-0 max-[768px]:fixed max-[768px]:top-0 max-[768px]:left-0 max-[768px]:translate-x-full max-[768px]:opacity-0 max-[768px]:pointer-events-none max-[768px]:w-full max-[768px]:h-screen max-[768px]:bg-[#0a0a0a]/95 max-[768px]:backdrop-blur-[24px] max-[768px]:flex-col max-[768px]:justify-center max-[768px]:gap-[24px] max-[768px]:px-6 max-[768px]:overflow-y-auto max-[768px]:transition-all max-[768px]:duration-500 max-[768px]:z-[1000] [&.nav-active]:translate-x-0 [&.nav-active]:opacity-100 [&.nav-active]:pointer-events-auto relative"
           id="navLinks"
         >
           <div class="nav-indicator hidden md:block" id="navIndicator"></div>
           <a
-            class="text-[0.875rem] font-lora font-medium text-white/70 transition-all duration-200 relative py-[8px] px-[16px] rounded-[24px] border border-transparent hover:text-white hover:text-shadow-glow focus-visible:ring-2 focus-visible:ring-gold/50 outline-none max-[768px]:text-[1.25rem] z-10 cursor-pointer"
+            class="nav-top-link text-[0.875rem] font-lora font-medium text-white/70 transition-all duration-200 relative py-[8px] px-[16px] rounded-[24px] border border-transparent hover:text-white hover:text-shadow-glow focus-visible:ring-2 focus-visible:ring-gold/50 outline-none max-[768px]:text-[1.25rem] max-[768px]:min-h-[48px] max-[768px]:inline-flex max-[768px]:items-center z-10 cursor-pointer"
             href="philosophy.html"
             >Philosophy</a
           >
           <a
-            class="text-[0.875rem] font-lora font-medium text-white/70 transition-all duration-200 relative py-[8px] px-[16px] rounded-[24px] border border-transparent hover:text-white hover:text-shadow-glow focus-visible:ring-2 focus-visible:ring-gold/50 outline-none max-[768px]:text-[1.25rem] z-10 cursor-pointer"
+            id="solutionsTrigger"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-controls="solutionsMegaMenu"
+            class="nav-top-link max-[768px]:hidden inline-flex items-center gap-1.5 text-[0.875rem] font-lora font-medium text-white/70 transition-all duration-200 relative py-[8px] px-[16px] rounded-[24px] border border-transparent hover:text-white hover:text-shadow-glow focus-visible:ring-2 focus-visible:ring-gold/50 outline-none z-10 cursor-pointer"
             href="solutions.html"
-            >Solutions</a
           >
+            <span>Solutions</span>
+            <svg
+              class="w-3.5 h-3.5 opacity-60 transition-transform duration-150"
+              id="solutionsChevron"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M6 9l6 6 6-6"
+              />
+            </svg>
+          </a>
+          <div
+            class="hidden max-[768px]:flex flex-col items-center w-full max-w-[320px] z-10"
+          >
+            <button
+              type="button"
+              id="mobileSolutionsToggle"
+              aria-expanded="false"
+              aria-controls="mobileSolutionsMenu"
+              class="min-h-[48px] w-full flex items-center justify-center gap-2 text-[1.25rem] font-lora font-medium text-white/80 hover:text-white active:text-gold transition-colors duration-200 py-[8px] px-[16px] rounded-[24px] focus-visible:ring-2 focus-visible:ring-gold/50 outline-none cursor-pointer"
+            >
+              <span>Solutions</span>
+              <svg
+                class="w-4 h-4 opacity-70 transition-transform duration-200"
+                id="mobileSolutionsChevron"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M6 9l6 6 6-6"
+                />
+              </svg>
+            </button>
+            <div
+              id="mobileSolutionsMenu"
+              class="hidden w-full mt-2 flex-col gap-1.5 rounded-2xl border border-white/10 bg-white/[0.04] p-2 backdrop-blur-xl"
+            >
+              <a
+                href="solutions.html"
+                class="min-h-[48px] flex items-center justify-between px-4 py-2 rounded-xl text-[1rem] font-lora text-white/85 hover:text-white hover:bg-white/[0.06] active:bg-white/[0.1] transition-colors focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
+              >
+                <span>Overview</span>
+                <span
+                  class="font-mono text-[0.65rem] tracking-[2px] text-gold uppercase"
+                  >All</span
+                >
+              </a>
+              <a
+                href="hardware.html"
+                class="min-h-[48px] flex items-center justify-between px-4 py-2 rounded-xl text-[1rem] font-lora text-white/85 hover:text-white hover:bg-white/[0.06] active:bg-white/[0.1] transition-colors focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
+              >
+                <span>Hardware</span>
+                <span
+                  class="font-mono text-[0.65rem] tracking-[2px] text-gold/80 uppercase"
+                  >01</span
+                >
+              </a>
+              <a
+                href="software.html"
+                class="min-h-[48px] flex items-center justify-between px-4 py-2 rounded-xl text-[1rem] font-lora text-white/85 hover:text-white hover:bg-white/[0.06] active:bg-white/[0.1] transition-colors focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
+              >
+                <span>Software</span>
+                <span
+                  class="font-mono text-[0.65rem] tracking-[2px] text-gold/80 uppercase"
+                  >02</span
+                >
+              </a>
+              <a
+                href="drones.html"
+                class="min-h-[48px] flex items-center justify-between px-4 py-2 rounded-xl text-[1rem] font-lora text-white/85 hover:text-white hover:bg-white/[0.06] active:bg-white/[0.1] transition-colors focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
+              >
+                <span>Drones</span>
+                <span
+                  class="font-mono text-[0.65rem] tracking-[2px] text-gold/80 uppercase"
+                  >03</span
+                >
+              </a>
+            </div>
+          </div>
           <a
-            class="text-[0.875rem] font-lora font-medium text-white/70 transition-all duration-200 relative py-[8px] px-[16px] rounded-[24px] border border-transparent hover:text-white hover:text-shadow-glow focus-visible:ring-2 focus-visible:ring-gold/50 outline-none max-[768px]:text-[1.25rem] z-10 cursor-pointer"
+            class="nav-top-link text-[0.875rem] font-lora font-medium text-white/70 transition-all duration-200 relative py-[8px] px-[16px] rounded-[24px] border border-transparent hover:text-white hover:text-shadow-glow focus-visible:ring-2 focus-visible:ring-gold/50 outline-none max-[768px]:text-[1.25rem] max-[768px]:min-h-[48px] max-[768px]:inline-flex max-[768px]:items-center z-10 cursor-pointer"
             href="rd.html"
             >R&amp;D</a
           >
@@ -59,6 +152,211 @@ class AstrNavbar extends HTMLElement {
           <span></span>
           <span></span>
         </button>
+
+        <!-- Glisse Liquid Glass Desktop Mega-Menu -->
+        <div
+          id="solutionsMegaMenu"
+          role="region"
+          aria-label="Solutions navigation"
+          class="glisse-glass glisse-mega-menu max-[768px]:hidden absolute top-[calc(100%+12px)] left-1/2 w-[min(92vw,960px)] rounded-[28px] z-[999] before:content-[''] before:absolute before:-top-4 before:inset-x-0 before:h-4"
+        >
+          <div
+            class="glisse-glass-sheen absolute inset-x-0 top-0 h-24 rounded-t-[28px] pointer-events-none"
+          ></div>
+          <div class="relative z-10 p-6 md:p-7">
+            <div class="grid grid-cols-3 gap-5">
+              <!-- Column 1: Hardware & Infrastructure -->
+              <div data-menu-col="hardware" class="space-y-3">
+                <div class="px-2 pb-2 border-b border-white/10">
+                  <span
+                    class="font-mono text-[0.65rem] tracking-[2px] text-gold uppercase block"
+                    >HARDWARE // 01</span
+                  >
+                </div>
+                <div class="space-y-2">
+                  <a
+                    href="hardware.html#compute"
+                    class="glisse-glass-card block rounded-xl p-3 group focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
+                  >
+                    <div
+                      class="text-[0.875rem] font-medium text-white group-hover:text-gold transition-colors"
+                    >
+                      GPU Clusters &amp; AI Compute
+                    </div>
+                    <div class="text-[0.75rem] text-white/55 mt-0.5 leading-snug">
+                      Multi-node GPU servers for training &amp; simulation.
+                    </div>
+                  </a>
+                  <a
+                    href="hardware.html#compute"
+                    class="glisse-glass-card block rounded-xl p-3 group focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
+                  >
+                    <div
+                      class="text-[0.875rem] font-medium text-white group-hover:text-gold transition-colors"
+                    >
+                      Workstations &amp; Desktops
+                    </div>
+                    <div class="text-[0.75rem] text-white/55 mt-0.5 leading-snug">
+                      High-throughput engineering rigs &amp; business fleets.
+                    </div>
+                  </a>
+                  <a
+                    href="hardware.html#networking-surveillance"
+                    class="glisse-glass-card block rounded-xl p-3 group focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
+                  >
+                    <div
+                      class="text-[0.875rem] font-medium text-white group-hover:text-gold transition-colors"
+                    >
+                      Networking &amp; Surveillance
+                    </div>
+                    <div class="text-[0.75rem] text-white/55 mt-0.5 leading-snug">
+                      CCTV infrastructure, structured cabling &amp; AI security.
+                    </div>
+                  </a>
+                  <a
+                    href="hardware.html#turnkey-labs"
+                    class="glisse-glass-card block rounded-xl p-3 group focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
+                  >
+                    <div
+                      class="text-[0.875rem] font-medium text-white group-hover:text-gold transition-colors"
+                    >
+                      AV, Displays &amp; Turnkey Labs
+                    </div>
+                    <div class="text-[0.75rem] text-white/55 mt-0.5 leading-snug">
+                      Interactive panels, video walls, kiosks &amp; smart
+                      classrooms.
+                    </div>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Column 2: Software & Platforms -->
+              <div data-menu-col="software" class="space-y-3">
+                <div class="px-2 pb-2 border-b border-white/10">
+                  <span
+                    class="font-mono text-[0.65rem] tracking-[2px] text-gold uppercase block"
+                    >SOFTWARE // 02</span
+                  >
+                </div>
+                <div class="space-y-2">
+                  <a
+                    href="velocity.html"
+                    class="glisse-glass-card block rounded-xl p-3 group focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
+                  >
+                    <div class="flex items-center justify-between gap-2">
+                      <span
+                        class="text-[0.875rem] font-medium text-white group-hover:text-gold transition-colors"
+                        >Velocity</span
+                      >
+                      <span
+                        class="font-mono text-[0.55rem] tracking-[1.5px] uppercase px-1.5 py-0.5 rounded border border-gold/30 text-gold/90"
+                        >ERP</span
+                      >
+                    </div>
+                    <div class="text-[0.75rem] text-white/55 mt-0.5 leading-snug">
+                      Enterprise pharmacy &amp; hospital management ERP.
+                    </div>
+                  </a>
+                  <a
+                    href="software.html#orbit-ems"
+                    class="glisse-glass-card block rounded-xl p-3 group focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
+                  >
+                    <div
+                      class="text-[0.875rem] font-medium text-white group-hover:text-gold transition-colors"
+                    >
+                      ORBIT EMS
+                    </div>
+                    <div class="text-[0.75rem] text-white/55 mt-0.5 leading-snug">
+                      Real-time workforce management &amp; HR intelligence.
+                    </div>
+                  </a>
+                  <a
+                    href="software.html#custom-software"
+                    class="glisse-glass-card block rounded-xl p-3 group focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
+                  >
+                    <div
+                      class="text-[0.875rem] font-medium text-white group-hover:text-gold transition-colors"
+                    >
+                      Custom Software Development
+                    </div>
+                    <div class="text-[0.75rem] text-white/55 mt-0.5 leading-snug">
+                      Bespoke web/mobile applications, AI integration &amp;
+                      automation engines.
+                    </div>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Column 3: Drones & Robotics -->
+              <div data-menu-col="drones" class="space-y-3">
+                <div class="px-2 pb-2 border-b border-white/10">
+                  <span
+                    class="font-mono text-[0.65rem] tracking-[2px] text-gold uppercase block"
+                    >ROBOTICS &amp; DRONES // 03</span
+                  >
+                </div>
+                <div class="space-y-2">
+                  <a
+                    href="drones.html#autonomous-systems"
+                    class="glisse-glass-card block rounded-xl p-3 group focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
+                  >
+                    <div
+                      class="text-[0.875rem] font-medium text-white group-hover:text-gold transition-colors"
+                    >
+                      Autonomous Aerial Systems
+                    </div>
+                    <div class="text-[0.75rem] text-white/55 mt-0.5 leading-snug">
+                      Edge-compute UAVs &amp; custom payload integration.
+                    </div>
+                  </a>
+                  <a
+                    href="drones.html#surveillance-drones"
+                    class="glisse-glass-card block rounded-xl p-3 group focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
+                  >
+                    <div
+                      class="text-[0.875rem] font-medium text-white group-hover:text-gold transition-colors"
+                    >
+                      Survey &amp; Surveillance Drones
+                    </div>
+                    <div class="text-[0.75rem] text-white/55 mt-0.5 leading-snug">
+                      Industrial inspection, mapping &amp; perimeter monitoring.
+                    </div>
+                  </a>
+                  <a
+                    href="drones.html#drone-labs"
+                    class="glisse-glass-card block rounded-xl p-3 group focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
+                  >
+                    <div
+                      class="text-[0.875rem] font-medium text-white group-hover:text-gold transition-colors"
+                    >
+                      Turnkey Drone Labs
+                    </div>
+                    <div class="text-[0.75rem] text-white/55 mt-0.5 leading-snug">
+                      Academic &amp; corporate flight testing labs &amp;
+                      curriculum.
+                    </div>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Quick Action Bar -->
+            <div
+              class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between gap-4 px-2"
+            >
+              <p class="text-[0.8rem] text-white/65 font-lora">
+                Need custom hardware architecture or proprietary software
+                development?
+              </p>
+              <a
+                href="connect.html"
+                class="inline-flex items-center gap-1.5 text-[0.8rem] font-mono tracking-[1px] text-gold hover:text-gold-light whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-gold/50 rounded px-2 py-1 outline-none"
+              >
+                Talk to an Architect &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
       </nav>
     `;
 
@@ -69,8 +367,72 @@ class AstrNavbar extends HTMLElement {
     const navbar = this.querySelector('#navbar');
     const hamburger = this.querySelector('#hamburger');
     const navLinks = this.querySelector('#navLinks');
+    const solutionsTrigger = this.querySelector('#solutionsTrigger');
+    const solutionsMegaMenu = this.querySelector('#solutionsMegaMenu');
+    const solutionsChevron = this.querySelector('#solutionsChevron');
+    const mobileSolutionsToggle = this.querySelector('#mobileSolutionsToggle');
+    const mobileSolutionsMenu = this.querySelector('#mobileSolutionsMenu');
+    const mobileSolutionsChevron = this.querySelector(
+      '#mobileSolutionsChevron'
+    );
 
     if (!navbar || !hamburger || !navLinks) return;
+
+    let megaEnterTimer = null;
+    let megaLeaveTimer = null;
+
+    const clearMegaTimers = () => {
+      if (megaEnterTimer) {
+        clearTimeout(megaEnterTimer);
+        megaEnterTimer = null;
+      }
+      if (megaLeaveTimer) {
+        clearTimeout(megaLeaveTimer);
+        megaLeaveTimer = null;
+      }
+    };
+
+    const setMegaMenuOpen = (open) => {
+      if (!solutionsTrigger || !solutionsMegaMenu) return;
+      solutionsMegaMenu.classList.toggle('open', open);
+      solutionsTrigger.setAttribute('aria-expanded', String(open));
+      if (solutionsChevron) {
+        solutionsChevron.classList.toggle('rotate-180', open);
+      }
+    };
+
+    const scheduleMegaOpen = () => {
+      if (window.innerWidth <= 768) return;
+      if (megaLeaveTimer) {
+        clearTimeout(megaLeaveTimer);
+        megaLeaveTimer = null;
+      }
+      if (megaEnterTimer) clearTimeout(megaEnterTimer);
+      megaEnterTimer = setTimeout(() => {
+        setMegaMenuOpen(true);
+      }, 150);
+    };
+
+    const scheduleMegaClose = () => {
+      if (megaEnterTimer) {
+        clearTimeout(megaEnterTimer);
+        megaEnterTimer = null;
+      }
+      if (megaLeaveTimer) clearTimeout(megaLeaveTimer);
+      megaLeaveTimer = setTimeout(() => {
+        setMegaMenuOpen(false);
+      }, 200);
+    };
+
+    const setMobileSolutionsOpen = (open) => {
+      if (!mobileSolutionsToggle || !mobileSolutionsMenu) return;
+      mobileSolutionsToggle.setAttribute('aria-expanded', String(open));
+      mobileSolutionsMenu.classList.toggle('hidden', !open);
+      mobileSolutionsMenu.classList.toggle('flex', open);
+      if (mobileSolutionsChevron) {
+        mobileSolutionsChevron.classList.toggle('rotate-180', open);
+      }
+    };
 
     // Scroll Effect
     window.addEventListener('scroll', () => {
@@ -92,33 +454,112 @@ class AstrNavbar extends HTMLElement {
         open ? 'Close navigation' : 'Open navigation'
       );
       navLinks.inert = mobileMenu.matches && !open;
+      if (!open) {
+        setMobileSolutionsOpen(false);
+        clearMegaTimers();
+        setMegaMenuOpen(false);
+      }
     };
     setMenuOpen(false);
     hamburger.addEventListener('click', () => {
       setMenuOpen(hamburger.getAttribute('aria-expanded') !== 'true');
     });
     mobileMenu.addEventListener('change', () => setMenuOpen(false));
-    this.addEventListener('keydown', (event) => {
-      if (
-        event.key === 'Escape' &&
-        hamburger.getAttribute('aria-expanded') === 'true'
-      ) {
+
+    if (mobileSolutionsToggle && mobileSolutionsMenu) {
+      mobileSolutionsToggle.addEventListener('click', () => {
+        const isExpanded =
+          mobileSolutionsToggle.getAttribute('aria-expanded') === 'true';
+        setMobileSolutionsOpen(!isExpanded);
+      });
+    }
+
+    if (solutionsTrigger && solutionsMegaMenu) {
+      solutionsTrigger.addEventListener('mouseenter', scheduleMegaOpen);
+      solutionsTrigger.addEventListener('mouseleave', scheduleMegaClose);
+      solutionsMegaMenu.addEventListener('mouseenter', () => {
+        if (megaLeaveTimer) {
+          clearTimeout(megaLeaveTimer);
+          megaLeaveTimer = null;
+        }
+      });
+      solutionsMegaMenu.addEventListener('mouseleave', scheduleMegaClose);
+
+      solutionsMegaMenu.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          clearMegaTimers();
+          setMegaMenuOpen(false);
+        });
+      });
+
+      solutionsTrigger.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowDown' && window.innerWidth > 768) {
+          event.preventDefault();
+          clearMegaTimers();
+          setMegaMenuOpen(true);
+          solutionsMegaMenu.querySelector('a')?.focus();
+        }
+      });
+
+      solutionsMegaMenu.addEventListener('focusout', (event) => {
+        if (
+          event.relatedTarget &&
+          !solutionsTrigger.contains(event.relatedTarget) &&
+          !solutionsMegaMenu.contains(event.relatedTarget)
+        ) {
+          clearMegaTimers();
+          setMegaMenuOpen(false);
+        }
+      });
+
+      document.addEventListener('click', (event) => {
+        if (
+          solutionsMegaMenu.classList.contains('open') &&
+          !solutionsTrigger.contains(event.target) &&
+          !solutionsMegaMenu.contains(event.target)
+        ) {
+          clearMegaTimers();
+          setMegaMenuOpen(false);
+        }
+      });
+    }
+
+    const handleEscape = (event) => {
+      if (event.key !== 'Escape') return;
+      if (solutionsMegaMenu?.classList.contains('open')) {
+        clearMegaTimers();
+        setMegaMenuOpen(false);
+        solutionsTrigger?.focus();
+        return;
+      }
+      if (hamburger.getAttribute('aria-expanded') === 'true') {
         setMenuOpen(false);
         hamburger.focus();
       }
-    });
+    };
+
+    this.addEventListener('keydown', handleEscape);
+    document.addEventListener('keydown', handleEscape);
+
     navLinks.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => setMenuOpen(false));
     });
 
     // Sliding Indicator Logic
     const indicator = this.querySelector('#navIndicator');
-    const links = navLinks.querySelectorAll('a');
+    const links = navLinks.querySelectorAll('.nav-top-link');
 
     let activeLink = null;
     let animationTimeout = null;
     const currentPath =
       window.location.pathname.split('/').pop() || 'index.html';
+    const solutionsPaths = new Set([
+      'solutions.html',
+      'hardware.html',
+      'software.html',
+      'drones.html',
+      'velocity.html',
+    ]);
 
     const moveIndicator = (element) => {
       if (!indicator || !element) {
@@ -153,7 +594,10 @@ class AstrNavbar extends HTMLElement {
     // Highlight Active Link & Event Listeners
     links.forEach((link) => {
       const href = link.getAttribute('href');
-      if (href === currentPath) {
+      const isActive =
+        href === currentPath ||
+        (href === 'solutions.html' && solutionsPaths.has(currentPath));
+      if (isActive) {
         link.classList.add('text-white');
         link.classList.remove('text-white/70');
         activeLink = link;
@@ -163,7 +607,7 @@ class AstrNavbar extends HTMLElement {
         if (window.innerWidth > 768) moveIndicator(link);
       });
 
-      link.addEventListener('click', (e) => {
+      link.addEventListener('click', () => {
         if (window.innerWidth > 768) {
           activeLink = link;
           moveIndicator(link);
@@ -191,6 +635,9 @@ class AstrNavbar extends HTMLElement {
     window.addEventListener('resize', () => {
       if (window.innerWidth > 768) {
         moveIndicator(activeLink);
+      } else {
+        clearMegaTimers();
+        setMegaMenuOpen(false);
       }
     });
   }
