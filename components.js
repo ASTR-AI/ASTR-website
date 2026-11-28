@@ -501,6 +501,17 @@ class AstrNavbar extends HTMLElement {
         }
       });
 
+      solutionsTrigger.addEventListener('focusout', (event) => {
+        if (
+          event.relatedTarget &&
+          !solutionsTrigger.contains(event.relatedTarget) &&
+          !solutionsMegaMenu.contains(event.relatedTarget)
+        ) {
+          clearMegaTimers();
+          setMegaMenuOpen(false);
+        }
+      });
+
       solutionsMegaMenu.addEventListener('focusout', (event) => {
         if (
           event.relatedTarget &&
@@ -527,12 +538,14 @@ class AstrNavbar extends HTMLElement {
     const handleEscape = (event) => {
       if (event.key !== 'Escape') return;
       if (solutionsMegaMenu?.classList.contains('open')) {
+        event.stopPropagation();
         clearMegaTimers();
         setMegaMenuOpen(false);
         solutionsTrigger?.focus();
         return;
       }
       if (hamburger.getAttribute('aria-expanded') === 'true') {
+        event.stopPropagation();
         setMenuOpen(false);
         hamburger.focus();
       }
