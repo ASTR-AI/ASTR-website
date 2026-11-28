@@ -143,15 +143,15 @@ class AstrNavbar extends HTMLElement {
           id="solutionsMegaMenu"
           role="region"
           aria-label="Solutions navigation"
-          class="glisse-glass glisse-mega-menu max-[768px]:hidden absolute top-[calc(100%+12px)] left-1/2 w-[min(92vw,780px)] rounded-[24px] z-[999] before:content-[''] before:absolute before:-top-4 before:inset-x-0 before:h-4 shadow-[0_24px_64px_-12px_rgba(0,0,0,0.85)]"
+          class="glisse-glass glisse-mega-menu max-[768px]:hidden absolute top-[calc(100%+12px)] left-1/2 w-[min(92vw,780px)] rounded-[24px] z-[999] before:content-[''] before:absolute before:-top-4 before:inset-x-0 before:h-4 overflow-hidden"
         >
           <div
-            class="glisse-glass-sheen absolute inset-x-0 top-0 h-20 rounded-t-[24px] pointer-events-none"
+            class="glisse-glass-sheen absolute inset-x-0 top-0 h-24 rounded-t-[24px] pointer-events-none"
           ></div>
           <div class="relative z-10 p-6 md:p-7">
-            <div class="grid grid-cols-3 gap-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/[0.08] gap-4 md:gap-0">
               <!-- Column 1: Hardware & Infrastructure -->
-              <div data-menu-col="hardware" class="flex flex-col">
+              <div data-menu-col="hardware" class="flex flex-col md:pr-5 pt-1">
                 <div class="pb-2 mb-2 border-b border-white/10">
                   <span
                     class="font-mono text-[0.65rem] tracking-[2px] text-gold uppercase block font-semibold"
@@ -161,28 +161,28 @@ class AstrNavbar extends HTMLElement {
                 <nav class="flex flex-col space-y-1">
                   <a
                     href="hardware.html#compute"
-                    class="group flex items-center justify-between text-[0.875rem] font-lora text-white/80 hover:text-white transition-all py-1.5 px-2 rounded-lg hover:bg-white/[0.04] focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
+                    class="glisse-menu-item group flex items-center justify-between text-[0.85rem] font-lora text-white/85 hover:text-white py-1.5 px-2.5 rounded-xl focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
                   >
                     <span class="group-hover:text-gold transition-colors font-medium">GPU Clusters &amp; AI Compute</span>
                     <span class="text-[0.7rem] text-white/30 group-hover:text-gold opacity-0 group-hover:opacity-100 transition-all transform group-hover:translate-x-0.5">↗</span>
                   </a>
                   <a
                     href="hardware.html#compute"
-                    class="group flex items-center justify-between text-[0.875rem] font-lora text-white/80 hover:text-white transition-all py-1.5 px-2 rounded-lg hover:bg-white/[0.04] focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
+                    class="glisse-menu-item group flex items-center justify-between text-[0.85rem] font-lora text-white/85 hover:text-white py-1.5 px-2.5 rounded-xl focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
                   >
                     <span class="group-hover:text-gold transition-colors font-medium">Workstations &amp; Desktops</span>
                     <span class="text-[0.7rem] text-white/30 group-hover:text-gold opacity-0 group-hover:opacity-100 transition-all transform group-hover:translate-x-0.5">↗</span>
                   </a>
                   <a
                     href="hardware.html#networking-surveillance"
-                    class="group flex items-center justify-between text-[0.875rem] font-lora text-white/80 hover:text-white transition-all py-1.5 px-2 rounded-lg hover:bg-white/[0.04] focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
+                    class="glisse-menu-item group flex items-center justify-between text-[0.85rem] font-lora text-white/85 hover:text-white py-1.5 px-2.5 rounded-xl focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
                   >
                     <span class="group-hover:text-gold transition-colors font-medium">Networking &amp; CCTV</span>
                     <span class="text-[0.7rem] text-white/30 group-hover:text-gold opacity-0 group-hover:opacity-100 transition-all transform group-hover:translate-x-0.5">↗</span>
                   </a>
                   <a
                     href="hardware.html#turnkey-labs"
-                    class="group flex items-center justify-between text-[0.875rem] font-lora text-white/80 hover:text-white transition-all py-1.5 px-2 rounded-lg hover:bg-white/[0.04] focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
+                    class="glisse-menu-item group flex items-center justify-between text-[0.85rem] font-lora text-white/85 hover:text-white py-1.5 px-2.5 rounded-xl focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
                   >
                     <span class="group-hover:text-gold transition-colors font-medium">AV, Displays &amp; Labs</span>
                     <span class="text-[0.7rem] text-white/30 group-hover:text-gold opacity-0 group-hover:opacity-100 transition-all transform group-hover:translate-x-0.5">↗</span>
@@ -191,7 +191,7 @@ class AstrNavbar extends HTMLElement {
               </div>
 
               <!-- Column 2: Software & Platforms -->
-              <div data-menu-col="software" class="flex flex-col">
+              <div data-menu-col="software" class="flex flex-col md:px-5 pt-3 md:pt-1">
                 <div class="pb-2 mb-2 border-b border-white/10">
                   <span
                     class="font-mono text-[0.65rem] tracking-[2px] text-gold uppercase block font-semibold"
@@ -201,7 +201,7 @@ class AstrNavbar extends HTMLElement {
                 <nav class="flex flex-col space-y-1">
                   <a
                     href="velocity.html"
-                    class="group flex items-center justify-between text-[0.875rem] font-lora text-white/80 hover:text-white transition-all py-1.5 px-2 rounded-lg hover:bg-white/[0.04] focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
+                    class="glisse-menu-item group flex items-center justify-between text-[0.85rem] font-lora text-white/85 hover:text-white py-1.5 px-2.5 rounded-xl focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
                   >
                     <div class="flex items-center gap-1.5">
                       <span class="group-hover:text-gold transition-colors font-medium">Velocity</span>
@@ -214,14 +214,14 @@ class AstrNavbar extends HTMLElement {
                   </a>
                   <a
                     href="software.html#orbit-ems"
-                    class="group flex items-center justify-between text-[0.875rem] font-lora text-white/80 hover:text-white transition-all py-1.5 px-2 rounded-lg hover:bg-white/[0.04] focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
+                    class="glisse-menu-item group flex items-center justify-between text-[0.85rem] font-lora text-white/85 hover:text-white py-1.5 px-2.5 rounded-xl focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
                   >
                     <span class="group-hover:text-gold transition-colors font-medium">ORBIT EMS</span>
                     <span class="text-[0.7rem] text-white/30 group-hover:text-gold opacity-0 group-hover:opacity-100 transition-all transform group-hover:translate-x-0.5">↗</span>
                   </a>
                   <a
                     href="software.html#custom-software"
-                    class="group flex items-center justify-between text-[0.875rem] font-lora text-white/80 hover:text-white transition-all py-1.5 px-2 rounded-lg hover:bg-white/[0.04] focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
+                    class="glisse-menu-item group flex items-center justify-between text-[0.85rem] font-lora text-white/85 hover:text-white py-1.5 px-2.5 rounded-xl focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
                   >
                     <span class="group-hover:text-gold transition-colors font-medium">Custom Software Dev</span>
                     <span class="text-[0.7rem] text-white/30 group-hover:text-gold opacity-0 group-hover:opacity-100 transition-all transform group-hover:translate-x-0.5">↗</span>
@@ -230,7 +230,7 @@ class AstrNavbar extends HTMLElement {
               </div>
 
               <!-- Column 3: Drones & Robotics -->
-              <div data-menu-col="drones" class="flex flex-col">
+              <div data-menu-col="drones" class="flex flex-col md:pl-5 pt-3 md:pt-1">
                 <div class="pb-2 mb-2 border-b border-white/10">
                   <span
                     class="font-mono text-[0.65rem] tracking-[2px] text-gold uppercase block font-semibold"
@@ -240,21 +240,21 @@ class AstrNavbar extends HTMLElement {
                 <nav class="flex flex-col space-y-1">
                   <a
                     href="drones.html#autonomous-systems"
-                    class="group flex items-center justify-between text-[0.875rem] font-lora text-white/80 hover:text-white transition-all py-1.5 px-2 rounded-lg hover:bg-white/[0.04] focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
+                    class="glisse-menu-item group flex items-center justify-between text-[0.85rem] font-lora text-white/85 hover:text-white py-1.5 px-2.5 rounded-xl focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
                   >
                     <span class="group-hover:text-gold transition-colors font-medium">Autonomous Systems</span>
                     <span class="text-[0.7rem] text-white/30 group-hover:text-gold opacity-0 group-hover:opacity-100 transition-all transform group-hover:translate-x-0.5">↗</span>
                   </a>
                   <a
                     href="drones.html#surveillance-drones"
-                    class="group flex items-center justify-between text-[0.875rem] font-lora text-white/80 hover:text-white transition-all py-1.5 px-2 rounded-lg hover:bg-white/[0.04] focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
+                    class="glisse-menu-item group flex items-center justify-between text-[0.85rem] font-lora text-white/85 hover:text-white py-1.5 px-2.5 rounded-xl focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
                   >
                     <span class="group-hover:text-gold transition-colors font-medium">Surveillance Drones</span>
                     <span class="text-[0.7rem] text-white/30 group-hover:text-gold opacity-0 group-hover:opacity-100 transition-all transform group-hover:translate-x-0.5">↗</span>
                   </a>
                   <a
                     href="drones.html#drone-labs"
-                    class="group flex items-center justify-between text-[0.875rem] font-lora text-white/80 hover:text-white transition-all py-1.5 px-2 rounded-lg hover:bg-white/[0.04] focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
+                    class="glisse-menu-item group flex items-center justify-between text-[0.85rem] font-lora text-white/85 hover:text-white py-1.5 px-2.5 rounded-xl focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
                   >
                     <span class="group-hover:text-gold transition-colors font-medium">Turnkey Drone Labs</span>
                     <span class="text-[0.7rem] text-white/30 group-hover:text-gold opacity-0 group-hover:opacity-100 transition-all transform group-hover:translate-x-0.5">↗</span>
