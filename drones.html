@@ -1,0 +1,1183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      ASTR AI — Robotics &amp; Drones | Autonomous Aerial Systems &amp;
+      Operational Testbeds
+    </title>
+    <meta
+      name="description"
+      content="Autonomous aerial systems, custom UAV sensor payloads (LiDAR, multispectral, thermal), GPS-denied navigation, industrial survey &amp; surveillance drones, and turnkey DGCA-aligned drone labs by ASTR AI."
+    />
+    <meta
+      name="keywords"
+      content="ASTR AI, robotics and drones, autonomous UAV, NVIDIA Jetson, Raspberry Pi CM4, LiDAR drone payload, multispectral mapping, thermal inspection, GPS-denied navigation, industrial inspection drones, perimeter security patrol, aerial photogrammetry, turnkey drone labs, indoor flight cage, DGCA compliant training"
+    />
+    <link rel="canonical" href="https://astrai.in/drones.html" />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "serviceType": "Autonomous Aerial Systems, UAV Engineering & Turnkey Drone Labs",
+        "name": "ASTR AI Robotics & Drones",
+        "provider": {
+          "@type": "Organization",
+          "name": "ASTR AI",
+          "url": "https://astrai.in"
+        },
+        "areaServed": "Global",
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Robotics & Drones Catalog",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Autonomous Systems & Custom Payloads",
+                "description": "Edge compute flight computers, NVIDIA Jetson and Raspberry Pi CM4 companion processors, custom LiDAR, multispectral, and thermal sensor pods, and GPS-denied navigation."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Survey & Surveillance Drones",
+                "description": "Long-range industrial inspection, automated perimeter security patrol, thermal anomaly sweeps, multispectral mapping, and high-accuracy aerial photogrammetry & topographic surveying."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Turnkey Drone Labs & Flight Testbeds",
+                "description": "Turnkey indoor flight cages with safety netting, telemetry command desks, simulators, sensor calibration fixtures, battery charging stations, assembly benches, and DGCA-compliant training frameworks."
+              }
+            }
+          ]
+        }
+      }
+    </script>
+
+    <!-- Social Meta Tags -->
+    <meta
+      property="og:title"
+      content="ASTR AI — Robotics & Drones | Autonomous Aerial Systems & Operational Testbeds"
+    />
+    <meta
+      property="og:description"
+      content="Edge-compute UAVs with NVIDIA Jetson & Raspberry Pi CM4, LiDAR/thermal/multispectral payloads, industrial survey fleets, and turnkey indoor drone labs."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://astrai.in/drones.html" />
+    <meta
+      property="og:image"
+      content="https://astrai.in/Pictures/herosection.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:site_name" content="ASTR AI" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ASTR AI — Robotics & Drones" />
+    <meta
+      name="twitter:description"
+      content="Autonomous UAV platforms, custom multi-sensor payloads, industrial inspection fleets, and turnkey DGCA-aligned drone labs by ASTR AI."
+    />
+    <meta
+      name="twitter:image"
+      content="https://astrai.in/Pictures/herosection.png"
+    />
+
+    <link rel="stylesheet" href="index.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lora:ital,wght@0,400..700;1,400..700&family=Caveat:wght@400..700&family=JetBrains+Mono:wght@400..800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="/Pictures/arrow.png?v=2" />
+    <link rel="preload" as="image" href="/Pictures/logo-optimized.webp" />
+
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"
+    ></script>
+  </head>
+
+  <body
+    class="bg-[#000000] text-white font-sans selection:bg-gold/30 selection:text-gold antialiased overflow-x-hidden"
+  >
+    <!-- Ambient Flight Telemetry Grid & Radial Glow Backdrop -->
+    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+      <div
+        class="absolute inset-0 bg-[radial-gradient(circle_at_50%_12%,rgba(230,205,153,0.06)_0%,transparent_58%)]"
+      ></div>
+      <div
+        class="absolute inset-0 opacity-[0.04]"
+        style="
+          background-image:
+            linear-gradient(
+              to right,
+              rgba(255, 255, 255, 0.22) 1px,
+              transparent 1px
+            ),
+            linear-gradient(
+              to bottom,
+              rgba(255, 255, 255, 0.22) 1px,
+              transparent 1px
+            );
+          background-size: 72px 72px;
+        "
+      ></div>
+    </div>
+
+    <astr-navbar>
+      <nav style="display: none">
+        <a href="index.html">Home</a>
+        <a href="philosophy.html">Philosophy</a>
+        <a href="solutions.html">Solutions</a>
+        <a href="rd.html">R&amp;D labs</a>
+        <a href="internship.html">Internship</a>
+        <a href="connect.html">Connect</a>
+      </nav>
+    </astr-navbar>
+
+    <main class="relative z-10 pt-[124px] md:pt-[164px] pb-24">
+      <!-- Domain Metadata Strip -->
+      <div class="container max-w-[1300px] mx-auto px-5 sm:px-8 md:px-12 mb-10">
+        <div
+          class="flex flex-wrap items-center justify-between gap-4 py-3.5 border-y border-white/10"
+        >
+          <div class="flex items-center gap-3 sm:gap-4">
+            <span
+              class="font-mono text-[0.65rem] text-gold tracking-[3px] uppercase"
+              >Robotics &amp; Drones // Domain Hub</span
+            >
+            <span class="w-[1px] h-3 bg-white/15"></span>
+            <span
+              class="font-mono text-[0.65rem] text-white/40 tracking-[2px] uppercase"
+              >Ref: UAV_AUTONOMY_03</span
+            >
+          </div>
+          <div class="flex items-center gap-2.5">
+            <span
+              class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse"
+              aria-hidden="true"
+            ></span>
+            <span
+              class="font-mono text-[0.6rem] text-white/45 tracking-[2px] uppercase"
+              >Status: Flight_Validated</span
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- ====== HERO SECTION ====== -->
+      <section
+        class="container max-w-[1300px] mx-auto px-5 sm:px-8 md:px-12 mb-20 md:mb-28"
+      >
+        <div class="max-w-4xl">
+          <p
+            class="font-mono text-[0.7rem] md:text-xs uppercase tracking-[3.5px] text-gold mb-4"
+          >
+            Robotics &amp; Drones // Autonomous Aerial Systems &amp; Operational
+            Testbeds
+          </p>
+          <h1
+            class="font-lora font-bold text-[clamp(2.25rem,5vw,4.35rem)] leading-[1.08] tracking-tight text-off-white mb-6"
+          >
+            Intelligent Flight for
+            <span class="italic font-light text-gold"
+              >Autonomous Operations.</span
+            >
+          </h1>
+          <p
+            class="text-base md:text-lg text-white/70 leading-relaxed max-w-3xl mb-10"
+          >
+            ASTR AI engineers mission-ready autonomous UAV platforms, onboard
+            edge-compute flight stacks, modular multi-sensor payloads, and
+            turnkey indoor flight laboratories designed for industrial
+            inspection, perimeter security, and institutional research.
+          </p>
+
+          <!-- Anchor Navigation Pills + Primary CTA -->
+          <div class="flex flex-wrap items-center gap-3 mb-14">
+            <a
+              href="#autonomous-systems"
+              class="glisse-glass-card rounded-full px-4 py-2.5 font-mono text-[0.7rem] uppercase tracking-[1.5px] text-white/85 hover:text-gold"
+            >
+              01 // Autonomous Systems &amp; Payloads
+            </a>
+            <a
+              href="#surveillance-drones"
+              class="glisse-glass-card rounded-full px-4 py-2.5 font-mono text-[0.7rem] uppercase tracking-[1.5px] text-white/85 hover:text-gold"
+            >
+              02 // Survey &amp; Surveillance
+            </a>
+            <a
+              href="#drone-labs"
+              class="glisse-glass-card rounded-full px-4 py-2.5 font-mono text-[0.7rem] uppercase tracking-[1.5px] text-white/85 hover:text-gold"
+            >
+              03 // Turnkey Drone Labs
+            </a>
+            <a
+              href="connect.html"
+              class="inline-flex items-center gap-2 rounded-full px-5 py-2.5 bg-gold text-[#000000] font-mono text-[0.72rem] font-semibold uppercase tracking-[1.5px] hover:bg-gold-light transition-colors"
+            >
+              Deploy Flight Systems
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Telemetry / Capability Spec Bar -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div
+            class="glisse-glass relative overflow-hidden rounded-2xl p-5 bg-[#0a0a0a]/80"
+          >
+            <div
+              class="glisse-glass-sheen absolute inset-x-0 top-0 h-14 pointer-events-none"
+            ></div>
+            <div
+              class="font-mono text-[0.6rem] uppercase tracking-[2px] text-gold/80 mb-1.5"
+            >
+              Onboard Compute
+            </div>
+            <div class="font-lora text-xl md:text-2xl font-bold text-off-white">
+              Jetson &amp; CM4
+            </div>
+            <p class="text-xs text-white/55 mt-1">
+              Real-time edge inference &amp; ROS 2 autonomy nodes
+            </p>
+          </div>
+          <div
+            class="glisse-glass relative overflow-hidden rounded-2xl p-5 bg-[#0a0a0a]/80"
+          >
+            <div
+              class="glisse-glass-sheen absolute inset-x-0 top-0 h-14 pointer-events-none"
+            ></div>
+            <div
+              class="font-mono text-[0.6rem] uppercase tracking-[2px] text-gold/80 mb-1.5"
+            >
+              Custom Sensor Pods
+            </div>
+            <div class="font-lora text-xl md:text-2xl font-bold text-off-white">
+              LiDAR &middot; Thermal
+            </div>
+            <p class="text-xs text-white/55 mt-1">
+              Synchronized multispectral, 3D point-cloud &amp; EO/IR optics
+            </p>
+          </div>
+          <div
+            class="glisse-glass relative overflow-hidden rounded-2xl p-5 bg-[#0a0a0a]/80"
+          >
+            <div
+              class="glisse-glass-sheen absolute inset-x-0 top-0 h-14 pointer-events-none"
+            ></div>
+            <div
+              class="font-mono text-[0.6rem] uppercase tracking-[2px] text-gold/80 mb-1.5"
+            >
+              Navigation Stack
+            </div>
+            <div class="font-lora text-xl md:text-2xl font-bold text-off-white">
+              GPS-Denied VIO
+            </div>
+            <p class="text-xs text-white/55 mt-1">
+              SLAM, optical flow &amp; obstacle avoidance indoors
+            </p>
+          </div>
+          <div
+            class="glisse-glass relative overflow-hidden rounded-2xl p-5 bg-[#0a0a0a]/80"
+          >
+            <div
+              class="glisse-glass-sheen absolute inset-x-0 top-0 h-14 pointer-events-none"
+            ></div>
+            <div
+              class="font-mono text-[0.6rem] uppercase tracking-[2px] text-gold/80 mb-1.5"
+            >
+              Turnkey Testbeds
+            </div>
+            <div class="font-lora text-xl md:text-2xl font-bold text-off-white">
+              DGCA-Aligned Labs
+            </div>
+            <p class="text-xs text-white/55 mt-1">
+              Indoor flight cages, telemetry desks &amp; simulators
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====== SECTION 1: AUTONOMOUS SYSTEMS & CUSTOM PAYLOADS ====== -->
+      <section
+        id="autonomous-systems"
+        class="scroll-mt-32 container max-w-[1300px] mx-auto px-5 sm:px-8 md:px-12 mb-24 md:mb-32"
+      >
+        <div
+          class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 pb-6 border-b border-white/10"
+        >
+          <div>
+            <span
+              class="font-mono text-[0.68rem] uppercase tracking-[3px] text-gold block mb-3"
+              >AUTONOMY // 01</span
+            >
+            <h2
+              class="font-lora font-bold text-[clamp(1.75rem,3.4vw,2.75rem)] leading-tight text-off-white"
+            >
+              Autonomous Systems &amp; Custom Payloads
+            </h2>
+          </div>
+          <p
+            class="text-sm md:text-base text-white/65 max-w-xl leading-relaxed"
+          >
+            Bespoke aerial robotics architectures pairing redundant flight
+            controllers with edge-AI companion compute, modular sensor pods, and
+            resilient navigation in contested or indoor airspace.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Card 1: Edge Compute Flight Computers & Companion Processors -->
+          <article
+            class="lg:col-span-5 glisse-glass relative overflow-hidden rounded-[24px] p-6 md:p-8 bg-[#0a0a0a]/85 flex flex-col justify-between"
+          >
+            <div
+              class="glisse-glass-sheen absolute inset-x-0 top-0 h-24 pointer-events-none"
+            ></div>
+            <div class="relative z-10">
+              <div class="flex items-center justify-between gap-3 mb-5">
+                <span
+                  class="font-mono text-[0.62rem] uppercase tracking-[2px] text-gold px-2.5 py-1 rounded-full border border-gold/30 bg-gold/10"
+                >
+                  Edge Avionics
+                </span>
+                <span class="font-mono text-[0.62rem] text-white/35">
+                  UAV_01A
+                </span>
+              </div>
+              <h3 class="font-lora text-2xl font-bold text-off-white mb-3">
+                Edge Compute Flight Computers
+              </h3>
+              <p class="text-sm text-white/65 leading-relaxed mb-6">
+                Deterministic low-level flight controllers fused with dedicated
+                companion processors running
+                <strong class="text-off-white font-medium"
+                  >NVIDIA Jetson</strong
+                >
+                and
+                <strong class="text-off-white font-medium"
+                  >Raspberry Pi CM4</strong
+                >
+                carrier boards for autonomous trajectory planning and onboard
+                vision inference.
+              </p>
+              <ul class="space-y-3 text-sm text-white/80">
+                <li class="flex items-start gap-3">
+                  <span
+                    class="mt-1.5 w-1.5 h-1.5 rounded-full bg-gold shrink-0"
+                  ></span>
+                  <span>
+                    <strong class="text-off-white font-medium"
+                      >Companion Compute Architecture:</strong
+                    >
+                    NVIDIA Jetson Orin NX/Nano and Raspberry Pi CM4 modules
+                    bridged via high-speed UART, CAN-FD, and Gigabit Ethernet.
+                  </span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span
+                    class="mt-1.5 w-1.5 h-1.5 rounded-full bg-gold shrink-0"
+                  ></span>
+                  <span>
+                    <strong class="text-off-white font-medium"
+                      >Redundant Flight Control:</strong
+                    >
+                    Triple-IMU damped autopilot stacks with PX4/ArduPilot
+                    MAVLink telemetry and deterministic failsafe state machines.
+                  </span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span
+                    class="mt-1.5 w-1.5 h-1.5 rounded-full bg-gold shrink-0"
+                  ></span>
+                  <span>
+                    <strong class="text-off-white font-medium"
+                      >On-Device AI Pipelines:</strong
+                    >
+                    TensorRT-accelerated object detection, target tracking, and
+                    in-flight anomaly scoring without cloud round-trips.
+                  </span>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Card 2: Custom Sensor Pods -->
+          <article
+            class="lg:col-span-4 glisse-glass-card relative overflow-hidden rounded-[24px] p-6 md:p-8 bg-[#0a0a0a]/75 flex flex-col justify-between"
+          >
+            <div class="relative z-10">
+              <div class="flex items-center justify-between gap-3 mb-5">
+                <span
+                  class="font-mono text-[0.62rem] uppercase tracking-[2px] text-gold px-2.5 py-1 rounded-full border border-gold/25 bg-gold/5"
+                >
+                  Modular Payloads
+                </span>
+                <span class="font-mono text-[0.62rem] text-white/35">
+                  UAV_01B
+                </span>
+              </div>
+              <h3 class="font-lora text-2xl font-bold text-off-white mb-3">
+                Custom Sensor Pods
+              </h3>
+              <p class="text-sm text-white/65 leading-relaxed mb-6">
+                Quick-release payload housings integrating
+                <strong class="text-off-white font-medium">LiDAR</strong>,
+                <strong class="text-off-white font-medium">multispectral</strong
+                >, and
+                <strong class="text-off-white font-medium">thermal</strong>
+                imaging modules with precision PPS synchronization.
+              </p>
+              <ul class="space-y-3 text-sm text-white/80">
+                <li class="flex items-start gap-3">
+                  <span
+                    class="mt-1.5 w-1.5 h-1.5 rounded-full bg-gold shrink-0"
+                  ></span>
+                  <span>
+                    <strong class="text-off-white font-medium"
+                      >3D LiDAR Scanners:</strong
+                    >
+                    Multi-return solid-state and spinning LiDAR pods for dense
+                    structural and canopy point-cloud reconstruction.
+                  </span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span
+                    class="mt-1.5 w-1.5 h-1.5 rounded-full bg-gold shrink-0"
+                  ></span>
+                  <span>
+                    <strong class="text-off-white font-medium"
+                      >Multispectral &amp; Thermal Arrays:</strong
+                    >
+                    Synchronized narrow-band multispectral sensors and
+                    radiometric LWIR thermal cores for precision diagnostics.
+                  </span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span
+                    class="mt-1.5 w-1.5 h-1.5 rounded-full bg-gold shrink-0"
+                  ></span>
+                  <span>
+                    <strong class="text-off-white font-medium"
+                      >Stabilized Quick-Mount Bus:</strong
+                    >
+                    Vibration-isolated carbon pods with unified power, trigger,
+                    and Ethernet telemetry interfaces.
+                  </span>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Card 3: GPS-Denied Navigation -->
+          <article
+            class="lg:col-span-3 glisse-glass-card relative overflow-hidden rounded-[24px] p-6 md:p-8 bg-[#0a0a0a]/75 flex flex-col justify-between"
+          >
+            <div class="relative z-10">
+              <div class="flex items-center justify-between gap-3 mb-5">
+                <span
+                  class="font-mono text-[0.62rem] uppercase tracking-[2px] text-gold px-2.5 py-1 rounded-full border border-gold/25 bg-gold/5"
+                >
+                  Resilient Guidance
+                </span>
+                <span class="font-mono text-[0.62rem] text-white/35">
+                  UAV_01C
+                </span>
+              </div>
+              <h3 class="font-lora text-2xl font-bold text-off-white mb-3">
+                GPS-Denied Navigation
+              </h3>
+              <p class="text-sm text-white/65 leading-relaxed mb-6">
+                Sensor-fused localization engineered for reliable autonomous
+                flight across
+                <strong class="text-off-white font-medium">GPS-denied</strong>
+                environments—from steel warehouses to tunnels and urban canyons.
+              </p>
+              <ul class="space-y-3 text-sm text-white/80">
+                <li class="flex items-start gap-3">
+                  <span
+                    class="mt-1.5 w-1.5 h-1.5 rounded-full bg-gold shrink-0"
+                  ></span>
+                  <span>
+                    <strong class="text-off-white font-medium"
+                      >VIO &amp; 3D SLAM:</strong
+                    >
+                    Stereo visual-inertial odometry fused with LiDAR odometry
+                    for drift-bounded indoor positioning.
+                  </span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span
+                    class="mt-1.5 w-1.5 h-1.5 rounded-full bg-gold shrink-0"
+                  ></span>
+                  <span>
+                    <strong class="text-off-white font-medium"
+                      >Reactive Obstacle Avoidance:</strong
+                    >
+                    360-degree depth sensing and real-time OctoMap path
+                    replanning around dynamic structural hazards.
+                  </span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span
+                    class="mt-1.5 w-1.5 h-1.5 rounded-full bg-gold shrink-0"
+                  ></span>
+                  <span>
+                    <strong class="text-off-white font-medium"
+                      >RF-Link Failover:</strong
+                    >
+                    Autonomous return-to-anchor and safe precision landing when
+                    GNSS or command telemetry degrades.
+                  </span>
+                </li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ====== SECTION 2: SURVEY & SURVEILLANCE DRONES ====== -->
+      <section
+        id="surveillance-drones"
+        class="scroll-mt-32 container max-w-[1300px] mx-auto px-5 sm:px-8 md:px-12 mb-24 md:mb-32"
+      >
+        <div
+          class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 pb-6 border-b border-white/10"
+        >
+          <div>
+            <span
+              class="font-mono text-[0.68rem] uppercase tracking-[3px] text-gold block mb-3"
+              >OPERATIONS // 02</span
+            >
+            <h2
+              class="font-lora font-bold text-[clamp(1.75rem,3.4vw,2.75rem)] leading-tight text-off-white"
+            >
+              Survey &amp; Surveillance Drones
+            </h2>
+          </div>
+          <p
+            class="text-sm md:text-base text-white/65 max-w-xl leading-relaxed"
+          >
+            Endurance multi-rotor and VTOL aircraft built for automated
+            perimeter patrols, high-voltage industrial inspection, multispectral
+            mapping, and survey-grade topographic reconstruction.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Featured Mission Architecture Card -->
+          <article
+            class="lg:col-span-12 glisse-glass relative overflow-hidden rounded-[28px] p-6 sm:p-8 md:p-10 bg-[#0a0a0a]/90"
+          >
+            <div
+              class="glisse-glass-sheen absolute inset-x-0 top-0 h-28 pointer-events-none"
+            ></div>
+            <div
+              class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+            >
+              <div class="lg:col-span-6">
+                <div class="flex items-center gap-3 mb-4">
+                  <span
+                    class="font-mono text-[0.62rem] uppercase tracking-[2px] text-gold px-3 py-1 rounded-full border border-gold/35 bg-gold/10"
+                  >
+                    Enterprise Aerial Fleets
+                  </span>
+                  <span class="font-mono text-[0.62rem] text-white/40">
+                    OPS_02A
+                  </span>
+                </div>
+                <h3
+                  class="font-lora text-2xl md:text-3xl font-bold text-off-white mb-4"
+                >
+                  Long-Range Industrial Inspection, Patrol &amp; Survey
+                </h3>
+                <p
+                  class="text-sm md:text-base text-white/70 leading-relaxed mb-6"
+                >
+                  ASTR AI deploys weather-sealed, RTK-enabled aerial fleets that
+                  execute repeatable flight corridors with zero pilot fatigue.
+                  Every mission streams encrypted telemetry and high-resolution
+                  captures directly into enterprise asset management and GIS
+                  dashboards.
+                </p>
+                <div class="flex flex-wrap gap-2">
+                  <span
+                    class="font-mono text-[0.65rem] px-3 py-1.5 rounded-lg border border-white/10 bg-white/[0.03] text-white/80"
+                  >
+                    RTK / PPK Geotagging
+                  </span>
+                  <span
+                    class="font-mono text-[0.65rem] px-3 py-1.5 rounded-lg border border-white/10 bg-white/[0.03] text-white/80"
+                  >
+                    Encrypted C2 Telemetry
+                  </span>
+                  <span
+                    class="font-mono text-[0.65rem] px-3 py-1.5 rounded-lg border border-white/10 bg-white/[0.03] text-white/80"
+                  >
+                    Autonomous Dock Ready
+                  </span>
+                  <span
+                    class="font-mono text-[0.65rem] px-3 py-1.5 rounded-lg border border-white/10 bg-white/[0.03] text-white/80"
+                  >
+                    IP54 All-Weather Airframes
+                  </span>
+                </div>
+              </div>
+
+              <!-- 3 Mission Sub-Grid -->
+              <div
+                class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-3.5"
+              >
+                <div
+                  class="glisse-glass-card rounded-2xl p-4 bg-black/50 flex flex-col justify-between"
+                >
+                  <div>
+                    <div
+                      class="font-mono text-[0.6rem] uppercase tracking-[2px] text-gold mb-2"
+                    >
+                      Asset Integrity
+                    </div>
+                    <div
+                      class="font-lora text-xl font-bold text-off-white mb-2"
+                    >
+                      Industrial Inspection
+                    </div>
+                    <p class="text-xs text-white/60 leading-relaxed">
+                      Long-range industrial inspection for solar arrays, power
+                      grids, pipelines, towers, and flare stacks with automated
+                      defect reporting.
+                    </p>
+                  </div>
+                  <div
+                    class="mt-4 pt-3 border-t border-white/10 font-mono text-[0.6rem] text-white/50"
+                  >
+                    Optical Zoom + Thermal
+                  </div>
+                </div>
+
+                <div
+                  class="glisse-glass-card rounded-2xl p-4 bg-black/50 flex flex-col justify-between"
+                >
+                  <div>
+                    <div
+                      class="font-mono text-[0.6rem] uppercase tracking-[2px] text-gold mb-2"
+                    >
+                      Autonomous Security
+                    </div>
+                    <div
+                      class="font-lora text-xl font-bold text-off-white mb-2"
+                    >
+                      Perimeter Patrol
+                    </div>
+                    <p class="text-xs text-white/60 leading-relaxed">
+                      Automated perimeter security patrol with scheduled
+                      waypoint sweeps, night-vision thermal tracking, and live
+                      SOC VMS dispatch.
+                    </p>
+                  </div>
+                  <div
+                    class="mt-4 pt-3 border-t border-white/10 font-mono text-[0.6rem] text-white/50"
+                  >
+                    24/7 Dispatch Ready
+                  </div>
+                </div>
+
+                <div
+                  class="glisse-glass-card rounded-2xl p-4 bg-black/50 flex flex-col justify-between"
+                >
+                  <div>
+                    <div
+                      class="font-mono text-[0.6rem] uppercase tracking-[2px] text-gold mb-2"
+                    >
+                      Geospatial Accuracy
+                    </div>
+                    <div
+                      class="font-lora text-xl font-bold text-off-white mb-2"
+                    >
+                      Photogrammetry
+                    </div>
+                    <p class="text-xs text-white/60 leading-relaxed">
+                      High-accuracy aerial photogrammetry &amp; topographic
+                      surveying generating sub-centimeter orthomosaics, DEMs,
+                      and volume audits.
+                    </p>
+                  </div>
+                  <div
+                    class="mt-4 pt-3 border-t border-white/10 font-mono text-[0.6rem] text-white/50"
+                  >
+                    &lt; 2 cm RTK Precision
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: Multispectral Mapping -->
+          <article
+            class="lg:col-span-6 glisse-glass-card relative overflow-hidden rounded-[24px] p-6 md:p-8 bg-[#0a0a0a]/80"
+          >
+            <div class="flex items-center justify-between gap-3 mb-5">
+              <span
+                class="font-mono text-[0.62rem] uppercase tracking-[2px] text-gold px-2.5 py-1 rounded-full border border-gold/25 bg-gold/5"
+              >
+                Spectral Intelligence
+              </span>
+              <span class="font-mono text-[0.62rem] text-white/35"
+                >OPS_02B</span
+              >
+            </div>
+            <h3 class="font-lora text-2xl font-bold text-off-white mb-3">
+              Multispectral Mapping &amp; Environmental Telemetry
+            </h3>
+            <p class="text-sm text-white/65 leading-relaxed mb-6">
+              Precision multispectral mapping campaigns capturing calibrated
+              red-edge and near-infrared bands to quantify vegetation stress,
+              watershed runoff, mining reclamation, and large-acreage agronomy.
+            </p>
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <div
+                class="rounded-xl border border-white/10 bg-white/[0.02] p-3.5"
+              >
+                <div
+                  class="font-mono text-[0.58rem] text-gold/80 uppercase mb-1"
+                >
+                  Spectral Outputs
+                </div>
+                <div class="text-white/85 font-medium">
+                  NDVI, NDRE, Chlorophyll &amp; Radiometric Calibration
+                </div>
+              </div>
+              <div
+                class="rounded-xl border border-white/10 bg-white/[0.02] p-3.5"
+              >
+                <div
+                  class="font-mono text-[0.58rem] text-gold/80 uppercase mb-1"
+                >
+                  GIS Deliverables
+                </div>
+                <div class="text-white/85 font-medium">
+                  GeoTIFF Layers, Contour DXF &amp; 3D Mesh Twins
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: Thermal Inspection & Security Ops -->
+          <article
+            class="lg:col-span-6 glisse-glass-card relative overflow-hidden rounded-[24px] p-6 md:p-8 bg-[#0a0a0a]/80"
+          >
+            <div class="flex items-center justify-between gap-3 mb-5">
+              <span
+                class="font-mono text-[0.62rem] uppercase tracking-[2px] text-gold px-2.5 py-1 rounded-full border border-gold/25 bg-gold/5"
+              >
+                Radiometric Vision
+              </span>
+              <span class="font-mono text-[0.62rem] text-white/35"
+                >OPS_02C</span
+              >
+            </div>
+            <h3 class="font-lora text-2xl font-bold text-off-white mb-3">
+              Thermal Inspection &amp; Night Surveillance
+            </h3>
+            <p class="text-sm text-white/65 leading-relaxed mb-6">
+              Dual-sensor EO/IR gimbals execute automated thermal inspection
+              runs to pinpoint photovoltaic hot cells, substation overheating,
+              structural insulation leaks, and nocturnal perimeter intrusions.
+            </p>
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <div
+                class="rounded-xl border border-white/10 bg-white/[0.02] p-3.5"
+              >
+                <div
+                  class="font-mono text-[0.58rem] text-gold/80 uppercase mb-1"
+                >
+                  Thermal Resolution
+                </div>
+                <div class="text-white/85 font-medium">
+                  640&times;512 Radiometric LWIR &amp; Optical Fusion
+                </div>
+              </div>
+              <div
+                class="rounded-xl border border-white/10 bg-white/[0.02] p-3.5"
+              >
+                <div
+                  class="font-mono text-[0.58rem] text-gold/80 uppercase mb-1"
+                >
+                  Command Integration
+                </div>
+                <div class="text-white/85 font-medium">
+                  RTSP / WebRTC Streams &amp; Automated Anomaly Logs
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ====== SECTION 3: TURNKEY DRONE LABS & FLIGHT TESTBEDS ====== -->
+      <section
+        id="drone-labs"
+        class="scroll-mt-32 container max-w-[1300px] mx-auto px-5 sm:px-8 md:px-12 mb-24 md:mb-32"
+      >
+        <div
+          class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 pb-6 border-b border-white/10"
+        >
+          <div>
+            <span
+              class="font-mono text-[0.68rem] uppercase tracking-[3px] text-gold block mb-3"
+              >TESTBEDS // 03</span
+            >
+            <h2
+              class="font-lora font-bold text-[clamp(1.75rem,3.4vw,2.75rem)] leading-tight text-off-white"
+            >
+              Turnkey Drone Labs &amp; Flight Testbeds
+            </h2>
+          </div>
+          <p
+            class="text-sm md:text-base text-white/65 max-w-xl leading-relaxed"
+          >
+            Complete indoor aerial robotics laboratories for universities,
+            defense R&amp;D centers, and enterprise engineering teams—built from
+            structural netting and calibration benches to regulatory training.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Card 1: Turnkey Indoor Flight Cages -->
+          <article
+            class="glisse-glass relative overflow-hidden rounded-[24px] p-6 md:p-8 bg-[#0a0a0a]/85"
+          >
+            <div
+              class="glisse-glass-sheen absolute inset-x-0 top-0 h-20 pointer-events-none"
+            ></div>
+            <div class="relative z-10">
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <span
+                  class="font-mono text-[0.62rem] uppercase tracking-[2px] text-gold px-2.5 py-1 rounded-full border border-gold/30 bg-gold/10"
+                >
+                  Enclosed Test Arena
+                </span>
+                <span class="font-mono text-[0.62rem] text-white/35"
+                  >LAB_03A</span
+                >
+              </div>
+              <h3 class="font-lora text-2xl font-bold text-off-white mb-3">
+                Turnkey Indoor Flight Cages
+              </h3>
+              <p class="text-sm text-white/65 leading-relaxed mb-5">
+                Custom-spanned indoor flight cages built with high-tensile
+                modular safety netting, rigid truss frames, acoustic baffling,
+                and optical/UWB motion-capture anchors for safe single-UAV and
+                multi-agent swarm validation indoors.
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span
+                  class="font-mono text-[0.62rem] px-2.5 py-1 rounded border border-white/10 text-white/70"
+                >
+                  High-Tensile Safety Netting
+                </span>
+                <span
+                  class="font-mono text-[0.62rem] px-2.5 py-1 rounded border border-white/10 text-white/70"
+                >
+                  MoCap &amp; UWB Anchors
+                </span>
+                <span
+                  class="font-mono text-[0.62rem] px-2.5 py-1 rounded border border-white/10 text-white/70"
+                >
+                  E-Stop Safety Interlocks
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: Telemetry Command Desks & Simulators -->
+          <article
+            class="glisse-glass-card relative overflow-hidden rounded-[24px] p-6 md:p-8 bg-[#0a0a0a]/80"
+          >
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <span
+                class="font-mono text-[0.62rem] uppercase tracking-[2px] text-gold px-2.5 py-1 rounded-full border border-gold/25 bg-gold/5"
+              >
+                Mission Control
+              </span>
+              <span class="font-mono text-[0.62rem] text-white/35"
+                >LAB_03B</span
+              >
+            </div>
+            <h3 class="font-lora text-2xl font-bold text-off-white mb-3">
+              Telemetry Command Desks &amp; Simulators
+            </h3>
+            <p class="text-sm text-white/65 leading-relaxed mb-5">
+              Operator-ready telemetry command desks equipped with multi-monitor
+              QGroundControl/Mission Planner consoles, dual-band RF ground
+              stations, and GPU-accelerated SITL/HITL simulators for pre-flight
+              control-loop validation.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span
+                class="font-mono text-[0.62rem] px-2.5 py-1 rounded border border-white/10 text-white/70"
+              >
+                Telemetry Command Desks
+              </span>
+              <span
+                class="font-mono text-[0.62rem] px-2.5 py-1 rounded border border-white/10 text-white/70"
+              >
+                PX4 / Gazebo SITL &amp; HITL
+              </span>
+              <span
+                class="font-mono text-[0.62rem] px-2.5 py-1 rounded border border-white/10 text-white/70"
+              >
+                Black-Box Flight Logging
+              </span>
+            </div>
+          </article>
+
+          <!-- Card 3: Calibration Fixtures, Assembly & Charging Stations -->
+          <article
+            class="glisse-glass-card relative overflow-hidden rounded-[24px] p-6 md:p-8 bg-[#0a0a0a]/80"
+          >
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <span
+                class="font-mono text-[0.62rem] uppercase tracking-[2px] text-gold px-2.5 py-1 rounded-full border border-gold/25 bg-gold/5"
+              >
+                Engineering &amp; Power Bay
+              </span>
+              <span class="font-mono text-[0.62rem] text-white/35"
+                >LAB_03C</span
+              >
+            </div>
+            <h3 class="font-lora text-2xl font-bold text-off-white mb-3">
+              Calibration Fixtures, Assembly &amp; Charging Bays
+            </h3>
+            <p class="text-sm text-white/65 leading-relaxed mb-5">
+              Purpose-built ESD assembly benches, precision optical and IMU
+              sensor calibration fixtures, thrust-stand test rigs, and
+              fire-contained LiPo battery charging stations engineered for
+              continuous fleet turnaround.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span
+                class="font-mono text-[0.62rem] px-2.5 py-1 rounded border border-white/10 text-white/70"
+              >
+                Sensor Calibration Fixtures
+              </span>
+              <span
+                class="font-mono text-[0.62rem] px-2.5 py-1 rounded border border-white/10 text-white/70"
+              >
+                Battery Charging Stations
+              </span>
+              <span
+                class="font-mono text-[0.62rem] px-2.5 py-1 rounded border border-white/10 text-white/70"
+              >
+                ESD Assembly Benches
+              </span>
+            </div>
+          </article>
+
+          <!-- Card 4: DGCA-Compliant Curriculum & Training -->
+          <article
+            class="glisse-glass relative overflow-hidden rounded-[24px] p-6 md:p-8 bg-[#0a0a0a]/85"
+          >
+            <div
+              class="glisse-glass-sheen absolute inset-x-0 top-0 h-20 pointer-events-none"
+            ></div>
+            <div class="relative z-10">
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <span
+                  class="font-mono text-[0.62rem] uppercase tracking-[2px] text-gold px-2.5 py-1 rounded-full border border-gold/30 bg-gold/10"
+                >
+                  Curriculum &amp; Compliance
+                </span>
+                <span class="font-mono text-[0.62rem] text-white/35"
+                  >LAB_03D</span
+                >
+              </div>
+              <h3 class="font-lora text-2xl font-bold text-off-white mb-3">
+                DGCA-Compliant Training Frameworks
+              </h3>
+              <p class="text-sm text-white/65 leading-relaxed mb-5">
+                Structured academic syllabi and enterprise operator programs
+                built around
+                <strong class="text-off-white font-medium">DGCA</strong>
+                compliant training frameworks—covering UAS rules, NPNT airspace
+                compliance, propulsion diagnostics, autonomy coding, and
+                structured flight-hour certification tracks.
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span
+                  class="font-mono text-[0.62rem] px-2.5 py-1 rounded border border-white/10 text-white/70"
+                >
+                  DGCA Airspace SOPs
+                </span>
+                <span
+                  class="font-mono text-[0.62rem] px-2.5 py-1 rounded border border-white/10 text-white/70"
+                >
+                  ROS 2 &amp; PX4 Lab Modules
+                </span>
+                <span
+                  class="font-mono text-[0.62rem] px-2.5 py-1 rounded border border-white/10 text-white/70"
+                >
+                  Faculty Enablement
+                </span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ====== SECTION 4: FLIGHT SYSTEMS SPECIFICATION MATRIX ====== -->
+      <section
+        id="flight-specs"
+        class="scroll-mt-32 container max-w-[1300px] mx-auto px-5 sm:px-8 md:px-12 mb-24 md:mb-32"
+      >
+        <div
+          class="glisse-glass relative overflow-hidden rounded-[28px] p-6 sm:p-8 md:p-10 bg-[#0a0a0a]/85"
+        >
+          <div
+            class="glisse-glass-sheen absolute inset-x-0 top-0 h-24 pointer-events-none"
+          ></div>
+          <div class="relative z-10">
+            <div class="mb-8">
+              <span
+                class="font-mono text-[0.65rem] uppercase tracking-[3px] text-gold block mb-2"
+                >FLIGHT_SYSTEMS_SPECIFICATIONS</span
+              >
+              <h2
+                class="font-lora text-2xl md:text-3xl font-bold text-off-white"
+              >
+                Operational Tiers &amp; Validation Standards
+              </h2>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse min-w-[640px]">
+                <thead>
+                  <tr
+                    class="border-b border-white/15 font-mono text-[0.65rem] uppercase tracking-[2px] text-gold/90"
+                  >
+                    <th class="py-3.5 pr-4">System Domain</th>
+                    <th class="py-3.5 px-4">Compute &amp; Sensor Stack</th>
+                    <th class="py-3.5 px-4">Guidance &amp; Telemetry</th>
+                    <th class="py-3.5 pl-4">Certification &amp; SLA</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-white/10 text-sm text-white/75">
+                  <tr>
+                    <td class="py-4 pr-4 font-medium text-off-white">
+                      Autonomous Systems &amp; Payloads
+                    </td>
+                    <td class="py-4 px-4">
+                      NVIDIA Jetson / Raspberry Pi CM4, LiDAR, Multispectral
+                      &amp; Thermal Pods
+                    </td>
+                    <td class="py-4 px-4">
+                      GPS-Denied VIO / 3D SLAM, ROS 2 &amp; MAVLink
+                    </td>
+                    <td class="py-4 pl-4 font-mono text-xs text-gold/90">
+                      HITL Bench Validated &bull; Failsafe Verified
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="py-4 pr-4 font-medium text-off-white">
+                      Survey &amp; Surveillance Fleets
+                    </td>
+                    <td class="py-4 px-4">
+                      EO/IR Zoom Gimbals, Radiometric Thermal, PPK/RTK Cameras
+                    </td>
+                    <td class="py-4 px-4">
+                      Automated Waypoint Patrol, Encrypted AES-256 C2 Link
+                    </td>
+                    <td class="py-4 pl-4 font-mono text-xs text-gold/90">
+                      &lt; 2 cm Survey Accuracy &bull; Fleet AMC
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="py-4 pr-4 font-medium text-off-white">
+                      Turnkey Drone Labs &amp; Testbeds
+                    </td>
+                    <td class="py-4 px-4">
+                      Indoor Flight Cages, Telemetry Desks, Calibration &amp;
+                      Charging Bays
+                    </td>
+                    <td class="py-4 px-4">
+                      MoCap / UWB Tracking &amp; Gazebo SITL Simulators
+                    </td>
+                    <td class="py-4 pl-4 font-mono text-xs text-gold/90">
+                      DGCA-Aligned Curriculum &bull; Turnkey Handover
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====== SECTION 5: FLIGHT SYSTEMS CTA ====== -->
+      <section class="container max-w-[1300px] mx-auto px-5 sm:px-8 md:px-12">
+        <div
+          class="glisse-glass relative overflow-hidden rounded-[32px] p-8 sm:p-10 md:p-14 bg-[#0a0a0a]/90 text-center"
+        >
+          <div
+            class="glisse-glass-sheen absolute inset-x-0 top-0 h-32 pointer-events-none"
+          ></div>
+          <div class="relative z-10 max-w-2xl mx-auto">
+            <span
+              class="font-mono text-[0.65rem] uppercase tracking-[3px] text-gold block mb-4"
+              >FLIGHT SYSTEMS &amp; TESTBED DEPLOYMENT</span
+            >
+            <h2
+              class="font-lora font-bold text-[clamp(1.75rem,3.5vw,2.75rem)] leading-tight text-off-white mb-4"
+            >
+              Commission Your Autonomous Flight Stack
+            </h2>
+            <p class="text-sm md:text-base text-white/65 leading-relaxed mb-8">
+              Share your payload endurance targets, inspection corridors, or
+              academic flight-cage dimensions. Our robotics engineers deliver a
+              complete airframe spec, sensor integration plan, and lab
+              commissioning roadmap.
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-4">
+              <a
+                href="connect.html"
+                class="inline-flex items-center gap-2 rounded-full px-7 py-3.5 bg-gold text-[#000000] font-mono text-xs font-semibold uppercase tracking-[2px] hover:bg-gold-light transition-colors"
+              >
+                Request Flight Systems Consultation
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+              <a
+                href="solutions.html"
+                class="glisse-glass-card inline-flex items-center gap-2 rounded-full px-6 py-3.5 font-mono text-xs uppercase tracking-[2px] text-white/80 hover:text-gold"
+              >
+                <span aria-hidden="true">&larr;</span>
+                All Solutions Domains
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <astr-footer></astr-footer>
+
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
