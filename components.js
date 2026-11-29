@@ -184,7 +184,7 @@ class AstrNavbar extends HTMLElement {
                     href="hardware.html#turnkey-labs"
                     class="glisse-menu-item group flex items-center justify-between text-[0.85rem] font-lora text-white/85 hover:text-white py-1.5 px-2.5 rounded-xl focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
                   >
-                    <span class="group-hover:text-gold transition-colors font-medium">AV, Displays &amp; Labs</span>
+                    <span class="group-hover:text-gold transition-colors font-medium">AV &amp; Video Displays</span>
                     <span class="text-[0.7rem] text-white/30 group-hover:text-gold opacity-0 group-hover:opacity-100 transition-all transform group-hover:translate-x-0.5">↗</span>
                   </a>
                 </nav>

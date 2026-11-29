@@ -236,69 +236,6 @@ export function initHeroConsole() {
         },
       ],
     },
-    {
-      tag: 'Drone and Robotics Facilities',
-      title: 'Turnkey Drone Arenas & Robotics Labs',
-      desc: 'Indoor flight safety net cages with training quadcopters, paired with student robotics workbenches, Arduino and Raspberry Pi kits, and 3-year lesson plans.',
-      img: '/Pictures/hardware/robotics-lab.png',
-      badge: 'DGCA and STEM Aligned',
-      jumpAnchor: '#laboratories',
-      bullets: [
-        {
-          label: 'Enclosed Indoor Flight Arena',
-          text: 'Heavy-duty impact safety netting enclosure for crash-safe drone pilot training.',
-          metric: 'Netted Arena',
-          cameraYaw: 0.45,
-        },
-        {
-          label: 'Autonomous Vision Robot Kits',
-          text: '6-Axis programmable arms, autonomous rovers, and Raspberry Pi AI vision sensors.',
-          metric: '6-Axis & Vision',
-          cameraYaw: 0.82,
-        },
-        {
-          label: 'STEM Robotics Curriculum',
-          text: 'Step-by-step teacher guides, DGCA-aligned drone coursework, and hands-on project labs.',
-          metric: '3-Year Syllabi',
-          cameraYaw: 0.60,
-        },
-      ],
-      hotspots: [
-        {
-          id: 'cage',
-          name: 'Indoor Protective Flight Cage',
-          tag: 'SAFETY CAGE',
-          desc: 'Heavy-duty safety netting enclosure allows students to learn drone piloting safely.',
-          metric: 'Netted Arena',
-          color: '#e6cd99',
-          x: 0,
-          y: -30,
-          z: 0,
-        },
-        {
-          id: 'drone',
-          name: 'Training Quadcopter with Guards',
-          tag: 'TRAINING DRONE',
-          desc: 'Equipped with propeller guards, auto-hover hold, and PC flight simulators.',
-          metric: 'Guarded Drone',
-          color: '#10b981',
-          x: 0,
-          y: 6,
-          z: 0,
-        },
-        {
-          id: 'robot_arm',
-          name: '6-Axis Robotics Workbench',
-          tag: 'ROBOTICS BENCH',
-          desc: 'Anti-static worktables with programmable robotic arms and safe soldering exhaust.',
-          metric: '6-Axis Arm',
-          color: '#38bdf8',
-          x: 64,
-          y: 18,
-          z: -20,
-        },
-      ],
-    },
   ];
 
   // --- DOM Elements ---
@@ -1013,107 +950,6 @@ export function initHeroConsole() {
     }
   }
 
-  // --- MODEL 4: DRONE FLIGHT CAGE & ROBOTICS LAB ---
-  function renderDroneLab(cx, cy) {
-    // Safety Flight Netting Cage Enclosure
-    drawBox(
-      cx,
-      cy,
-      0,
-      -2,
-      0,
-      120,
-      120,
-      120,
-      'rgba(230, 205, 153, 0.35)',
-      'rgba(230, 205, 153, 0.02)',
-      1.2
-    );
-
-    // Helipad Target on floor
-    const padP = project(0, 58, 0, cx, cy);
-    ctx.strokeStyle = 'rgba(230, 205, 153, 0.5)';
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.arc(padP.x, padP.y, 24 * padP.scale, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.font = `${Math.floor(12 * padP.scale)}px monospace`;
-    ctx.fillStyle = 'rgba(230, 205, 153, 0.7)';
-    ctx.textAlign = 'center';
-    ctx.fillText('H', padP.x, padP.y + 4 * padP.scale);
-
-    // Hovering Quadcopter Drone inside cage with sinusoidal hover motion
-    const hoverY = 4 + Math.sin(tick * 3.5) * 8;
-    // Drone central body
-    drawBox(
-      cx,
-      cy,
-      0,
-      hoverY,
-      0,
-      20,
-      6,
-      20,
-      'rgba(16, 185, 129, 0.8)',
-      'rgba(16, 185, 129, 0.3)'
-    );
-
-    // 4 Motor Arms and Spinning Propellers
-    const armOffsets = [
-      [-18, -18],
-      [18, -18],
-      [18, 18],
-      [-18, 18],
-    ];
-    const rotorSpin = tick * 22;
-
-    armOffsets.forEach(([ax, az], idx) => {
-      // Motor Arm
-      const pArmCenter = project(0, hoverY, 0, cx, cy);
-      const pMotor = project(ax, hoverY - 1, az, cx, cy);
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.6)';
-      ctx.lineWidth = 1.2;
-      ctx.beginPath();
-      ctx.moveTo(pArmCenter.x, pArmCenter.y);
-      ctx.lineTo(pMotor.x, pMotor.y);
-      ctx.stroke();
-
-      // Motor Pod
-      ctx.fillStyle = idx < 2 ? '#ef4444' : '#10b981'; // Red front, Green rear nav lights
-      ctx.beginPath();
-      ctx.arc(pMotor.x, pMotor.y, 3 * pMotor.scale, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Spinning Propeller Disc
-      ctx.strokeStyle = 'rgba(230, 205, 153, 0.4)';
-      ctx.beginPath();
-      ctx.ellipse(
-        pMotor.x,
-        pMotor.y - 2,
-        9 * pMotor.scale,
-        3 * pMotor.scale,
-        rotorSpin + idx,
-        0,
-        Math.PI * 2
-      );
-      ctx.stroke();
-    });
-
-    // Robotics Assembly Bench to the right
-    drawBox(
-      cx,
-      cy,
-      64,
-      28,
-      -20,
-      24,
-      46,
-      32,
-      'rgba(56, 189, 248, 0.5)',
-      'rgba(10, 14, 20, 0.85)'
-    );
-  }
-
   // --- Render Interactive Hotspots & Hit Testing ---
   // --- Render Interactive Hotspots & Holographic Technical Callouts (Option B) ---
   function renderHotspots(cx, cy) {
@@ -1216,7 +1052,6 @@ export function initHeroConsole() {
     else if (modelIdx === 1) renderVideoWalls(cx, cy);
     else if (modelIdx === 2) renderCommandCenter(cx, cy);
     else if (modelIdx === 3) renderSmartClassroom(cx, cy);
-    else if (modelIdx === 4) renderDroneLab(cx, cy);
     ctx.restore();
   }
 
@@ -2929,246 +2764,7 @@ export function initWhiteboardCanvas() {
   });
 }
 
-export function initDroneLabEngine() {
-  const lCanvas = document.getElementById('labFloorplanCanvas');
-  if (!lCanvas) return;
-  const lpCtx = lCanvas.getContext('2d');
-
-  const zoneBtns = document.querySelectorAll('.lab-zone-btn');
-  const zoneTitle = document.getElementById('labZoneTitle');
-  const zoneStatus = document.getElementById('labZoneStatus');
-  const zoneDesc = document.getElementById('labZoneDesc');
-
-  let activeZoneIdx = 0;
-  let lpTick = 0;
-
-  const zones = [
-    {
-      name: 'Zone 01: Netted Flight Arena (6m × 6m × 4m)',
-      status: 'SAFETY INTERLOCKED',
-      desc: 'Heavy-duty safety netting, soft landing mats, motion sensors, and an emergency kill switch for safe indoor flying.',
-    },
-    {
-      name: 'Zone 02: Simulator Cockpits & Ground Station',
-      status: '6x FLIGHT SIM STATIONS',
-      desc: '6 PC simulator stations with real radio controllers so students master steering and emergency landing before flying actual drones.',
-    },
-    {
-      name: 'Zone 03: Robotics & Assembly Workbench',
-      status: 'ROBOTICS READY',
-      desc: 'Safe anti-static workbenches equipped with safe soldering exhausts, micro-computer kits (Raspberry Pi & Arduino), and 6-axis robotic arms.',
-    },
-  ];
-
-  function resizeLp() {
-    const rect = lCanvas.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    lCanvas.width = Math.floor(rect.width * dpr);
-    lCanvas.height = Math.floor(rect.height * dpr);
-    lpCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-  window.addEventListener('resize', resizeLp);
-  resizeLp();
-
-  function drawLabFloorplan() {
-    const rect = lCanvas.getBoundingClientRect();
-    const w = rect.width;
-    const h = rect.height;
-    lpCtx.clearRect(0, 0, w, h);
-    lpTick += 0.035;
-
-    // Blueprint Grid backdrop
-    lpCtx.strokeStyle = 'rgba(255, 255, 255, 0.06)';
-    lpCtx.lineWidth = 1;
-    for (let x = 0; x < w; x += 30) {
-      lpCtx.beginPath();
-      lpCtx.moveTo(x, 0);
-      lpCtx.lineTo(x, h);
-      lpCtx.stroke();
-    }
-    for (let y = 0; y < h; y += 30) {
-      lpCtx.beginPath();
-      lpCtx.moveTo(0, y);
-      lpCtx.lineTo(w, y);
-      lpCtx.stroke();
-    }
-
-    // Zone A: Flight Cage (Left 50%)
-    const z1Active = activeZoneIdx === 0;
-    lpCtx.fillStyle = z1Active
-      ? 'rgba(230, 205, 153, 0.12)'
-      : 'rgba(230, 205, 153, 0.04)';
-    lpCtx.fillRect(15, 15, w * 0.48, h - 30);
-    lpCtx.strokeStyle = z1Active ? '#e6cd99' : 'rgba(230, 205, 153, 0.3)';
-    lpCtx.lineWidth = z1Active ? 2 : 1;
-    lpCtx.strokeRect(15, 15, w * 0.48, h - 30);
-
-    // Helipad landing circle inside Zone A
-    const hx = 15 + (w * 0.48) / 2;
-    const hy = h / 2;
-    lpCtx.strokeStyle = 'rgba(230, 205, 153, 0.6)';
-    lpCtx.beginPath();
-    lpCtx.arc(hx, hy, 26, 0, Math.PI * 2);
-    lpCtx.stroke();
-
-    // Hovering drone dot
-    const dy = hy + Math.sin(lpTick * 3) * 5;
-    lpCtx.fillStyle = '#10b981';
-    lpCtx.beginPath();
-    lpCtx.arc(hx, dy, 5, 0, Math.PI * 2);
-    lpCtx.fill();
-
-    lpCtx.fillStyle = '#ffffff';
-    lpCtx.font = 'bold 9px monospace';
-    lpCtx.textAlign = 'center';
-    lpCtx.fillText('ZONE A // FLIGHT CAGE', hx, 32);
-
-    // Zone B: Simulator Stations (Top Right)
-    const z2Active = activeZoneIdx === 1;
-    lpCtx.fillStyle = z2Active
-      ? 'rgba(56, 189, 248, 0.12)'
-      : 'rgba(56, 189, 248, 0.04)';
-    lpCtx.fillRect(w * 0.53, 15, w * 0.43, (h - 35) / 2);
-    lpCtx.strokeStyle = z2Active ? '#38bdf8' : 'rgba(56, 189, 248, 0.3)';
-    lpCtx.lineWidth = z2Active ? 2 : 1;
-    lpCtx.strokeRect(w * 0.53, 15, w * 0.43, (h - 35) / 2);
-
-    lpCtx.fillStyle = '#38bdf8';
-    lpCtx.font = 'bold 9px monospace';
-    lpCtx.textAlign = 'center';
-    lpCtx.fillText('ZONE B // SIM COCKPITS', w * 0.53 + (w * 0.43) / 2, 32);
-
-    // Zone C: Robotics Assembly Bench (Bottom Right)
-    const z3Active = activeZoneIdx === 2;
-    const z3y = 20 + (h - 35) / 2;
-    lpCtx.fillStyle = z3Active
-      ? 'rgba(16, 185, 129, 0.12)'
-      : 'rgba(16, 185, 129, 0.04)';
-    lpCtx.fillRect(w * 0.53, z3y, w * 0.43, (h - 35) / 2);
-    lpCtx.strokeStyle = z3Active ? '#10b981' : 'rgba(16, 185, 129, 0.3)';
-    lpCtx.lineWidth = z3Active ? 2 : 1;
-    lpCtx.strokeRect(w * 0.53, z3y, w * 0.43, (h - 35) / 2);
-
-    lpCtx.fillStyle = '#10b981';
-    lpCtx.font = 'bold 9px monospace';
-    lpCtx.textAlign = 'center';
-    lpCtx.fillText(
-      'ZONE C // ROBOTICS BENCH',
-      w * 0.53 + (w * 0.43) / 2,
-      z3y + 18
-    );
-
-    requestAnimationFrame(drawLabFloorplan);
-  }
-  drawLabFloorplan();
-
-  // Direct click interaction on floorplan canvas
-  lCanvas.addEventListener('click', (e) => {
-    const rect = lCanvas.getBoundingClientRect();
-    const mx = e.clientX - rect.left;
-    const my = e.clientY - rect.top;
-    const w = rect.width;
-    const h = rect.height;
-
-    let clickedIdx;
-    if (mx < w * 0.5) {
-      clickedIdx = 0; // Zone A: Netted Flight Arena
-    } else if (my < 20 + (h - 35) / 2) {
-      clickedIdx = 1; // Zone B: CAD & Pilot Simulators
-    } else {
-      clickedIdx = 2; // Zone C: Robotics Bench
-    }
-
-    if (zoneBtns[clickedIdx]) {
-      zoneBtns[clickedIdx].click();
-    }
-  });
-
-  zoneBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      zoneBtns.forEach((b) => {
-        b.className =
-          'lab-zone-btn py-1.5 px-2.5 rounded-lg bg-white/5 border border-white/10 text-white/70 hover:text-white font-mono text-xs font-semibold transition-colors duration-200';
-      });
-      btn.className =
-        'lab-zone-btn active py-1.5 px-2.5 rounded-lg bg-gold text-black font-mono text-xs font-bold transition-colors duration-200 shadow-sm';
-
-      const idx = parseInt(btn.getAttribute('data-lab-zone'), 10);
-      activeZoneIdx = idx;
-      const z = zones[idx];
-      if (z) {
-        zoneTitle.textContent = z.name;
-        zoneStatus.textContent = z.status;
-        zoneDesc.textContent = z.desc;
-      }
-    });
-  });
-
-  // --- 3-Year Curriculum Tab Switcher ---
-  const currBtns = document.querySelectorAll('.curr-year-btn');
-  const currTag = document.getElementById('currModuleTag');
-  const currTitle = document.getElementById('currTitle');
-  const currDesc = document.getElementById('currDesc');
-  const currChecklist = document.getElementById('currChecklist');
-
-  const curriculumData = {
-    1: {
-      tag: 'ACADEMIC MODULE 101 // FLIGHT FOUNDATIONS',
-      title: 'Drone Assembly, Safety & Basic Piloting',
-      desc: 'Students assemble quadcopters from bare frames, master safe soldering on power distribution boards, and log mandatory simulator flight hours before transitioning to indoor cage piloting.',
-      checks: [
-        'Hands-on drone assembly, motor wiring & soldering safety',
-        'Radio controller setup & emergency safety switches',
-        '20 Hours certified simulator practice (hovering, navigation, winds)',
-        'Basic drone flight rules and safety standards',
-      ],
-    },
-    2: {
-      tag: 'ACADEMIC MODULE 201 // AUTONOMOUS DRONES',
-      title: 'Sensors, Camera Mapping & Autonomous Flight',
-      desc: 'Students add smart sensors, cameras, and onboard micro-computers (Raspberry Pi & Jetson) so drones fly preset GPS routes and avoid obstacles on their own.',
-      checks: [
-        'Autonomous waypoint navigation (plan and fly automated routes)',
-        'Obstacle avoidance with cameras and distance sensors',
-        'Aerial photography, 3D terrain mapping & crop health scanning',
-        'Automated return-to-home and low-battery safety fail-safes',
-      ],
-    },
-    3: {
-      tag: 'ACADEMIC MODULE 301 // ROBOTICS & SWARMS',
-      title: 'Robotic Arms, Swarms & Industry Automation',
-      desc: 'Advanced students program 6-axis robotic arms and coordinate multi-drone flight teams for automated factory and inspection tasks.',
-      checks: [
-        'Coordinated multi-drone flight teams communicating in real time',
-        'Onboard AI vision for recognizing objects and defects from the air',
-        'Programming 6-axis robotic arms for sorting and assembly',
-        'Final capstone engineering project evaluated with industry partners',
-      ],
-    },
-  };
-
-  currBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      currBtns.forEach((b) => {
-        b.className =
-          'curr-year-btn py-2 px-2 rounded-lg font-mono text-xs font-semibold text-center transition-colors duration-200 text-white/60 hover:text-white';
-      });
-      btn.className =
-        'curr-year-btn active py-2 px-2 rounded-lg font-mono text-xs font-bold text-center transition-colors duration-200 bg-gold text-black shadow-sm';
-
-      const yr = btn.getAttribute('data-curriculum-year');
-      const data = curriculumData[yr];
-      if (data) {
-        currTag.textContent = data.tag;
-        currTitle.textContent = data.title;
-        currDesc.textContent = data.desc;
-        currChecklist.innerHTML = data.checks
-          .map((c) => `<div>&check; ${c}</div>`)
-          .join('');
-      }
-    });
-  });
-}
+export function initDroneLabEngine() {}
 
 export function initAtlasLabSection() {
   if (typeof document === 'undefined') return;
@@ -3227,7 +2823,7 @@ export function initAtlasLabSection() {
     if (hasEntered) return;
     hasEntered = true;
 
-    // 0. Smoothly reveal the entire section and aura bloom
+    // Smoothly reveal the entire section and aura bloom
     section.classList.add('atlas-revealed');
 
     // 1. Headline words rise first (staggered)
@@ -3299,8 +2895,6 @@ export function initAtlasLabSection() {
   if (typeof window !== 'undefined' && window.location.hash === '#compute') {
     revealSection();
   }
-
-  observer.observe(section);
 }
 
 export function initAllHardwareInteractions() {
@@ -3311,7 +2905,6 @@ export function initAllHardwareInteractions() {
   initVisualDisplays();
   initAvSpaceSimulator();
   initWhiteboardCanvas();
-  initDroneLabEngine();
 }
 
 if (typeof document !== 'undefined') {

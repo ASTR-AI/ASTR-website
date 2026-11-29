@@ -105,7 +105,7 @@ test('hardware.html contains all required sections, anchors, meta tags, and offe
   for (const anchorId of [
     'networking-surveillance',
     'compute',
-    'turnkey-labs',
+    'visual-command',
   ]) {
     const sectionRegex = new RegExp(
       `<section\\b[^>]*\\bid=["']${anchorId}["'][^>]*>`,
@@ -137,7 +137,7 @@ test('hardware.html contains all required sections, anchors, meta tags, and offe
   assert.ok(
     text.includes('Hardware & Infrastructure') &&
       text.includes(
-        'High-Performance Compute, Intelligent Networking & Turnkey Labs'
+        'High-Performance Compute, Intelligent Networking'
       ),
     'Hero heading/sub-eyebrow must reflect Hardware & Infrastructure domain'
   );
@@ -174,10 +174,6 @@ test('hardware.html contains all required sections, anchors, meta tags, and offe
   assert.ok(
     text.includes('Smart Class') && text.includes('Auditorium'),
     'Smart Classrooms and Auditoriums must be included'
-  );
-  assert.ok(
-    text.includes('AI') && text.includes('Drone') && text.includes('Lab'),
-    'AI & Drone Research Labs must be included'
   );
 
   // Verify Consultation CTA linking to connect.html
