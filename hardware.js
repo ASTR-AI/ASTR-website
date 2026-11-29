@@ -2071,11 +2071,11 @@ export function initTopologySimulator() {
     hoveredNode = found;
     if (hoveredNode) {
       hoverBadge.textContent = `${hoveredNode.label} [${hoveredNode.sub}] • Verified 100% Uptime`;
-      hoverBadge.style.borderColor = hoveredNode.color;
+      hoverBadge.style.color = hoveredNode.color;
       topoCanvas.style.cursor = 'pointer';
     } else {
       hoverBadge.textContent = 'Click or hover any network node';
-      hoverBadge.style.borderColor = 'rgba(255,255,255,0.15)';
+      hoverBadge.style.color = '';
       topoCanvas.style.cursor = 'crosshair';
     }
   }
