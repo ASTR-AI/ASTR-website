@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ASTR AI — High-Performance Compute &amp; GPU Infrastructure</title>
+    <!-- Fonts: Cinzel, Lora, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lora:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* --- Root Design Tokens & Reset --- */
+      *, *::before, *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --atlas-page: #0F1112;
+        --atlas-ink: #FFFFFF;
+        --atlas-body: rgba(255, 255, 255, 0.72);
+        --atlas-card-start: #1B1D1E;
+        --atlas-card-end: #141617;
+        --atlas-panel-bg: #101213;
+        --atlas-border-subtle: rgba(255, 255, 255, 0.06);
+        --atlas-border-bright: rgba(255, 255, 255, 0.22);
+        --atlas-gold: #e6cd99;
+        --font-cinzel: 'Cinzel', Georgia, serif;
+        --font-lora: 'Lora', Georgia, serif;
+        --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+
+      body {
+        background-color: var(--atlas-page);
+        color: var(--atlas-ink);
+        font-family: var(--font-lora);
+        min-height: 100vh;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      /* --- Section Container --- */
+      .atlas-lab-section {
+        background-color: var(--atlas-page);
+        width: 100%;
+        padding: clamp(56px, 7vw, 104px) 24px;
+        position: relative;
+      }
+
+      .atlas-container {
+        max-width: 1240px;
+        margin: 0 auto;
+        width: 100%;
+      }
+
+      /* --- Header & Headline --- */
+      .atlas-header {
+        text-align: center;
+        max-width: 860px;
+        margin: 0 auto 52px;
+      }
+
+      .atlas-headline {
+        font-family: var(--font-cinzel);
+        font-weight: 700;
+        font-size: clamp(2.1rem, 3.8vw, 3.4rem);
+        line-height: 1.18;
+        letter-spacing: -0.01em;
+        color: var(--atlas-ink);
+        margin: 0 0 24px;
+        text-wrap: balance;
+      }
+
+      .atlas-headline em,
+      .atlas-headline .italic {
+        font-style: italic;
+        font-weight: 600;
+      }
+
+      .text-gold {
+        color: var(--atlas-gold);
+      }
+
+      .atlas-word {
+        display: inline-block;
+        will-change: transform, opacity;
+      }
+
+      .atlas-word-break {
+        display: block;
+      }
+
+      @media (max-width: 680px) {
+        .atlas-word-break {
+          display: inline;
+        }
+      }
+
+      /* --- Buttons --- */
+      .atlas-header-buttons {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .atlas-btn {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 600;
+        font-variant-caps: all-small-caps;
+        letter-spacing: 0.08em;
+        padding: 8px 18px;
+        border-radius: 6px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+        text-decoration: none;
+        transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+        user-select: none;
+      }
+
+      .atlas-btn-light {
+        background: #FFFFFF;
+        color: #0F1112;
+        border: 1px solid #FFFFFF;
+      }
+
+      .atlas-btn-dark {
+        background: #141617;
+        color: #FFFFFF;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        .atlas-btn-light:hover {
+          background: #E9E9E9;
+          border-color: #E9E9E9;
+        }
+        .atlas-btn-dark:hover {
+          background: #2F2F2F;
+          border-color: rgba(255, 255, 255, 0.4);
+        }
+      }
+
+      /* --- Bento Grid --- */
+      .atlas-bento {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+        width: 100%;
+      }
+
+      @media (min-width: 1164px) {
+        .atlas-bento {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      /* --- Card Unit & Scaling with Container Queries --- */
+      .atlas-card {
+        container-type: inline-size;
+        position: relative;
+        background: linear-gradient(180deg, var(--atlas-card-start) 0%, var(--atlas-card-end) 100%);
+        border: 1px solid var(--atlas-border-subtle);
+        border-radius: 16px;
+        overflow: hidden;
+        transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        will-change: transform, opacity;
+      }
+
+      .atlas-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle 380px at 0% 0%, rgba(255, 255, 255, 0.05), transparent 70%);
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        .atlas-card:hover {
+          border-color: var(--atlas-border-bright);
+          box-shadow: 0 16px 44px -10px rgba(0, 0, 0, 0.65), 0 0 28px rgba(255, 255, 255, 0.035);
+        }
+      }
+
+      /* Reference Widths for --c unit (100cqw / reference width) */
+      .atlas-card-wide {
+        --card-ref-w: 1164;
+        --c: calc(100cqw / var(--card-ref-w));
+      }
+
+      .atlas-card-half {
+        --card-ref-w: 570;
+        --c: calc(100cqw / var(--card-ref-w));
+      }
+
+      @media (max-width: 1163.98px) {
+        .atlas-card-wide,
+        .atlas-card-half {
+          --card-ref-w: 420;
+          --c: calc(100cqw / var(--card-ref-w));
+        }
+      }
+
+      /* Desktop bento rules (>= 1164px) */
+      @media (min-width: 1164px) {
+        .atlas-card-wide {
+          grid-column: 1 / -1;
+        }
+
+        /* 1. Environments / GPU Clusters: full width row, panel on left, copy on right */
+        .atlas-card-environments {
+          display: grid;
+          grid-template-columns: 1.15fr 1fr;
+          align-items: center;
+          gap: 36px;
+          padding: 32px;
+        }
+        .atlas-card-environments .atlas-panel-wrapper {
+          order: 1;
+        }
+        .atlas-card-environments .atlas-copy-wrapper {
+          order: 2;
+        }
+
+        /* 2 & 3. Workstations and Desktops: side by side */
+        .atlas-card-evaluations {
+          grid-column: 1 / 2;
+          display: flex;
+          flex-direction: column;
+          padding: 28px;
+          gap: 24px;
+        }
+        .atlas-card-training {
+          grid-column: 2 / 3;
+          display: flex;
+          flex-direction: column;
+          padding: 28px;
+          gap: 24px;
+        }
+
+        /* 4. Storage Fabrics: full width row, mirrored (copy on left, panel on right) */
+        .atlas-card-inference {
+          display: grid;
+          grid-template-columns: 1fr 1.15fr;
+          align-items: center;
+          gap: 36px;
+          padding: 32px;
+        }
+        .atlas-card-inference .atlas-copy-wrapper {
+          order: 1;
+        }
+        .atlas-card-inference .atlas-panel-wrapper {
+          order: 2;
+        }
+      }
+
+      /* Narrower (< 1164px): stack in 1 column with panel above copy */
+      @media (max-width: 1163.98px) {
+        .atlas-card {
+          display: flex;
+          flex-direction: column;
+          padding: clamp(20px, 4vw, 28px);
+          gap: 24px;
+        }
+        .atlas-panel-wrapper {
+          order: 1 !important;
+        }
+        .atlas-copy-wrapper {
+          order: 2 !important;
+        }
+      }
+
+      /* --- Inner Panel Styling --- */
+      .atlas-panel-wrapper {
+        position: relative;
+        background: var(--atlas-panel-bg);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 12px;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 270px;
+        width: 100%;
+        z-index: 2;
+      }
+
+      .atlas-panel-drift {
+        position: absolute;
+        inset: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle 280px at 45% 45%, rgba(230, 205, 153, 0.04), transparent 60%);
+        pointer-events: none;
+        animation: atlasDriftAnim 14s ease-in-out infinite alternate;
+        z-index: 1;
+      }
+
+      @keyframes atlasDriftAnim {
+        0% { transform: translate(-10%, -8%); }
+        50% { transform: translate(6%, -4%); }
+        100% { transform: translate(2%, 10%); }
+      }
+
+      .atlas-panel-content {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* --- Card Copy Styling --- */
+      .atlas-copy-wrapper {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 16px;
+      }
+
+      .atlas-card-title {
+        font-family: var(--font-cinzel);
+        font-size: clamp(1.35rem, calc(24px * var(--c)), 1.85rem);
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        color: var(--atlas-ink);
+        margin: 0;
+        line-height: 1.25;
+      }
+
+      .atlas-card-title em,
+      .atlas-card-title .italic {
+        font-style: italic;
+        font-weight: 600;
+      }
+
+      .atlas-card-desc {
+        font-family: var(--font-lora);
+        font-size: clamp(0.85rem, calc(14px * var(--c)), 0.95rem);
+        color: var(--atlas-body);
+        line-height: 1.6;
+        margin: 0;
+      }
+
+      .atlas-points-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin: 4px 0 8px;
+        padding: 0;
+        list-style: none;
+      }
+
+      .atlas-point-item {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+        font-size: clamp(0.8rem, calc(13px * var(--c)), 0.88rem);
+        line-height: 1.5;
+      }
+
+      .atlas-point-num {
+        font-family: var(--font-mono);
+        font-variant-caps: all-small-caps;
+        font-weight: 600;
+        font-size: 12px;
+        letter-spacing: 0.06em;
+        color: var(--atlas-gold);
+        flex-shrink: 0;
+        width: 24px;
+      }
+
+      .atlas-point-text {
+        font-family: var(--font-lora);
+        color: rgba(255, 255, 255, 0.78);
+      }
+
+      .atlas-card-btn {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 600;
+        font-variant-caps: all-small-caps;
+        letter-spacing: 0.08em;
+        padding: 7px 16px;
+        border-radius: 6px;
+        display: inline-flex;
+        align-items: center;
+        align-self: flex-start;
+        gap: 6px;
+        cursor: pointer;
+        text-decoration: none;
+        background: #141617;
+        color: #FFFFFF;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        transition: background-color 0.18s ease, border-color 0.18s ease;
+        user-select: none;
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        .atlas-card-btn:hover {
+          background: #2F2F2F;
+          border-color: rgba(255, 255, 255, 0.38);
+        }
+      }
+
+      .atlas-svg-container {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      .atlas-draw-stroke {
+        stroke-dasharray: 800;
+        stroke-dashoffset: 800;
+        transition: stroke-dashoffset 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      /* Workstations Benchmark Panel */
+      .atlas-eval-panel-inner {
+        width: 100%;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .atlas-eval-picker-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        background: rgba(255, 255, 255, 0.025);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 8px;
+        padding: 8px 12px;
+      }
+
+      .atlas-eval-picker-text {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.85);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .atlas-status-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background-color: #34D399;
+        box-shadow: 0 0 8px rgba(52, 211, 153, 0.6);
+      }
+
+      .atlas-eval-action-bar {
+        background: #FFFFFF;
+        color: #0F1112;
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+        font-weight: 700;
+        font-variant-caps: all-small-caps;
+        letter-spacing: 0.08em;
+        padding: 5px 12px;
+        border-radius: 4px;
+        border: none;
+        cursor: default;
+        white-space: nowrap;
+      }
+
+      .atlas-eval-results-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        width: 100%;
+      }
+
+      .atlas-eval-result-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 6px 10px;
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.015);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        font-family: var(--font-mono);
+        font-size: 10px;
+      }
+
+      .atlas-eval-bench-name {
+        color: rgba(255, 255, 255, 0.6);
+      }
+
+      .atlas-eval-score-wrap {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .atlas-eval-score {
+        color: rgba(255, 255, 255, 0.9);
+        font-weight: 600;
+      }
+
+      .atlas-eval-delta {
+        color: #34D399;
+        font-size: 9.5px;
+        background: rgba(52, 211, 153, 0.1);
+        padding: 1px 5px;
+        border-radius: 3px;
+        border: 1px solid rgba(52, 211, 153, 0.2);
+      }
+
+      /* Storage Panel */
+      .atlas-infer-panel-inner {
+        width: 100%;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .atlas-infer-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 8px;
+        padding: 10px 14px;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .atlas-infer-id-group {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .atlas-infer-id {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.85);
+        font-weight: 500;
+      }
+
+      .atlas-lora-tag {
+        font-family: var(--font-mono);
+        font-size: 9.5px;
+        color: rgba(255, 255, 255, 0.7);
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        padding: 2px 7px;
+        border-radius: 4px;
+        letter-spacing: 0.04em;
+      }
+
+      .atlas-infer-metrics {
+        font-family: var(--font-mono);
+        font-size: 10px;
+        color: rgba(255, 255, 255, 0.45);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .atlas-metric-pill {
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      @media (hover: none) {
+        .atlas-card:hover {
+          border-color: var(--atlas-border-subtle) !important;
+          box-shadow: none !important;
+        }
+        .atlas-btn-light:hover {
+          background: #FFFFFF !important;
+          border-color: #FFFFFF !important;
+        }
+        .atlas-btn-dark:hover,
+        .atlas-card-btn:hover {
+          background: #141617 !important;
+          border-color: rgba(255, 255, 255, 0.16) !important;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .atlas-panel-drift {
+          animation: none !important;
+        }
+        .atlas-word,
+        .atlas-card {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+        .atlas-draw-stroke {
+          stroke-dashoffset: 0 !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ====== HIGH-PERFORMANCE COMPUTE (HPC) SECTION ====== -->
+    <section class="atlas-lab-section" id="hpc-features" aria-label="High-Performance Compute Solutions">
+      <div class="atlas-container">
+        
+        <!-- Header: Centered serif headline and two mono buttons -->
+        <header class="atlas-header">
+          <h2 class="atlas-headline">
+            <span class="atlas-word italic font-serif text-gold">HPC.</span>
+            <span class="atlas-word">Turnkey</span>
+            <span class="atlas-word">Desktops,</span>
+            <span class="atlas-word">Workstations</span>
+            <span class="atlas-word">&amp;</span>
+            <span class="atlas-word-break"></span>
+            <span class="atlas-word">Dedicated</span>
+            <span class="atlas-word">GPU</span>
+            <span class="atlas-word">Clusters</span>
+          </h2>
+          <div class="atlas-header-buttons">
+            <a href="connect.html?topic=compute-specs" class="atlas-btn atlas-btn-light">CONFIGURE COMPUTE &rarr;</a>
+            <a href="connect.html?topic=compute-consultation" class="atlas-btn atlas-btn-dark">BOOK ARCHITECTURE CALL</a>
+          </div>
+        </header>
+
+        <!-- Bento Grid: 4 graphite cards -->
+        <div class="atlas-bento">
+
+          <!-- 1. GPU Supercomputing Clusters (Wide full-width row: panel on left, copy on right) -->
+          <article class="atlas-card atlas-card-wide atlas-card-environments" data-card-index="0">
+            <!-- Left: Inner Panel with Diamond Interconnect Diagram -->
+            <div class="atlas-panel-wrapper">
+              <div class="atlas-panel-drift"></div>
+              <div class="atlas-panel-content">
+                <svg
+                  class="atlas-svg-container"
+                  viewBox="0 0 540 320"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  role="img"
+                  aria-label="High-speed GPU cluster interconnect fabric topology"
+                >
+                  <defs>
+                    <pattern id="envGridDemo" width="20" height="20" patternUnits="userSpaceOnUse">
+                      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(255, 255, 255, 0.025)" stroke-width="1" />
+                    </pattern>
+                    <linearGradient id="diamondLineGradDemo" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#e6cd99" stop-opacity="0.6" />
+                      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.15" />
+                    </linearGradient>
+                  </defs>
+                  <rect width="100%" height="100%" fill="url(#envGridDemo)" />
+
+                  <!-- Center: Small × mark and radial guide -->
+                  <circle cx="270" cy="160" r="38" stroke="rgba(230, 205, 153, 0.12)" stroke-width="1" stroke-dasharray="2 4" />
+                  <path d="M 265 155 L 275 165 M 275 155 L 265 165" stroke="#e6cd99" stroke-width="1.5" stroke-linecap="round" />
+                  <text x="270" y="180" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" fill="rgba(230,205,153,0.6)" letter-spacing="0.1em">NVLINK FABRIC</text>
+
+                  <!-- Diamond Interconnect Loop Strokes (Draw in once) -->
+                  <path class="atlas-draw-stroke" d="M 326 52 L 424 136" stroke="url(#diamondLineGradDemo)" stroke-width="1.25" stroke-linecap="round" />
+                  <polygon points="424,136 414,130 420,123" fill="rgba(230,205,153,0.6)" />
+
+                  <path class="atlas-draw-stroke" d="M 424 184 L 326 268" stroke="url(#diamondLineGradDemo)" stroke-width="1.25" stroke-linecap="round" />
+                  <polygon points="326,268 338,266 333,257" fill="rgba(230,205,153,0.6)" />
+
+                  <path class="atlas-draw-stroke" d="M 214 268 L 116 184" stroke="url(#diamondLineGradDemo)" stroke-width="1.25" stroke-linecap="round" />
+                  <polygon points="116,184 128,190 122,197" fill="rgba(230,205,153,0.6)" />
+
+                  <path class="atlas-draw-stroke" d="M 116 136 L 214 52" stroke="url(#diamondLineGradDemo)" stroke-width="1.25" stroke-linecap="round" />
+                  <polygon points="214,52 202,54 207,63" fill="rgba(230,205,153,0.6)" />
+
+                  <!-- Nodes -->
+                  <g transform="translate(204, 30)">
+                    <rect width="132" height="44" rx="8" fill="#141718" stroke="rgba(230, 205, 153, 0.25)" stroke-width="1" />
+                    <circle cx="16" cy="22" r="3" fill="#e6cd99" />
+                    <text x="26" y="19" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600" fill="#FFFFFF" letter-spacing="0.06em">GPU NODE 01</text>
+                    <text x="26" y="32" font-family="'JetBrains Mono', monospace" font-size="8" fill="rgba(255,255,255,0.5)">8x H100 SXM5 80GB</text>
+                  </g>
+
+                  <g transform="translate(362, 138)">
+                    <rect width="132" height="44" rx="8" fill="#141718" stroke="rgba(230, 205, 153, 0.25)" stroke-width="1" />
+                    <circle cx="16" cy="22" r="3" fill="#e6cd99" />
+                    <text x="26" y="19" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600" fill="#FFFFFF" letter-spacing="0.06em">GPU NODE 02</text>
+                    <text x="26" y="32" font-family="'JetBrains Mono', monospace" font-size="8" fill="rgba(255,255,255,0.5)">8x H100 SXM5 80GB</text>
+                  </g>
+
+                  <g transform="translate(204, 246)">
+                    <rect width="132" height="44" rx="8" fill="#141718" stroke="rgba(255, 255, 255, 0.16)" stroke-width="1" />
+                    <circle cx="16" cy="22" r="3" fill="#34D399" />
+                    <text x="26" y="19" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600" fill="#FFFFFF" letter-spacing="0.06em">GPU NODE 03</text>
+                    <text x="26" y="32" font-family="'JetBrains Mono', monospace" font-size="8" fill="rgba(255,255,255,0.5)">4x A100 PCIe 80GB</text>
+                  </g>
+
+                  <g transform="translate(46, 138)">
+                    <rect width="132" height="44" rx="8" fill="#141718" stroke="rgba(255, 255, 255, 0.16)" stroke-width="1" />
+                    <circle cx="16" cy="22" r="3" fill="#38BDF8" />
+                    <text x="26" y="19" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600" fill="#FFFFFF" letter-spacing="0.06em">GPU NODE 04</text>
+                    <text x="26" y="32" font-family="'JetBrains Mono', monospace" font-size="8" fill="rgba(255,255,255,0.5)">2x L40S PCIe 48GB</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Right: Copy -->
+            <div class="atlas-copy-wrapper">
+              <h3 class="atlas-card-title"><span class="italic text-gold">GPU</span> Supercomputing Clusters</h3>
+              <p class="atlas-card-desc">
+                Multi-node liquid-cooled 42U server racks equipped with NVIDIA H100, A100 &amp; L40S accelerators for local AI fine-tuning and heavy simulation.
+              </p>
+              <ul class="atlas-points-list">
+                <li class="atlas-point-item">
+                  <span class="atlas-point-num">11.</span>
+                  <span class="atlas-point-text">High-density 42U rack enclosures delivering 400+ TFLOPS local throughput.</span>
+                </li>
+                <li class="atlas-point-item">
+                  <span class="atlas-point-num">12.</span>
+                  <span class="atlas-point-text">Eliminate monthly cloud bills with 100% data sovereignty and on-premise security.</span>
+                </li>
+                <li class="atlas-point-item">
+                  <span class="atlas-point-num">13.</span>
+                  <span class="atlas-point-text">High-speed NVLink mesh backbones paired with dual N+1 online UPS backup power.</span>
+                </li>
+              </ul>
+              <a href="connect.html?topic=compute-clusters" class="atlas-card-btn">EXPLORE GPU RACKS &rarr;</a>
+            </div>
+          </article>
+
+          <!-- 2. Engineering Workstations (Side-by-side with Enterprise Desktops) -->
+          <article class="atlas-card atlas-card-half atlas-card-evaluations" data-card-index="1">
+            <!-- Inner Panel: Workstation Telemetry & Benchmark Matrix -->
+            <div class="atlas-panel-wrapper">
+              <div class="atlas-panel-drift"></div>
+              <div class="atlas-panel-content">
+                <div class="atlas-eval-panel-inner">
+                  <div class="atlas-eval-picker-bar">
+                    <div class="atlas-eval-picker-text">
+                      <span class="atlas-status-dot"></span>
+                      <span>rig://precision-workstation-01</span>
+                    </div>
+                    <span class="atlas-eval-action-bar">BENCHMARK &rarr;</span>
+                  </div>
+
+                  <div class="atlas-eval-results-list">
+                    <div class="atlas-eval-result-row">
+                      <span class="atlas-eval-bench-name">SolidWorks Assembly (Large)</span>
+                      <div class="atlas-eval-score-wrap">
+                        <span class="atlas-eval-score">120 FPS</span>
+                        <span class="atlas-eval-delta">Smooth Viewport</span>
+                      </div>
+                    </div>
+                    <div class="atlas-eval-result-row">
+                      <span class="atlas-eval-bench-name">Blender Cycles Benchmark</span>
+                      <div class="atlas-eval-score-wrap">
+                        <span class="atlas-eval-score">14,820 pts</span>
+                        <span class="atlas-eval-delta">+34% vs Stock</span>
+                      </div>
+                    </div>
+                    <div class="atlas-eval-result-row">
+                      <span class="atlas-eval-bench-name">AutoCAD 3D Simulation</span>
+                      <div class="atlas-eval-score-wrap">
+                        <span class="atlas-eval-score">Zero Lag</span>
+                        <span class="atlas-eval-delta">ECC Stable</span>
+                      </div>
+                    </div>
+                    <div class="atlas-eval-result-row">
+                      <span class="atlas-eval-bench-name">Compilation &amp; Code Builds</span>
+                      <div class="atlas-eval-score-wrap">
+                        <span class="atlas-eval-score">2.8 min</span>
+                        <span class="atlas-eval-delta">-48% Build Time</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Copy -->
+            <div class="atlas-copy-wrapper">
+              <h3 class="atlas-card-title">Engineering Workstations</h3>
+              <p class="atlas-card-desc">
+                Custom multi-core engineering workstation rigs configured for heavy CAD, 3D simulation, SolidWorks, and Blender rendering.
+              </p>
+              <ul class="atlas-points-list">
+                <li class="atlas-point-item">
+                  <span class="atlas-point-num">21.</span>
+                  <span class="atlas-point-text">Intel Xeon &amp; AMD Threadripper CPUs with ECC high-frequency DDR5 memory.</span>
+                </li>
+                <li class="atlas-point-item">
+                  <span class="atlas-point-num">22.</span>
+                  <span class="atlas-point-text">Dual 4K color-calibrated monitor arrays with zero viewport lag in complex assemblies.</span>
+                </li>
+                <li class="atlas-point-item">
+                  <span class="atlas-point-num">23.</span>
+                  <span class="atlas-point-text">Acoustically tuned silent chassis engineered for 24/7 sustained thermal workloads.</span>
+                </li>
+              </ul>
+              <a href="connect.html?topic=compute-workstations" class="atlas-card-btn">CUSTOMIZE WORKSTATION &rarr;</a>
+            </div>
+          </article>
+
+          <!-- 3. Enterprise Desktops (Side-by-side with Engineering Workstations) -->
+          <article class="atlas-card atlas-card-half atlas-card-training" data-card-index="2">
+            <!-- Inner Panel: Thermal & Efficiency Telemetry Curve -->
+            <div class="atlas-panel-wrapper">
+              <div class="atlas-panel-drift"></div>
+              <div class="atlas-panel-content">
+                <svg
+                  class="atlas-svg-container"
+                  viewBox="0 0 460 260"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  role="img"
+                  aria-label="Power efficiency and thermal curve chart"
+                >
+                  <defs>
+                    <linearGradient id="curveGradientDemo" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#e6cd99" stop-opacity="0.2" />
+                      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+                    </linearGradient>
+                  </defs>
+
+                  <line x1="44" y1="50" x2="420" y2="50" stroke="rgba(255,255,255,0.05)" stroke-dasharray="2 3" />
+                  <line x1="44" y1="100" x2="420" y2="100" stroke="rgba(255,255,255,0.05)" stroke-dasharray="2 3" />
+                  <line x1="44" y1="150" x2="420" y2="150" stroke="rgba(255,255,255,0.05)" stroke-dasharray="2 3" />
+                  <line x1="44" y1="200" x2="420" y2="200" stroke="rgba(255,255,255,0.08)" />
+
+                  <line x1="44" y1="50" x2="44" y2="200" stroke="rgba(255,255,255,0.08)" />
+                  <line x1="138" y1="50" x2="138" y2="200" stroke="rgba(255,255,255,0.04)" stroke-dasharray="2 3" />
+                  <line x1="232" y1="50" x2="232" y2="200" stroke="rgba(255,255,255,0.04)" stroke-dasharray="2 3" />
+                  <line x1="326" y1="50" x2="326" y2="200" stroke="rgba(255,255,255,0.04)" stroke-dasharray="2 3" />
+                  <line x1="420" y1="50" x2="420" y2="200" stroke="rgba(255,255,255,0.04)" stroke-dasharray="2 3" />
+
+                  <text x="44" y="34" font-family="'JetBrains Mono', monospace" font-size="10" fill="rgba(255,255,255,0.7)" letter-spacing="0.05em">Efficiency &amp; Thermals</text>
+                  <text x="340" y="34" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#e6cd99" letter-spacing="0.05em">92% GOLD PEAK</text>
+
+                  <text x="44" y="218" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="rgba(255,255,255,0.4)">0% (Idle)</text>
+                  <text x="138" y="218" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="rgba(255,255,255,0.4)">25%</text>
+                  <text x="232" y="218" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="rgba(255,255,255,0.4)">50%</text>
+                  <text x="326" y="218" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="rgba(255,255,255,0.4)">75%</text>
+                  <text x="420" y="218" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="rgba(255,255,255,0.4)">100% (Peak)</text>
+
+                  <path
+                    d="M 44 195 L 68 188 L 88 190 L 110 176 L 132 178 L 154 152 L 176 156 L 198 126 L 220 132 L 244 102 L 268 108 L 292 84 L 316 88 L 340 68 L 364 72 L 388 58 L 412 60 L 420 54 L 420 200 L 44 200 Z"
+                    fill="url(#curveGradientDemo)"
+                  />
+
+                  <path
+                    class="atlas-draw-stroke"
+                    d="M 44 195 L 68 188 L 88 190 L 110 176 L 132 178 L 154 152 L 176 156 L 198 126 L 220 132 L 244 102 L 268 108 L 292 84 L 316 88 L 340 68 L 364 72 L 388 58 L 412 60 L 420 54"
+                    stroke="#FFFFFF"
+                    stroke-width="1.8"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                  />
+
+                  <circle cx="420" cy="54" r="3" fill="#e6cd99" />
+                  <circle cx="420" cy="54" r="7" stroke="rgba(230,205,153,0.4)" stroke-width="1" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Copy -->
+            <div class="atlas-copy-wrapper">
+              <h3 class="atlas-card-title">Enterprise Desktops</h3>
+              <p class="atlas-card-desc">
+                Standardized, high-reliability commercial desktop fleets and mini-PCs engineered for corporate offices and technical teams.
+              </p>
+              <ul class="atlas-points-list">
+                <li class="atlas-point-item">
+                  <span class="atlas-point-num">31.</span>
+                  <span class="atlas-point-text">Turnkey mass deployment with unified OS imaging and enterprise device management.</span>
+                </li>
+                <li class="atlas-point-item">
+                  <span class="atlas-point-num">32.</span>
+                  <span class="atlas-point-text">High-efficiency 80-Plus Gold power delivery with ultra-quiet thermal fans.</span>
+                </li>
+                <li class="atlas-point-item">
+                  <span class="atlas-point-num">33.</span>
+                  <span class="atlas-point-text">Full lifecycle support, on-site installation, and 3-year enterprise hardware warranty.</span>
+                </li>
+              </ul>
+              <a href="connect.html?topic=compute-desktops" class="atlas-card-btn">FLEET SPECIFICATIONS &rarr;</a>
+            </div>
+          </article>
+
+          <!-- 4. Private NVMe Storage & Fabrics (Wide full-width row, Mirrored: copy on left, panel on right) -->
+          <article class="atlas-card atlas-card-wide atlas-card-inference" data-card-index="3">
+            <!-- Left: Copy (Mirrored position on desktop) -->
+            <div class="atlas-copy-wrapper">
+              <h3 class="atlas-card-title">Private NVMe Storage &amp; Fabrics</h3>
+              <p class="atlas-card-desc">
+                Central on-premise server cabinets with ultra-fast NVMe storage pools, redundant NAS backups, and isolated fiber networks.
+              </p>
+              <ul class="atlas-points-list">
+                <li class="atlas-point-item">
+                  <span class="atlas-point-num">41.</span>
+                  <span class="atlas-point-text">Sub-millisecond PCIe Gen5 NVMe storage pools delivering up to 64 GB/s local bandwidth.</span>
+                </li>
+                <li class="atlas-point-item">
+                  <span class="atlas-point-num">42.</span>
+                  <span class="atlas-point-text">Automated nightly snapshots with off-site mirrored NAS data redundancy.</span>
+                </li>
+                <li class="atlas-point-item">
+                  <span class="atlas-point-num">43.</span>
+                  <span class="atlas-point-text">Dual N+1 online UPS backup battery banks for seamless power outage protection.</span>
+                </li>
+              </ul>
+              <a href="connect.html?topic=compute-storage" class="atlas-card-btn">CONFIGURE STORAGE FABRIC &rarr;</a>
+            </div>
+
+            <!-- Right: Inner Panel with Stacked Storage Array Rows -->
+            <div class="atlas-panel-wrapper">
+              <div class="atlas-panel-drift"></div>
+              <div class="atlas-panel-content">
+                <div class="atlas-infer-panel-inner">
+                  <div class="atlas-infer-row">
+                    <div class="atlas-infer-id-group">
+                      <span class="atlas-status-dot"></span>
+                      <span class="atlas-infer-id">cluster-nvme-pool-01</span>
+                      <span class="atlas-lora-tag">Gen5 U.2 NVMe (128TB)</span>
+                    </div>
+                    <div class="atlas-infer-metrics">
+                      <span class="atlas-metric-pill">64 GB/s Bandwidth</span>
+                      <span>0.18ms p99</span>
+                    </div>
+                  </div>
+
+                  <div class="atlas-infer-row">
+                    <div class="atlas-infer-id-group">
+                      <span class="atlas-status-dot"></span>
+                      <span class="atlas-infer-id">backup-nas-vault-02</span>
+                      <span class="atlas-lora-tag">RAID-Z2 Enterprise (500TB)</span>
+                    </div>
+                    <div class="atlas-infer-metrics">
+                      <span class="atlas-metric-pill">Mirrored Local Backup</span>
+                      <span>10GbE SFP+</span>
+                    </div>
+                  </div>
+
+                  <div class="atlas-infer-row">
+                    <div class="atlas-infer-id-group">
+                      <span class="atlas-status-dot" style="background-color: #e6cd99; box-shadow: 0 0 8px rgba(230, 205, 153, 0.6);"></span>
+                      <span class="atlas-infer-id">ups-power-bank-01</span>
+                      <span class="atlas-lora-tag">Dual N+1 Online UPS (30kVA)</span>
+                    </div>
+                    <div class="atlas-infer-metrics">
+                      <span class="atlas-metric-pill">Battery Protected</span>
+                      <span>Zero Cutover</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== Vanilla JS Motion & Entrance Controller ====== -->
+    <script>
+      (function () {
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const section = document.querySelector('.atlas-lab-section');
+        if (!section) return;
+
+        const words = section.querySelectorAll('.atlas-word');
+        const cards = section.querySelectorAll('.atlas-card');
+        const drawStrokes = section.querySelectorAll('.atlas-draw-stroke');
+
+        drawStrokes.forEach((stroke) => {
+          try {
+            const length = stroke.getTotalLength ? stroke.getTotalLength() : 800;
+            stroke.style.strokeDasharray = length;
+            stroke.style.strokeDashoffset = prefersReducedMotion ? '0' : length;
+          } catch (e) {
+            stroke.style.strokeDashoffset = '0';
+          }
+        });
+
+        if (prefersReducedMotion) {
+          words.forEach((w) => {
+            w.style.opacity = '1';
+            w.style.transform = 'none';
+          });
+          cards.forEach((c) => {
+            c.style.opacity = '1';
+            c.style.transform = 'none';
+          });
+          drawStrokes.forEach((s) => {
+            s.style.strokeDashoffset = '0';
+          });
+          return;
+        }
+
+        words.forEach((w) => {
+          w.style.opacity = '0';
+          w.style.transform = 'translateY(16px)';
+        });
+
+        cards.forEach((c) => {
+          c.style.opacity = '0';
+          c.style.transform = 'translateY(24px)';
+        });
+
+        let hasEntered = false;
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting && !hasEntered) {
+                hasEntered = true;
+
+                words.forEach((word, idx) => {
+                  word.animate(
+                    [
+                      { opacity: 0, transform: 'translateY(16px)' },
+                      { opacity: 1, transform: 'translateY(0)' },
+                    ],
+                    {
+                      duration: 650,
+                      delay: idx * 45,
+                      easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+                      fill: 'forwards',
+                    }
+                  );
+                });
+
+                cards.forEach((card, idx) => {
+                  const cardAnim = card.animate(
+                    [
+                      { opacity: 0, transform: 'translateY(24px)' },
+                      { opacity: 1, transform: 'translateY(0)' },
+                    ],
+                    {
+                      duration: 750,
+                      delay: 200 + idx * 90,
+                      easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+                      fill: 'forwards',
+                    }
+                  );
+
+                  cardAnim.onfinish = () => {
+                    card.querySelectorAll('.atlas-draw-stroke').forEach((path) => {
+                      try {
+                        const len = path.getTotalLength ? path.getTotalLength() : 800;
+                        path.animate(
+                          [
+                            { strokeDashoffset: len },
+                            { strokeDashoffset: 0 },
+                          ],
+                          {
+                            duration: 1200,
+                            easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+                            fill: 'forwards',
+                          }
+                        );
+                      } catch (e) {
+                        path.style.strokeDashoffset = '0';
+                      }
+                    });
+                  };
+                });
+
+                observer.unobserve(section);
+              }
+            });
+          },
+          { threshold: 0.15 }
+        );
+
+        observer.observe(section);
+      })();
+    </script>
+  </body>
+</html>

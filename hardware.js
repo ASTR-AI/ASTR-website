@@ -2863,8 +2863,128 @@ export function initDroneLabEngine() {
   });
 }
 
+export function initAtlasLabSection() {
+  if (typeof document === 'undefined') return;
+  const section = document.querySelector('.atlas-lab-section');
+  if (!section) return;
+
+  const prefersReducedMotion =
+    typeof window !== 'undefined' &&
+    window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const words = section.querySelectorAll('.atlas-word');
+  const cards = section.querySelectorAll('.atlas-card');
+  const drawStrokes = section.querySelectorAll('.atlas-draw-stroke');
+
+  drawStrokes.forEach((stroke) => {
+    try {
+      const length = stroke.getTotalLength ? stroke.getTotalLength() : 800;
+      stroke.style.strokeDasharray = length;
+      stroke.style.strokeDashoffset = prefersReducedMotion ? '0' : length;
+    } catch {
+      stroke.style.strokeDashoffset = '0';
+    }
+  });
+
+  if (prefersReducedMotion) {
+    words.forEach((w) => {
+      w.style.opacity = '1';
+      w.style.transform = 'none';
+    });
+    cards.forEach((c) => {
+      c.style.opacity = '1';
+      c.style.transform = 'none';
+    });
+    drawStrokes.forEach((s) => {
+      s.style.strokeDashoffset = '0';
+    });
+    return;
+  }
+
+  // Set initial states for entrance animation
+  words.forEach((w) => {
+    w.style.opacity = '0';
+    w.style.transform = 'translateY(16px)';
+  });
+
+  cards.forEach((c) => {
+    c.style.opacity = '0';
+    c.style.transform = 'translateY(24px)';
+  });
+
+  let hasEntered = false;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting && !hasEntered) {
+          hasEntered = true;
+
+          // 1. Headline words rise first (staggered)
+          words.forEach((word, idx) => {
+            word.animate(
+              [
+                { opacity: 0, transform: 'translateY(16px)' },
+                { opacity: 1, transform: 'translateY(0)' },
+              ],
+              {
+                duration: 650,
+                delay: idx * 45,
+                easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+                fill: 'forwards',
+              }
+            );
+          });
+
+          // 2. Bento cards fade and rise with 90ms stagger
+          cards.forEach((card, idx) => {
+            const cardAnim = card.animate(
+              [
+                { opacity: 0, transform: 'translateY(24px)' },
+                { opacity: 1, transform: 'translateY(0)' },
+              ],
+              {
+                duration: 750,
+                delay: 200 + idx * 90,
+                easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+                fill: 'forwards',
+              }
+            );
+
+            // 3. SVG strokes draw in once as cards appear
+            cardAnim.onfinish = () => {
+              card.querySelectorAll('.atlas-draw-stroke').forEach((path) => {
+                try {
+                  const len = path.getTotalLength ? path.getTotalLength() : 800;
+                  path.animate(
+                    [{ strokeDashoffset: len }, { strokeDashoffset: 0 }],
+                    {
+                      duration: 1200,
+                      easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+                      fill: 'forwards',
+                    }
+                  );
+                } catch {
+                  path.style.strokeDashoffset = '0';
+                }
+              });
+            };
+          });
+
+          observer.unobserve(section);
+        }
+      });
+    },
+    { threshold: 0.15 }
+  );
+
+  observer.observe(section);
+}
+
 export function initAllHardwareInteractions() {
   initHeroConsole();
+  initAtlasLabSection();
   initFacilityCta();
   initTopologySimulator();
   initVisualDisplays();
