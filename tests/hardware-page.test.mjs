@@ -201,4 +201,55 @@ test('hardware.html contains all required sections, anchors, meta tags, and offe
     ),
     'main.js module script must be loaded'
   );
+
+  // GSAP and ScrollTrigger scripts must be included to avoid console errors
+  assert.ok(
+    html.includes('cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js'),
+    'GSAP script must be included in <head>'
+  );
+  assert.ok(
+    html.includes(
+      'cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js'
+    ),
+    'ScrollTrigger script must be included in <head>'
+  );
+
+  // Whiteboard color buttons must all have aria-label for accessibility
+  const wbButtons =
+    html.match(
+      /<button\b[^>]*class=["'][^"']*wb-color-btn[^"']*["'][^>]*>/gi
+    ) || [];
+  assert.ok(
+    wbButtons.length >= 4,
+    'At least 4 whiteboard color buttons should exist'
+  );
+  for (const btn of wbButtons) {
+    assert.ok(
+      /\baria-label=["'][^"']+["']/.test(btn),
+      'Each wb-color-btn must have an aria-label'
+    );
+  }
+
+  // Kiosk pass must be an in-screen view rather than browser native alert()
+  assert.ok(
+    html.includes('id="kioskViewPass"'),
+    'Kiosk pass view panel #kioskViewPass must exist in DOM'
+  );
+  const jsContent = fs.readFileSync(path.resolve('hardware.js'), 'utf8');
+  assert.ok(
+    !jsContent.includes('alert('),
+    'hardware.js must not call blocking window.alert()'
+  );
+
+  // Touch action touch-none on interactive canvas elements
+  assert.ok(
+    html.includes('id="whiteboardCanvas"') &&
+      /id=["']whiteboardCanvas["'][^>]*\btouch-none\b/.test(html),
+    'whiteboardCanvas must have touch-none class to prevent page scroll while drawing'
+  );
+  assert.ok(
+    html.includes('id="hardwareIsometricCanvas"') &&
+      /id=["']hardwareIsometricCanvas["'][^>]*\btouch-none\b/.test(html),
+    'hardwareIsometricCanvas must have touch-none class to prevent scroll fighting on 3D orbit'
+  );
 });

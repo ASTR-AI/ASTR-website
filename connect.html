@@ -644,10 +644,16 @@
         const params = new URLSearchParams(window.location.search);
 
         const missionParam = params.get('params');
-        if (missionParam) {
-          const messageField = document.getElementById('message');
-          const industryField = document.getElementById('industry');
+        const facilityParam = params.get('facility');
+        const messageField = document.getElementById('message');
+        const industryField = document.getElementById('industry');
 
+        if (facilityParam) {
+          if (industryField) industryField.value = 'Infrastructure';
+          if (messageField) {
+            messageField.value = `Initiating turnkey infrastructure inquiry for ${facilityParam}...`;
+          }
+        } else if (missionParam) {
           if (missionParam.includes('infra')) {
             if (industryField) industryField.value = 'Infrastructure';
             if (messageField)

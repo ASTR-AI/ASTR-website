@@ -1,64 +1,29 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>
-      ASTR AI — Hardware &amp; Infrastructure | High-Performance Compute,
-      Networking &amp; Turnkey Labs
+      ASTR AI: Hardware &amp; Infrastructure | Turnkey Facility Solutions
     </title>
     <meta
       name="description"
-      content="Enterprise hardware and infrastructure by ASTR AI: H100/A100/L40S GPU clusters, engineering workstations, CCTV networking, structured cabling, interactive displays, and turnkey AI &amp; drone labs."
-    />
-    <meta
-      name="keywords"
-      content="ASTR AI, enterprise hardware, GPU clusters, H100, A100, L40S, engineering workstations, CCTV networking, AI surveillance, structured cabling, video walls, interactive flat panels, digital kiosks, smart classrooms, turnkey AI labs"
+      content="High-performance computing workstations, AI servers, LED video walls, smart meeting rooms, digital classrooms, and turnkey drone and robotics laboratories."
     />
     <link rel="canonical" href="https://astrai.in/hardware.html" />
 
-    <!-- Structured Data (JSON-LD) -->
+    <!-- Schema.org Markup -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Service",
-        "serviceType": "Enterprise Hardware & Infrastructure Engineering",
-        "name": "ASTR AI Hardware & Infrastructure",
-        "provider": {
+        "@type": "WebPage",
+        "name": "Hardware Solutions & Turnkey Facility Deployments",
+        "description": "High-performance computers, AI servers, LED video walls, smart meeting rooms, digital classrooms, and turnkey drone and robotics laboratories.",
+        "url": "https://astrai.in/hardware.html",
+        "publisher": {
           "@type": "Organization",
           "name": "ASTR AI",
           "url": "https://astrai.in"
-        },
-        "areaServed": "Global",
-        "hasOfferCatalog": {
-          "@type": "OfferCatalog",
-          "name": "Hardware & Infrastructure Catalog",
-          "itemListElement": [
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "Enterprise Networking & AI Surveillance",
-                "description": "CCTV networking, edge AI video analytics, structured fiber and Cat6A cabling, and managed 10G/40G/100G routing and switching."
-              }
-            },
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "GPU Clusters & High-Performance Compute",
-                "description": "Multi-node NVIDIA H100, A100, and L40S GPU server clusters, liquid-cooled engineering workstations, and enterprise desktop fleets."
-              }
-            },
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "AV Displays, Smart Classrooms & Turnkey Labs",
-                "description": "4K interactive flat panels, micro-LED video walls, digital kiosks, auditorium acoustics, smart classrooms, and turnkey AI & drone research labs."
-              }
-            }
-          ]
         }
       }
     </script>
@@ -66,11 +31,11 @@
     <!-- Social Meta Tags -->
     <meta
       property="og:title"
-      content="ASTR AI — Hardware & Infrastructure | Compute, Networking & Turnkey Labs"
+      content="ASTR AI: Hardware &amp; Infrastructure | Turnkey Facility Solutions"
     />
     <meta
       property="og:description"
-      content="High-performance GPU clusters, intelligent CCTV networking, structured cabling, commercial AV displays, and turnkey AI & drone research labs."
+      content="High-performance workstations, AI servers, LED video walls, smart boardrooms, digital classrooms, and turnkey robotics laboratories."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://astrai.in/hardware.html" />
@@ -83,10 +48,10 @@
     <meta property="og:site_name" content="ASTR AI" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="ASTR AI — Hardware & Infrastructure" />
+    <meta name="twitter:title" content="ASTR AI: Hardware &amp; Infrastructure" />
     <meta
       name="twitter:description"
-      content="High-performance GPU clusters, intelligent networking, and turnkey AI & drone research labs by ASTR AI."
+      content="High-performance computing, video walls, digital classrooms, and turnkey robotics labs by ASTR AI."
     />
     <meta
       name="twitter:image"
@@ -94,15 +59,6 @@
     />
 
     <link rel="stylesheet" href="index.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lora:ital,wght@0,400..700;1,400..700&family=Caveat:wght@400..700&family=JetBrains+Mono:wght@400..800&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="icon" href="/Pictures/arrow.png?v=2" />
-    <link rel="preload" as="image" href="/Pictures/logo-optimized.webp" />
-
     <script
       defer
       src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"
@@ -111,18 +67,26 @@
       defer
       src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"
     ></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lora:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@400..700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="/Pictures/arrow.png?v=2" />
+    <link rel="preload" as="image" href="/Pictures/logo-optimized.webp" />
   </head>
 
   <body
-    class="bg-[#000000] text-white font-sans selection:bg-gold/30 selection:text-gold antialiased overflow-x-hidden"
+    class="bg-[#060608] text-white font-lora selection:bg-gold/30 selection:text-gold antialiased overflow-x-hidden relative"
   >
-    <!-- Ambient Hardware Grid & Radial Glow Backdrop -->
+    <!-- Subtle Blueprint Grid Backdrop -->
     <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
       <div
-        class="absolute inset-0 bg-[radial-gradient(circle_at_50%_12%,rgba(230,205,153,0.06)_0%,transparent_58%)]"
+        class="absolute inset-0 bg-[radial-gradient(circle_at_50%_12%,rgba(230,205,153,0.06)_0%,transparent_65%)]"
       ></div>
       <div
-        class="absolute inset-0 opacity-[0.04]"
+        class="absolute inset-0 opacity-[0.03]"
         style="
           background-image:
             linear-gradient(
@@ -135,7 +99,7 @@
               rgba(255, 255, 255, 0.22) 1px,
               transparent 1px
             );
-          background-size: 72px 72px;
+          background-size: 80px 80px;
         "
       ></div>
     </div>
@@ -151,1020 +115,1074 @@
       </nav>
     </astr-navbar>
 
-    <main class="relative z-10 pt-[124px] md:pt-[164px] pb-24">
-      <!-- Domain Metadata Strip -->
-      <div class="container max-w-[1300px] mx-auto px-5 sm:px-8 md:px-12 mb-10">
-        <div
-          class="flex flex-wrap items-center justify-between gap-4 py-3.5 border-y border-white/10"
-        >
-          <div class="flex items-center gap-3 sm:gap-4">
-            <span
-              class="font-mono text-[0.65rem] text-gold tracking-[3px] uppercase"
-              >Hardware // Domain Hub</span
-            >
-            <span class="w-[1px] h-3 bg-white/15"></span>
-            <span
-              class="font-mono text-[0.65rem] text-white/40 tracking-[2px] uppercase"
-              >Ref: HW_INFRA_01</span
-            >
-          </div>
-          <div class="flex items-center gap-2.5">
-            <span
-              class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse"
-              aria-hidden="true"
-            ></span>
-            <span
-              class="font-mono text-[0.6rem] text-white/45 tracking-[2px] uppercase"
-              >Status: Enterprise_Ready</span
-            >
-          </div>
-        </div>
-      </div>
-
-      <!-- ====== HERO SECTION ====== -->
+    <main class="relative z-10 pt-[124px] md:pt-[160px] pb-24">
+      <!-- ====== 1. HERO SECTION WITH MOTION-CARDS DECK & STAGE ====== -->
       <section
         class="container max-w-[1300px] mx-auto px-5 sm:px-8 md:px-12 mb-20 md:mb-28"
       >
-        <div class="max-w-4xl">
-          <p
-            class="font-mono text-[0.7rem] md:text-xs uppercase tracking-[3.5px] text-gold mb-4"
-          >
-            Hardware &amp; Infrastructure // High-Performance Compute,
-            Intelligent Networking &amp; Turnkey Labs
-          </p>
+        <!-- Monumental Masthead -->
+        <div class="text-center max-w-4xl mx-auto mb-10 sm:mb-14">
           <h1
-            class="font-lora font-bold text-[clamp(2.25rem,5vw,4.35rem)] leading-[1.08] tracking-tight text-off-white mb-6"
+            class="font-cinzel font-bold text-[clamp(2.75rem,6.5vw,5.25rem)] leading-[1.04] tracking-tight text-white mb-4"
           >
-            Physical Foundations for
-            <span class="italic font-light text-gold"
-              >Mission-Critical Intelligence.</span
-            >
+            Hardware &amp; Infrastructure
           </h1>
           <p
-            class="text-base md:text-lg text-white/70 leading-relaxed max-w-3xl mb-10"
+            class="text-white/80 text-base sm:text-lg md:text-xl font-lora max-w-2xl mx-auto leading-relaxed"
           >
-            ASTR AI designs, procures, integrates, and commissions complete
-            enterprise hardware ecosystems—from multi-node NVIDIA GPU compute
-            clusters and certified fiber backbones to AI surveillance networks,
-            commercial AV displays, and turnkey university research labs.
-          </p>
-
-          <!-- Anchor Navigation Pills + Primary CTA -->
-          <div class="flex flex-wrap items-center gap-3 mb-14">
-            <a
-              href="#networking-surveillance"
-              class="glisse-glass-card rounded-full px-4 py-2.5 font-mono text-[0.7rem] uppercase tracking-[1.5px] text-white/85 hover:text-gold"
-            >
-              01 // Networking &amp; Surveillance
-            </a>
-            <a
-              href="#compute"
-              class="glisse-glass-card rounded-full px-4 py-2.5 font-mono text-[0.7rem] uppercase tracking-[1.5px] text-white/85 hover:text-gold"
-            >
-              02 // GPU Clusters &amp; Compute
-            </a>
-            <a
-              href="#turnkey-labs"
-              class="glisse-glass-card rounded-full px-4 py-2.5 font-mono text-[0.7rem] uppercase tracking-[1.5px] text-white/85 hover:text-gold"
-            >
-              03 // AV &amp; Turnkey Labs
-            </a>
-            <a
-              href="connect.html"
-              class="inline-flex items-center gap-2 rounded-full px-5 py-2.5 bg-gold text-[#000000] font-mono text-[0.72rem] font-semibold uppercase tracking-[1.5px] hover:bg-gold-light transition-colors"
-            >
-              Architect Your Stack
-              <span aria-hidden="true">&rarr;</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Telemetry / Capability Spec Bar -->
-        <div
-          class="grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-4 gap-4"
-        >
-          <div
-            class="glisse-glass relative overflow-hidden rounded-2xl p-5 bg-[#0a0a0a]/80"
-          >
-            <div
-              class="glisse-glass-sheen absolute inset-x-0 top-0 h-14 pointer-events-none"
-            ></div>
-            <div
-              class="font-mono text-[0.6rem] uppercase tracking-[2px] text-gold/80 mb-1.5"
-            >
-              Compute Silicon
-            </div>
-            <div class="font-lora text-xl md:text-2xl font-bold text-off-white">
-              H100 &middot; A100 &middot; L40S
-            </div>
-            <p class="text-xs text-white/55 mt-1">
-              HGX SXM5 &amp; PCIe Gen5 multi-GPU architectures
-            </p>
-          </div>
-          <div
-            class="glisse-glass relative overflow-hidden rounded-2xl p-5 bg-[#0a0a0a]/80"
-          >
-            <div
-              class="glisse-glass-sheen absolute inset-x-0 top-0 h-14 pointer-events-none"
-            ></div>
-            <div
-              class="font-mono text-[0.6rem] uppercase tracking-[2px] text-gold/80 mb-1.5"
-            >
-              Fabric &amp; Backbone
-            </div>
-            <div class="font-lora text-xl md:text-2xl font-bold text-off-white">
-              10G / 40G / 100G+
-            </div>
-            <p class="text-xs text-white/55 mt-1">
-              InfiniBand, RoCEv2, OS2 fiber &amp; Cat6A plants
-            </p>
-          </div>
-          <div
-            class="glisse-glass relative overflow-hidden rounded-2xl p-5 bg-[#0a0a0a]/80"
-          >
-            <div
-              class="glisse-glass-sheen absolute inset-x-0 top-0 h-14 pointer-events-none"
-            ></div>
-            <div
-              class="font-mono text-[0.6rem] uppercase tracking-[2px] text-gold/80 mb-1.5"
-            >
-              Visual Intelligence
-            </div>
-            <div class="font-lora text-xl md:text-2xl font-bold text-off-white">
-              Edge AI CCTV
-            </div>
-            <p class="text-xs text-white/55 mt-1">
-              Real-time perimeter, ANPR &amp; anomaly telemetry
-            </p>
-          </div>
-          <div
-            class="glisse-glass relative overflow-hidden rounded-2xl p-5 bg-[#0a0a0a]/80"
-          >
-            <div
-              class="glisse-glass-sheen absolute inset-x-0 top-0 h-14 pointer-events-none"
-            ></div>
-            <div
-              class="font-mono text-[0.6rem] uppercase tracking-[2px] text-gold/80 mb-1.5"
-            >
-              Spatial Delivery
-            </div>
-            <div class="font-lora text-xl md:text-2xl font-bold text-off-white">
-              Turnkey Labs &amp; AV
-            </div>
-            <p class="text-xs text-white/55 mt-1">
-              Micro-LED walls, smart classes &amp; drone cages
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- ====== SECTION 1: NETWORKING & SURVEILLANCE ====== -->
-      <section
-        id="networking-surveillance"
-        class="scroll-mt-32 container max-w-[1300px] mx-auto px-5 sm:px-8 md:px-12 mb-24 md:mb-32"
-      >
-        <div
-          class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 pb-6 border-b border-white/10"
-        >
-          <div>
-            <span
-              class="font-mono text-[0.68rem] uppercase tracking-[3px] text-gold block mb-3"
-              >INFRASTRUCTURE // 01</span
-            >
-            <h2
-              class="font-lora font-bold text-[clamp(1.75rem,3.4vw,2.75rem)] leading-tight text-off-white"
-            >
-              Enterprise Networking &amp; Surveillance
-            </h2>
-          </div>
-          <p
-            class="text-sm md:text-base text-white/65 max-w-xl leading-relaxed"
-          >
-            Resilient campus connectivity and autonomous visual security
-            engineered with redundant backbones, certified cabling, and edge-AI
-            analytics.
+            High-Performance Compute, Intelligent Networking &amp; Turnkey Labs engineered and deployed on-site with full commercial support.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <!-- Card 1: CCTV Networking & AI Surveillance -->
-          <article
-            class="lg:col-span-5 glisse-glass relative overflow-hidden rounded-[24px] p-6 md:p-8 bg-[#0a0a0a]/85 flex flex-col justify-between"
-          >
-            <div
-              class="glisse-glass-sheen absolute inset-x-0 top-0 h-24 pointer-events-none"
-            ></div>
-            <div class="relative z-10">
-              <div class="flex items-center justify-between gap-3 mb-5">
-                <span
-                  class="font-mono text-[0.62rem] uppercase tracking-[2px] text-gold px-2.5 py-1 rounded-full border border-gold/30 bg-gold/10"
-                >
-                  CCTV &amp; AI Security
-                </span>
-                <span class="font-mono text-[0.62rem] text-white/35">
-                  NET_01A
-                </span>
-              </div>
-              <h3 class="font-lora text-2xl font-bold text-off-white mb-3">
-                CCTV Networking &amp; AI Surveillance
-              </h3>
-              <p class="text-sm text-white/65 leading-relaxed mb-6">
-                End-to-end IP camera grids paired with centralized NVR/VMS
-                appliances and on-premise inference engines that turn passive
-                video feeds into actionable security telemetry.
-              </p>
-              <ul class="space-y-3 text-sm text-white/80">
-                <li class="flex items-start gap-3">
-                  <span
-                    class="mt-1.5 w-1.5 h-1.5 rounded-full bg-gold shrink-0"
-                  ></span>
-                  <span>
-                    <strong class="text-off-white font-medium"
-                      >HD &amp; Thermal IP Optics:</strong
-                    >
-                    4K WDR bullet, dome, and PTZ cameras with dedicated PoE+
-                    VLAN isolation.
-                  </span>
-                </li>
-                <li class="flex items-start gap-3">
-                  <span
-                    class="mt-1.5 w-1.5 h-1.5 rounded-full bg-gold shrink-0"
-                  ></span>
-                  <span>
-                    <strong class="text-off-white font-medium"
-                      >AI Video Analytics:</strong
-                    >
-                    Perimeter breach alerts, intrusion detection, ANPR vehicle
-                    tracking, and crowd/PPE anomaly recognition.
-                  </span>
-                </li>
-                <li class="flex items-start gap-3">
-                  <span
-                    class="mt-1.5 w-1.5 h-1.5 rounded-full bg-gold shrink-0"
-                  ></span>
-                  <span>
-                    <strong class="text-off-white font-medium"
-                      >Redundant NVR/VMS Storage:</strong
-                    >
-                    Enterprise RAID-6/10 archival clusters with failover
-                    retention and encrypted remote health checks.
-                  </span>
-                </li>
-              </ul>
-            </div>
-          </article>
-
-          <!-- Card 2: Structured Fiber & Copper Cabling -->
-          <article
-            class="lg:col-span-4 glisse-glass-card relative overflow-hidden rounded-[24px] p-6 md:p-8 bg-[#0a0a0a]/75 flex flex-col justify-between"
-          >
-            <div class="relative z-10">
-              <div class="flex items-center justify-between gap-3 mb-5">
-                <span
-                  class="font-mono text-[0.62rem] uppercase tracking-[2px] text-gold px-2.5 py-1 rounded-full border border-gold/25 bg-gold/5"
-                >
-                  Physical Layer
-                </span>
-                <span class="font-mono text-[0.62rem] text-white/35">
-                  NET_01B
-                </span>
-              </div>
-              <h3 class="font-lora text-2xl font-bold text-off-white mb-3">
-                Structured Fiber &amp; Copper Cabling
-              </h3>
-              <p class="text-sm text-white/65 leading-relaxed mb-6">
-                Precision-terminated physical interconnects built to sustain
-                high-throughput data centers, hospitals, and multi-building
-                campuses.
-              </p>
-              <ul class="space-y-3 text-sm text-white/80">
-                <li class="flex items-start gap-3">
-                  <span
-                    class="mt-1.5 w-1.5 h-1.5 rounded-full bg-gold shrink-0"
-                  ></span>
-                  <span>
-                    <strong class="text-off-white font-medium"
-                      >Optical Fiber Backbones:</strong
-                    >
-                    Single-mode OS2 and multi-mode OM4/OM5 trunking with fusion
-                    splicing and OTDR certification.
-                  </span>
-                </li>
-                <li class="flex items-start gap-3">
-                  <span
-                    class="mt-1.5 w-1.5 h-1.5 rounded-full bg-gold shrink-0"
-                  ></span>
-                  <span>
-                    <strong class="text-off-white font-medium"
-                      >Cat6 / Cat6A Shielded Runs:</strong
-                    >
-                    10GbE horizontal cabling, high-density keystone patch
-                    panels, and Fluke DSX verification.
-                  </span>
-                </li>
-                <li class="flex items-start gap-3">
-                  <span
-                    class="mt-1.5 w-1.5 h-1.5 rounded-full bg-gold shrink-0"
-                  ></span>
-                  <span>
-                    <strong class="text-off-white font-medium"
-                      >IDF/MDF Rack Engineering:</strong
-                    >
-                    42U server cabinets, vertical cable management, dual-path
-                    UPS power, and port labeling.
-                  </span>
-                </li>
-              </ul>
-            </div>
-          </article>
-
-          <!-- Card 3: Core Routing, Switching & Perimeter -->
-          <article
-            class="lg:col-span-3 glisse-glass-card relative overflow-hidden rounded-[24px] p-6 md:p-8 bg-[#0a0a0a]/75 flex flex-col justify-between"
-          >
-            <div class="relative z-10">
-              <div class="flex items-center justify-between gap-3 mb-5">
-                <span
-                  class="font-mono text-[0.62rem] uppercase tracking-[2px] text-gold px-2.5 py-1 rounded-full border border-gold/25 bg-gold/5"
-                >
-                  Core &amp; Edge
-                </span>
-                <span class="font-mono text-[0.62rem] text-white/35">
-                  NET_01C
-                </span>
-              </div>
-              <h3 class="font-lora text-2xl font-bold text-off-white mb-3">
-                Core Routing &amp; Switching
-              </h3>
-              <p class="text-sm text-white/65 leading-relaxed mb-6">
-                Non-blocking Layer-2/Layer-3 fabrics with zero-trust
-                segmentation and redundant WAN edge security.
-              </p>
-              <ul class="space-y-3 text-sm text-white/80">
-                <li class="flex items-start gap-3">
-                  <span
-                    class="mt-1.5 w-1.5 h-1.5 rounded-full bg-gold shrink-0"
-                  ></span>
-                  <span>
-                    Managed 10G/40G/100G spine-leaf &amp; PoE++ access switches.
-                  </span>
-                </li>
-                <li class="flex items-start gap-3">
-                  <span
-                    class="mt-1.5 w-1.5 h-1.5 rounded-full bg-gold shrink-0"
-                  ></span>
-                  <span>
-                    Dual-ISP BGP/SD-WAN gateway routers &amp; next-gen UTM
-                    firewalls.
-                  </span>
-                </li>
-                <li class="flex items-start gap-3">
-                  <span
-                    class="mt-1.5 w-1.5 h-1.5 rounded-full bg-gold shrink-0"
-                  ></span>
-                  <span>
-                    High-density Wi-Fi 6E/7 enterprise wireless meshes with
-                    RADIUS auth.
-                  </span>
-                </li>
-              </ul>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- ====== SECTION 2: HIGH-PERFORMANCE COMPUTE ====== -->
-      <section
-        id="compute"
-        class="scroll-mt-32 container max-w-[1300px] mx-auto px-5 sm:px-8 md:px-12 mb-24 md:mb-32"
-      >
+        <!-- ====== THE SYNCHRONIZED INTERACTIVE HARDWARE STAGE (BOOMERANG MINIMAL ARCHITECTURE) ====== -->
         <div
-          class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 pb-6 border-b border-white/10"
-        >
-          <div>
-            <span
-              class="font-mono text-[0.68rem] uppercase tracking-[3px] text-gold block mb-3"
-              >COMPUTE // 02</span
-            >
-            <h2
-              class="font-lora font-bold text-[clamp(1.75rem,3.4vw,2.75rem)] leading-tight text-off-white"
-            >
-              GPU Clusters, Workstations &amp; Enterprise Compute
-            </h2>
-          </div>
-          <p
-            class="text-sm md:text-base text-white/65 max-w-xl leading-relaxed"
-          >
-            Dedicated acceleration clusters and precision desktop hardware tuned
-            for deep-learning training, real-time simulation, and reliable
-            enterprise fleets.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <!-- Featured Wide Card: GPU Clusters -->
-          <article
-            class="lg:col-span-12 glisse-glass relative overflow-hidden rounded-[28px] p-6 sm:p-8 md:p-10 bg-[#0a0a0a]/90"
-          >
-            <div
-              class="glisse-glass-sheen absolute inset-x-0 top-0 h-28 pointer-events-none"
-            ></div>
-            <div
-              class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
-            >
-              <div class="lg:col-span-6">
-                <div class="flex items-center gap-3 mb-4">
-                  <span
-                    class="font-mono text-[0.62rem] uppercase tracking-[2px] text-gold px-2.5 py-1 rounded-full border border-gold/30 bg-gold/10"
-                  >
-                    Flagship AI Silicon
-                  </span>
-                  <span class="font-mono text-[0.62rem] text-white/40">
-                    CMP_02A
-                  </span>
-                </div>
-                <h3
-                  class="font-lora text-2xl md:text-3xl font-bold text-off-white mb-4"
-                >
-                  Turnkey GPU Clusters &amp; AI Server Pods
-                </h3>
-                <p
-                  class="text-sm md:text-base text-white/70 leading-relaxed mb-6"
-                >
-                  Purpose-built multi-node GPU servers engineered around
-                  <strong class="text-off-white font-medium">NVIDIA H100</strong
-                  >, <strong class="text-off-white font-medium">A100</strong>,
-                  and
-                  <strong class="text-off-white font-medium">L40S</strong>
-                  architectures (HGX SXM5 &amp; PCIe Gen5 platforms). Every pod
-                  ships pre-validated with RDMA networking, parallel NVMe
-                  scratch storage, and container orchestration (Slurm /
-                  Kubernetes).
-                </p>
-                <div class="flex flex-wrap gap-2">
-                  <span
-                    class="font-mono text-[0.65rem] px-3 py-1.5 rounded-lg border border-white/10 bg-white/[0.03] text-white/80"
-                  >
-                    NVLink &amp; NVSwitch
-                  </span>
-                  <span
-                    class="font-mono text-[0.65rem] px-3 py-1.5 rounded-lg border border-white/10 bg-white/[0.03] text-white/80"
-                  >
-                    400G InfiniBand / RoCEv2
-                  </span>
-                  <span
-                    class="font-mono text-[0.65rem] px-3 py-1.5 rounded-lg border border-white/10 bg-white/[0.03] text-white/80"
-                  >
-                    Parallel NVMe Storage
-                  </span>
-                  <span
-                    class="font-mono text-[0.65rem] px-3 py-1.5 rounded-lg border border-white/10 bg-white/[0.03] text-white/80"
-                  >
-                    Air &amp; Direct-Liquid Cooling
-                  </span>
-                </div>
-              </div>
-
-              <!-- Architecture Tiers Sub-Grid -->
-              <div
-                class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-3.5"
-              >
-                <div
-                  class="glisse-glass-card rounded-2xl p-4 bg-black/50 flex flex-col justify-between"
-                >
-                  <div>
-                    <div
-                      class="font-mono text-[0.6rem] uppercase tracking-[2px] text-gold mb-2"
-                    >
-                      Frontier Training
-                    </div>
-                    <div
-                      class="font-lora text-xl font-bold text-off-white mb-2"
-                    >
-                      NVIDIA H100
-                    </div>
-                    <p class="text-xs text-white/60 leading-relaxed">
-                      8&times; H100 80GB SXM5 per node with 900 GB/s NVLink for
-                      foundation model pre-training &amp; multi-node scaling.
-                    </p>
-                  </div>
-                  <div
-                    class="mt-4 pt-3 border-t border-white/10 font-mono text-[0.6rem] text-white/50"
-                  >
-                    FP8 Transformer Engine
-                  </div>
-                </div>
-
-                <div
-                  class="glisse-glass-card rounded-2xl p-4 bg-black/50 flex flex-col justify-between"
-                >
-                  <div>
-                    <div
-                      class="font-mono text-[0.6rem] uppercase tracking-[2px] text-gold mb-2"
-                    >
-                      Research Standard
-                    </div>
-                    <div
-                      class="font-lora text-xl font-bold text-off-white mb-2"
-                    >
-                      NVIDIA A100
-                    </div>
-                    <p class="text-xs text-white/60 leading-relaxed">
-                      4&times; to 8&times; A100 80GB clusters optimized for
-                      university HPC queues, fine-tuning, and MIG multi-tenant
-                      slicing.
-                    </p>
-                  </div>
-                  <div
-                    class="mt-4 pt-3 border-t border-white/10 font-mono text-[0.6rem] text-white/50"
-                  >
-                    Up to 7x MIG Instances
-                  </div>
-                </div>
-
-                <div
-                  class="glisse-glass-card rounded-2xl p-4 bg-black/50 flex flex-col justify-between"
-                >
-                  <div>
-                    <div
-                      class="font-mono text-[0.6rem] uppercase tracking-[2px] text-gold mb-2"
-                    >
-                      Inference &amp; Sim
-                    </div>
-                    <div
-                      class="font-lora text-xl font-bold text-off-white mb-2"
-                    >
-                      NVIDIA L40S
-                    </div>
-                    <p class="text-xs text-white/60 leading-relaxed">
-                      PCIe Gen5 Ada Lovelace nodes for low-latency LLM
-                      inference, computer vision streams, and Omniverse digital
-                      twins.
-                    </p>
-                  </div>
-                  <div
-                    class="mt-4 pt-3 border-t border-white/10 font-mono text-[0.6rem] text-white/50"
-                  >
-                    48GB GDDR6 ECC / GPU
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 2: Engineering Workstations -->
-          <article
-            class="lg:col-span-6 glisse-glass-card relative overflow-hidden rounded-[24px] p-6 md:p-8 bg-[#0a0a0a]/80"
-          >
-            <div class="flex items-center justify-between gap-3 mb-5">
-              <span
-                class="font-mono text-[0.62rem] uppercase tracking-[2px] text-gold px-2.5 py-1 rounded-full border border-gold/25 bg-gold/5"
-              >
-                Deskside Compute
-              </span>
-              <span class="font-mono text-[0.62rem] text-white/35"
-                >CMP_02B</span
-              >
-            </div>
-            <h3 class="font-lora text-2xl font-bold text-off-white mb-3">
-              Engineering &amp; AI Workstations
-            </h3>
-            <p class="text-sm text-white/65 leading-relaxed mb-6">
-              Acoustic-tuned, liquid-cooled deskside rigs engineered for CAD/CAE
-              simulation, robotics kinematics, 3D visualization, and local AI
-              prototyping without thermal throttling.
-            </p>
-            <div class="grid grid-cols-2 gap-3 text-xs">
-              <div
-                class="rounded-xl border border-white/10 bg-white/[0.02] p-3.5"
-              >
-                <div
-                  class="font-mono text-[0.58rem] text-gold/80 uppercase mb-1"
-                >
-                  CPU &amp; Memory
-                </div>
-                <div class="text-white/85 font-medium">
-                  Threadripper PRO / Xeon W, up to 1TB ECC DDR5
-                </div>
-              </div>
-              <div
-                class="rounded-xl border border-white/10 bg-white/[0.02] p-3.5"
-              >
-                <div
-                  class="font-mono text-[0.58rem] text-gold/80 uppercase mb-1"
-                >
-                  Graphics &amp; I/O
-                </div>
-                <div class="text-white/85 font-medium">
-                  Multi-GPU RTX Ada, Dual 10GbE, Gen5 NVMe RAID
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 3: Enterprise Desktops & Fleet -->
-          <article
-            class="lg:col-span-6 glisse-glass-card relative overflow-hidden rounded-[24px] p-6 md:p-8 bg-[#0a0a0a]/80"
-          >
-            <div class="flex items-center justify-between gap-3 mb-5">
-              <span
-                class="font-mono text-[0.62rem] uppercase tracking-[2px] text-gold px-2.5 py-1 rounded-full border border-gold/25 bg-gold/5"
-              >
-                Managed Fleets
-              </span>
-              <span class="font-mono text-[0.62rem] text-white/35"
-                >CMP_02C</span
-              >
-            </div>
-            <h3 class="font-lora text-2xl font-bold text-off-white mb-3">
-              Enterprise Desktops &amp; Business Systems
-            </h3>
-            <p class="text-sm text-white/65 leading-relaxed mb-6">
-              Standardized corporate desktops, small-form-factor terminals, and
-              clinical/lab endpoints delivered pre-imaged with zero-touch
-              security baselines and lifecycle SLA coverage.
-            </p>
-            <div class="grid grid-cols-2 gap-3 text-xs">
-              <div
-                class="rounded-xl border border-white/10 bg-white/[0.02] p-3.5"
-              >
-                <div
-                  class="font-mono text-[0.58rem] text-gold/80 uppercase mb-1"
-                >
-                  Provisioning
-                </div>
-                <div class="text-white/85 font-medium">
-                  Golden OS imaging, MDM enrollment &amp; TPM 2.0
-                </div>
-              </div>
-              <div
-                class="rounded-xl border border-white/10 bg-white/[0.02] p-3.5"
-              >
-                <div
-                  class="font-mono text-[0.58rem] text-gold/80 uppercase mb-1"
-                >
-                  Continuity
-                </div>
-                <div class="text-white/85 font-medium">
-                  Hot-spare stock &amp; next-business-day replacement
-                </div>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- ====== SECTION 3: AV DISPLAYS & TURNKEY LABS ====== -->
-      <section
-        id="turnkey-labs"
-        class="scroll-mt-32 container max-w-[1300px] mx-auto px-5 sm:px-8 md:px-12 mb-24 md:mb-32"
-      >
-        <div
-          class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 pb-6 border-b border-white/10"
-        >
-          <div>
-            <span
-              class="font-mono text-[0.68rem] uppercase tracking-[3px] text-gold block mb-3"
-              >ENVIRONMENTS // 03</span
-            >
-            <h2
-              class="font-lora font-bold text-[clamp(1.75rem,3.4vw,2.75rem)] leading-tight text-off-white"
-            >
-              AV Displays, Smart Classrooms &amp; Turnkey Labs
-            </h2>
-          </div>
-          <p
-            class="text-sm md:text-base text-white/65 max-w-xl leading-relaxed"
-          >
-            Architectural audio-visual integration and complete physical
-            research environments engineered for campuses, command centers, and
-            deep-tech institutions.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <!-- Card 1: Interactive Flat Panels & Digital Kiosks -->
-          <article
-            class="glisse-glass relative overflow-hidden rounded-[24px] p-6 md:p-8 bg-[#0a0a0a]/85"
-          >
-            <div
-              class="glisse-glass-sheen absolute inset-x-0 top-0 h-20 pointer-events-none"
-            ></div>
-            <div class="relative z-10">
-              <div class="flex items-center justify-between gap-3 mb-4">
-                <span
-                  class="font-mono text-[0.62rem] uppercase tracking-[2px] text-gold px-2.5 py-1 rounded-full border border-gold/30 bg-gold/10"
-                >
-                  Interactive Surfaces
-                </span>
-                <span class="font-mono text-[0.62rem] text-white/35"
-                  >LAB_03A</span
-                >
-              </div>
-              <h3 class="font-lora text-2xl font-bold text-off-white mb-3">
-                Interactive Flat Panels &amp; Digital Kiosks
-              </h3>
-              <p class="text-sm text-white/65 leading-relaxed mb-5">
-                Commercial 4K UHD Interactive Flat Panels (IFPD,
-                65&quot;&ndash;98&quot;) with zero-parallax optical bonding,
-                40-point touch, and OPS compute blades—alongside ruggedized
-                touch
-                <strong class="text-off-white font-medium"
-                  >Digital Kiosks</strong
-                >
-                for wayfinding, hospital check-in, and campus telemetry
-                displays.
-              </p>
-              <div class="flex flex-wrap gap-2">
-                <span
-                  class="font-mono text-[0.62rem] px-2.5 py-1 rounded border border-white/10 text-white/70"
-                >
-                  4K Anti-Glare IFPD
-                </span>
-                <span
-                  class="font-mono text-[0.62rem] px-2.5 py-1 rounded border border-white/10 text-white/70"
-                >
-                  24/7 Digital Kiosks
-                </span>
-                <span
-                  class="font-mono text-[0.62rem] px-2.5 py-1 rounded border border-white/10 text-white/70"
-                >
-                  Central CMS Sync
-                </span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 2: Seamless Video Walls -->
-          <article
-            class="glisse-glass-card relative overflow-hidden rounded-[24px] p-6 md:p-8 bg-[#0a0a0a]/80"
-          >
-            <div class="flex items-center justify-between gap-3 mb-4">
-              <span
-                class="font-mono text-[0.62rem] uppercase tracking-[2px] text-gold px-2.5 py-1 rounded-full border border-gold/25 bg-gold/5"
-              >
-                Command Displays
-              </span>
-              <span class="font-mono text-[0.62rem] text-white/35"
-                >LAB_03B</span
-              >
-            </div>
-            <h3 class="font-lora text-2xl font-bold text-off-white mb-3">
-              Seamless Video Walls &amp; Control Matrices
-            </h3>
-            <p class="text-sm text-white/65 leading-relaxed mb-5">
-              Ultra-narrow-bezel (0.88mm) LCD arrays and fine-pitch Direct-View
-              Micro-LED
-              <strong class="text-off-white font-medium">Video Walls</strong>
-              engineered for security operations centers, NOC monitoring rooms,
-              and executive lobbies with multi-source hardware video processors.
-            </p>
-            <div class="flex flex-wrap gap-2">
-              <span
-                class="font-mono text-[0.62rem] px-2.5 py-1 rounded border border-white/10 text-white/70"
-              >
-                P0.9&ndash;P1.5 Micro-LED
-              </span>
-              <span
-                class="font-mono text-[0.62rem] px-2.5 py-1 rounded border border-white/10 text-white/70"
-              >
-                4K60 Matrix Switching
-              </span>
-              <span
-                class="font-mono text-[0.62rem] px-2.5 py-1 rounded border border-white/10 text-white/70"
-              >
-                Redundant PSU
-              </span>
-            </div>
-          </article>
-
-          <!-- Card 3: Smart Classrooms & Auditoriums -->
-          <article
-            class="glisse-glass-card relative overflow-hidden rounded-[24px] p-6 md:p-8 bg-[#0a0a0a]/80"
-          >
-            <div class="flex items-center justify-between gap-3 mb-4">
-              <span
-                class="font-mono text-[0.62rem] uppercase tracking-[2px] text-gold px-2.5 py-1 rounded-full border border-gold/25 bg-gold/5"
-              >
-                Acoustic &amp; Hybrid AV
-              </span>
-              <span class="font-mono text-[0.62rem] text-white/35"
-                >LAB_03C</span
-              >
-            </div>
-            <h3 class="font-lora text-2xl font-bold text-off-white mb-3">
-              Smart Classrooms &amp; Auditorium Engineering
-            </h3>
-            <p class="text-sm text-white/65 leading-relaxed mb-5">
-              Complete
-              <strong class="text-off-white font-medium"
-                >Smart Classrooms</strong
-              >
-              and
-              <strong class="text-off-white font-medium">Auditoriums</strong>
-              integrating AI speaker-tracking PTZ cameras, Dante ceiling
-              beamforming microphones, line-array acoustics, digital podiums,
-              and automated hybrid lecture-capture pipelines.
-            </p>
-            <div class="flex flex-wrap gap-2">
-              <span
-                class="font-mono text-[0.62rem] px-2.5 py-1 rounded border border-white/10 text-white/70"
-              >
-                Dante Audio DSP
-              </span>
-              <span
-                class="font-mono text-[0.62rem] px-2.5 py-1 rounded border border-white/10 text-white/70"
-              >
-                Auto-Tracking PTZ
-              </span>
-              <span
-                class="font-mono text-[0.62rem] px-2.5 py-1 rounded border border-white/10 text-white/70"
-              >
-                Acoustic Treatment
-              </span>
-            </div>
-          </article>
-
-          <!-- Card 4: Turnkey AI & Drone Research Labs -->
-          <article
-            class="glisse-glass relative overflow-hidden rounded-[24px] p-6 md:p-8 bg-[#0a0a0a]/85"
-          >
-            <div
-              class="glisse-glass-sheen absolute inset-x-0 top-0 h-20 pointer-events-none"
-            ></div>
-            <div class="relative z-10">
-              <div class="flex items-center justify-between gap-3 mb-4">
-                <span
-                  class="font-mono text-[0.62rem] uppercase tracking-[2px] text-gold px-2.5 py-1 rounded-full border border-gold/30 bg-gold/10"
-                >
-                  Turnkey Research Spaces
-                </span>
-                <span class="font-mono text-[0.62rem] text-white/35"
-                  >LAB_03D</span
-                >
-              </div>
-              <h3 class="font-lora text-2xl font-bold text-off-white mb-3">
-                AI &amp; Drone Research Labs
-              </h3>
-              <p class="text-sm text-white/65 leading-relaxed mb-5">
-                Full spatial design and commissioning for university centers of
-                excellence and R&amp;D hubs—uniting on-site GPU compute pods,
-                student engineering workstations, ESD-safe robotics benches, and
-                netted indoor
-                <strong class="text-off-white font-medium"
-                  >AI &amp; Drone Research Labs</strong
-                >
-                with telemetry consoles.
-              </p>
-              <div class="flex flex-wrap gap-2">
-                <span
-                  class="font-mono text-[0.62rem] px-2.5 py-1 rounded border border-white/10 text-white/70"
-                >
-                  Compute Pods
-                </span>
-                <span
-                  class="font-mono text-[0.62rem] px-2.5 py-1 rounded border border-white/10 text-white/70"
-                >
-                  Flight Safety Cages
-                </span>
-                <span
-                  class="font-mono text-[0.62rem] px-2.5 py-1 rounded border border-white/10 text-white/70"
-                >
-                  Calibration Benches
-                </span>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- ====== SECTION 4: DEPLOYMENT & SLA MATRIX ====== -->
-      <section
-        id="deployment-specs"
-        class="scroll-mt-32 container max-w-[1300px] mx-auto px-5 sm:px-8 md:px-12 mb-24 md:mb-32"
-      >
-        <div
-          class="glisse-glass relative overflow-hidden rounded-[28px] p-6 sm:p-8 md:p-10 bg-[#0a0a0a]/85"
-        >
-          <div
-            class="glisse-glass-sheen absolute inset-x-0 top-0 h-24 pointer-events-none"
-          ></div>
-          <div class="relative z-10">
-            <div class="mb-8">
-              <span
-                class="font-mono text-[0.65rem] uppercase tracking-[3px] text-gold block mb-2"
-                >DEPLOYMENT_SPECIFICATIONS</span
-              >
-              <h2
-                class="font-lora text-2xl md:text-3xl font-bold text-off-white"
-              >
-                Architecture Tiers &amp; Lifecycle SLAs
-              </h2>
-            </div>
-
-            <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse min-w-[640px]">
-                <thead>
-                  <tr
-                    class="border-b border-white/15 font-mono text-[0.65rem] uppercase tracking-[2px] text-gold/90"
-                  >
-                    <th class="py-3.5 pr-4">Infrastructure Tier</th>
-                    <th class="py-3.5 px-4">Core Hardware Stack</th>
-                    <th class="py-3.5 px-4">Deployment Model</th>
-                    <th class="py-3.5 pl-4">Validation &amp; SLA</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-white/10 text-sm text-white/75">
-                  <tr>
-                    <td class="py-4 pr-4 font-medium text-off-white">
-                      Campus Networking &amp; Surveillance
-                    </td>
-                    <td class="py-4 px-4">
-                      IP/Thermal CCTV, Edge NVR, OS2 Fiber, Cat6A, 10G/100G
-                      Switches
-                    </td>
-                    <td class="py-4 px-4">On-Premises / Multi-Site VPN</td>
-                    <td class="py-4 pl-4 font-mono text-xs text-gold/90">
-                      Fluke &amp; OTDR Certified &bull; 99.95% Uptime
-                    </td>
-                  </tr>
-                  <tr>
-                    <td class="py-4 pr-4 font-medium text-off-white">
-                      AI Compute &amp; GPU Cluster Pod
-                    </td>
-                    <td class="py-4 px-4">
-                      H100 / A100 / L40S Nodes, InfiniBand/RoCEv2, NVMe Scratch
-                    </td>
-                    <td class="py-4 px-4">Air-Gapped or Hybrid Cluster</td>
-                    <td class="py-4 pl-4 font-mono text-xs text-gold/90">
-                      72h Thermal Burn-In &bull; 4h Critical Response
-                    </td>
-                  </tr>
-                  <tr>
-                    <td class="py-4 pr-4 font-medium text-off-white">
-                      AV, Smart Class &amp; Turnkey Labs
-                    </td>
-                    <td class="py-4 px-4">
-                      4K IFPD, Micro-LED Video Walls, Kiosks, Drone &amp; AI Lab
-                      Pods
-                    </td>
-                    <td class="py-4 px-4">Turnkey Spatial Commissioning</td>
-                    <td class="py-4 pl-4 font-mono text-xs text-gold/90">
-                      Acoustic &amp; Optical Calibration &bull; On-Site AMC
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ====== SECTION 5: CONSULTATION CTA ====== -->
-      <section class="container max-w-[1300px] mx-auto px-5 sm:px-8 md:px-12">
-        <div
-          class="glisse-glass relative overflow-hidden rounded-[32px] p-8 sm:p-10 md:p-14 bg-[#0a0a0a]/90 text-center"
+          id="hardwareStageContainer"
+          class="glisse-glass relative overflow-hidden rounded-[28px] sm:rounded-[36px] p-6 sm:p-8 md:p-10 bg-[#0a0a0f]/95 border border-white/15 shadow-[0_25px_80px_rgba(0,0,0,0.85)]"
         >
           <div
             class="glisse-glass-sheen absolute inset-x-0 top-0 h-32 pointer-events-none"
           ></div>
-          <div class="relative z-10 max-w-2xl mx-auto">
-            <span
-              class="font-mono text-[0.65rem] uppercase tracking-[3px] text-gold block mb-4"
-              >PROCUREMENT &amp; SYSTEMS ARCHITECTURE</span
-            >
-            <h2
-              class="font-lora font-bold text-[clamp(1.75rem,3.5vw,2.75rem)] leading-tight text-off-white mb-4"
-            >
-              Commission Your Infrastructure Stack
-            </h2>
-            <p class="text-sm md:text-base text-white/65 leading-relaxed mb-8">
-              Share your compute targets, facility blueprints, or lab seating
-              requirements. Our hardware architects deliver a complete BOM,
-              thermal/power budget, and deployment roadmap.
-            </p>
-            <div class="flex flex-wrap items-center justify-center gap-4">
-              <a
-                href="connect.html"
-                class="inline-flex items-center gap-2 rounded-full px-7 py-3.5 bg-gold text-[#000000] font-mono text-xs font-semibold uppercase tracking-[2px] hover:bg-gold-light transition-colors"
+
+          <!-- Top Navigation Bar: System Tabs & Orbit Controls -->
+          <div class="relative z-10 mb-6 pb-5 border-b border-white/10 flex items-center justify-between gap-4 flex-wrap">
+            <div class="flex items-center gap-3">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span class="font-mono text-xs uppercase tracking-wider text-white/50 font-medium">
+                Hardware Systems:
+              </span>
+              <span
+                id="storyProgressBadge"
+                class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 font-mono text-[11px] text-gold font-semibold tracking-wider"
               >
-                Request Hardware Consultation
+                01 / 05
+              </span>
+            </div>
+            <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+              <button
+                type="button"
+                data-hero-idx="0"
+                class="hero-console-pill active-pill px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full font-mono text-xs font-semibold transition-all duration-200 bg-gold text-black shadow-md cursor-pointer"
+              >
+                Compute &amp; Servers
+              </button>
+              <button
+                type="button"
+                data-hero-idx="1"
+                class="hero-console-pill px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full font-mono text-xs transition-all duration-200 bg-white/5 text-white/70 hover:text-white hover:bg-white/10 border border-white/10 cursor-pointer"
+              >
+                LED Walls &amp; Kiosks
+              </button>
+              <button
+                type="button"
+                data-hero-idx="2"
+                class="hero-console-pill px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full font-mono text-xs transition-all duration-200 bg-white/5 text-white/70 hover:text-white hover:bg-white/10 border border-white/10 cursor-pointer"
+              >
+                Meeting &amp; Control
+              </button>
+              <button
+                type="button"
+                data-hero-idx="3"
+                class="hero-console-pill px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full font-mono text-xs transition-all duration-200 bg-white/5 text-white/70 hover:text-white hover:bg-white/10 border border-white/10 cursor-pointer"
+              >
+                Smart Classrooms
+              </button>
+              <button
+                type="button"
+                data-hero-idx="4"
+                class="hero-console-pill px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full font-mono text-xs transition-all duration-200 bg-white/5 text-white/70 hover:text-white hover:bg-white/10 border border-white/10 cursor-pointer"
+              >
+                Robotics &amp; STEM Labs
+              </button>
+            </div>
+          </div>
+
+          <!-- Centerpiece: 3D CAD Blueprint Schematic Viewport -->
+          <div class="relative z-10 mb-8 rounded-2xl sm:rounded-3xl overflow-hidden border border-white/15 aspect-[16/10] sm:aspect-[21/9] bg-[#07070a] shadow-[0_20px_60px_rgba(0,0,0,0.9)] select-none group">
+            <div id="hero3DViewport" class="absolute inset-0 z-10 w-full h-full">
+              <canvas
+                id="hardwareIsometricCanvas"
+                class="w-full h-full block cursor-grab active:cursor-grabbing touch-none"
+              ></canvas>
+
+              <!-- Top-left Blueprint Status Badge -->
+              <div
+                class="absolute top-3.5 left-3.5 sm:top-4 sm:left-4 flex items-center gap-2 px-3 py-1.5 rounded-lg bg-black/85 border border-gold/30 backdrop-blur-md pointer-events-none"
+              >
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                <span id="canvasModeLabel" class="font-mono text-xs text-gold tracking-wide font-semibold">
+                  3D Blueprint: AI Compute &amp; Servers
+                </span>
+              </div>
+
+              <!-- Top-Right Controls -->
+              <div class="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 flex items-center gap-2 z-20">
+                <button
+                  id="resetOrbitBtn"
+                  type="button"
+                  title="Reset 3D Camera Orbit"
+                  class="px-2.5 py-1 rounded bg-black/70 hover:bg-white/10 border border-white/15 text-white/70 hover:text-white font-mono text-xs transition-colors duration-200 cursor-pointer"
+                >
+                  Reset View
+                </button>
+              </div>
+
+              <!-- Floating Live Telemetry HUD Reticle (Corner anchored, non-blocking) -->
+              <div
+                id="hotspotTelemetryDrawer"
+                class="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 max-w-sm p-3 rounded-xl bg-black/85 border border-gold/30 backdrop-blur-md shadow-2xl transition-all duration-300 pointer-events-none"
+              >
+                <div class="flex items-center justify-between gap-3 mb-1">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span id="drawerIndicator" class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+                    <span id="drawerTitle" class="font-mono text-xs text-gold font-bold uppercase truncate">
+                      4x NVIDIA GPU AI Blade
+                    </span>
+                    <span id="drawerTag" class="px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-500/30 font-mono text-[10px] text-emerald-300">
+                      Online
+                    </span>
+                  </div>
+                  <span id="drawerMetric" class="font-mono text-xs font-bold text-white shrink-0 pl-2">
+                    400 TFLOPS
+                  </span>
+                </div>
+                <p id="drawerDesc" class="text-xs text-white/70 font-lora line-clamp-1">
+                  Click or hover subsystem strips below to inspect architecture.
+                </p>
+              </div>
+
+              <!-- Drag Orbit Hint -->
+              <div class="absolute bottom-3.5 left-3.5 hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/60 border border-white/10 text-white/40 font-mono text-[10px] pointer-events-none">
+                <span>&larr; Drag to 360&deg; Orbit &rarr;</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Information Bar: Minimal & Elegant (Option B: True Minimalism) -->
+          <div class="relative z-10 pt-5 border-t border-white/10">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+              <div class="md:col-span-7 space-y-1.5">
+                <div class="flex items-center gap-3">
+                  <span
+                    id="heroConsoleTag"
+                    class="font-mono text-xs text-gold uppercase tracking-[0.2em] font-semibold"
+                  >
+                    Computing Infrastructure
+                  </span>
+                  <span class="text-white/20">&bull;</span>
+                  <!-- 5 Segment Progress Dots -->
+                  <div id="storySegmentBars" class="flex items-center gap-1.5" title="Story progression">
+                    <span class="w-6 h-1 rounded-full bg-gold transition-all duration-300"></span>
+                    <span class="w-2 h-1 rounded-full bg-white/20 transition-all duration-300"></span>
+                    <span class="w-2 h-1 rounded-full bg-white/20 transition-all duration-300"></span>
+                    <span class="w-2 h-1 rounded-full bg-white/20 transition-all duration-300"></span>
+                    <span class="w-2 h-1 rounded-full bg-white/20 transition-all duration-300"></span>
+                  </div>
+                </div>
+                <h2
+                  id="heroConsoleTitle"
+                  class="font-cinzel text-2xl sm:text-3xl font-bold text-white tracking-tight leading-tight"
+                >
+                  High-Performance Workstations &amp; Servers
+                </h2>
+              </div>
+              <div class="md:col-span-5 md:text-right space-y-2">
+                <p
+                  id="heroConsoleDesc"
+                  class="text-xs sm:text-sm text-white/75 font-lora leading-relaxed"
+                >
+                  Enterprise GPU clusters (H100, A100, L40S), high-throughput engineering workstations, and full-campus Wi-Fi 6 mesh built for deep learning and 3D simulation.
+                </p>
+                <div class="flex items-center md:justify-end gap-3 text-[11px] font-mono text-white/50">
+                  <span class="flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                    1 to 2 week on-site deployment
+                  </span>
+                  <span class="text-white/20">&bull;</span>
+                  <span>3-Year Enterprise Warranty</span>
+                </div>
+              </div>
+            </div>
+            <!-- Preserved for JS lifecycle compatibility -->
+            <div id="heroConsoleBullets" class="hidden"></div>
+          </div>
+        </div>
+
+
+      </section>
+
+      <!-- ====== STICKY JUMP BAR ====== -->
+      <div
+        class="sticky top-[76px] md:top-[88px] z-30 py-3 mb-16 backdrop-blur-xl bg-black/85 border-y border-white/10 transition-colors duration-200"
+      >
+        <div class="container max-w-[1300px] mx-auto px-5 sm:px-8 md:px-12">
+          <div class="flex items-center justify-between gap-4 overflow-x-auto no-scrollbar">
+            <span class="font-mono text-xs text-gold uppercase tracking-wider shrink-0 font-bold hidden sm:inline">
+              Jump to Solution:
+            </span>
+            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+              <a
+                href="#compute"
+                class="px-3 py-1.5 rounded-full font-mono text-xs text-white/70 hover:text-gold hover:bg-white/5 border border-white/10 transition-colors duration-200"
+              >
+                Compute &amp; Servers
+              </a>
+              <a
+                href="#networking-surveillance"
+                class="px-3 py-1.5 rounded-full font-mono text-xs text-white/70 hover:text-gold hover:bg-white/5 border border-white/10 transition-colors duration-200"
+              >
+                Networking &amp; CCTV
+              </a>
+              <a
+                href="#visual-command"
+                class="px-3 py-1.5 rounded-full font-mono text-xs text-white/70 hover:text-gold hover:bg-white/5 border border-white/10 transition-colors duration-200"
+              >
+                LED Walls &amp; Kiosks
+              </a>
+              <a
+                href="#command-control"
+                class="px-3 py-1.5 rounded-full font-mono text-xs text-white/70 hover:text-gold hover:bg-white/5 border border-white/10 transition-colors duration-200"
+              >
+                Meeting Rooms
+              </a>
+              <a
+                href="#education"
+                class="px-3 py-1.5 rounded-full font-mono text-xs text-white/70 hover:text-gold hover:bg-white/5 border border-white/10 transition-colors duration-200"
+              >
+                Smart Classrooms
+              </a>
+              <a
+                href="#laboratories"
+                class="px-3 py-1.5 rounded-full font-mono text-xs text-white/70 hover:text-gold hover:bg-white/5 border border-white/10 transition-colors duration-200"
+              >
+                Drone &amp; Robotics Labs
+              </a>
+            </div>
+            <a
+              href="connect.html?params=infra"
+              class="font-mono text-xs text-gold uppercase tracking-wider shrink-0 hover:underline hidden lg:inline"
+            >
+              Get Free Estimate &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====== 2. SECTION 01: COMPUTE & SERVERS ====== -->
+      <section
+        id="compute"
+        class="scroll-mt-36 container max-w-[1300px] mx-auto px-5 sm:px-8 md:px-12 mb-20 md:mb-28"
+      >
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 border-b border-white/10 pb-6">
+          <div>
+            <h2 class="font-cinzel text-[clamp(1.85rem,3.2vw,2.75rem)] font-bold tracking-tight text-white mb-2">
+              High-Performance Compute, Workstations &amp; GPU Clusters
+            </h2>
+            <p class="text-sm md:text-base text-white/70 font-lora max-w-2xl leading-relaxed">
+              Custom engineering workstation rigs, enterprise desktop fleets, and dedicated NVIDIA H100, A100 &amp; L40S GPU server racks configured for local AI execution and 3D simulation.
+            </p>
+          </div>
+          <p class="text-sm text-white/60 font-lora max-w-md shrink-0">
+            Eliminate recurring cloud bills. We install and configure on-premise hardware with redundant backup power and thermal monitoring.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="glisse-glass rounded-[24px] p-6 sm:p-7 bg-[#0a0a0f]/90 border border-white/10 hover:border-gold/30 transition-colors duration-200 space-y-4">
+            <h3 class="font-cinzel text-xl font-bold text-white">Engineering Workstations &amp; Desktops</h3>
+            <p class="text-sm text-white/70 font-lora leading-relaxed">
+              Custom engineering workstation rigs and enterprise desktop fleets built for 3D simulation, video rendering, and heavy CAD workloads. Powered by fast multi-core processors, ECC memory, and dual 4K monitors.
+            </p>
+            <div class="pt-3 text-xs font-mono text-emerald-400 border-t border-white/10 flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              Zero lag on AutoCAD, Blender, SolidWorks, and code builds.
+            </div>
+          </div>
+
+          <div class="glisse-glass rounded-[24px] p-6 sm:p-7 bg-[#0a0a0f]/90 border border-white/10 hover:border-gold/30 transition-colors duration-200 space-y-4">
+            <h3 class="font-cinzel text-xl font-bold text-white">GPU Clusters (H100, A100 &amp; L40S)</h3>
+            <p class="text-sm text-white/70 font-lora leading-relaxed">
+              Multi-node enterprise GPU server clusters equipped with NVIDIA H100, A100, and L40S accelerators. Enables local model fine-tuning, private LLM hosting, and generative AI research without monthly cloud compute bills.
+            </p>
+            <div class="pt-3 text-xs font-mono text-cyan-400 border-t border-white/10 flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+              Liquid-cooled blades with 400+ TFLOPS AI throughput.
+            </div>
+          </div>
+
+          <div class="glisse-glass rounded-[24px] p-6 sm:p-7 bg-[#0a0a0f]/90 border border-white/10 hover:border-gold/30 transition-colors duration-200 space-y-4">
+            <h3 class="font-cinzel text-xl font-bold text-white">Private NVMe Storage &amp; Backup Power</h3>
+            <p class="text-sm text-white/70 font-lora leading-relaxed">
+              Central on-premise server cabinets with ultra-fast NVMe storage pools, mirrored NAS data redundancy, automated daily backups, and dual N+1 online UPS backup battery protection during power outages.
+            </p>
+            <div class="pt-3 text-xs font-mono text-gold border-t border-white/10 flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+              Dual online power protection and complete data sovereignty.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====== 3. SECTION 02: NETWORKING & SURVEILLANCE ====== -->
+      <section
+        id="networking-surveillance"
+        class="scroll-mt-36 container max-w-[1300px] mx-auto px-5 sm:px-8 md:px-12 mb-20 md:mb-28"
+      >
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 border-b border-white/10 pb-6">
+          <div>
+            <h2 class="font-cinzel text-[clamp(1.85rem,3.2vw,2.75rem)] font-bold tracking-tight text-white mb-2">
+              Campus Wi-Fi 6 Mesh, Structured Cabling &amp; 4K CCTV Surveillance
+            </h2>
+            <p class="text-sm md:text-base text-white/70 font-lora max-w-2xl leading-relaxed">
+              Enterprise routing and switching, structured fiber and Cat6 cabling, zero-deadzone roaming, and 24/7 AI-powered CCTV surveillance.
+            </p>
+          </div>
+          <p class="text-sm text-white/60 font-lora max-w-md shrink-0">
+            High-speed backbones engineered so video calls never drop between rooms, paired with encrypted local video storage.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <!-- Left: 3 Feature Bento Cards -->
+          <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="glisse-glass rounded-[24px] p-6 bg-[#0a0a0f]/90 border border-white/10 hover:border-gold/30 transition-colors duration-200 space-y-3">
+              <h3 class="font-cinzel text-lg font-bold text-white">Full-Campus Wi-Fi 6 Mesh</h3>
+              <p class="text-sm text-white/70 font-lora leading-relaxed">
+                Ceiling access points engineered for zero-deadzone 802.11ax roaming so voice and video calls stay crystal clear while walking through the building.
+              </p>
+              <div class="pt-2 text-xs font-mono text-emerald-400 border-t border-white/10 flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                Fast 802.11k/v/r seamless roaming handoffs.
+              </div>
+            </div>
+
+            <div class="glisse-glass rounded-[24px] p-6 bg-[#0a0a0f]/90 border border-white/10 hover:border-gold/30 transition-colors duration-200 space-y-3">
+              <h3 class="font-cinzel text-lg font-bold text-white">CCTV &amp; AI Surveillance</h3>
+              <p class="text-sm text-white/70 font-lora leading-relaxed">
+                High-definition optical 4K CCTV surveillance cameras with night vision, AI motion detection alerts, and encrypted on-premise NVR storage vault.
+              </p>
+              <div class="pt-2 text-xs font-mono text-cyan-400 border-t border-white/10 flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+                Local encrypted 30-day continuous recording.
+              </div>
+            </div>
+
+            <div class="glisse-glass rounded-[24px] p-6 bg-[#0a0a0f]/90 border border-white/10 hover:border-gold/30 transition-colors duration-200 space-y-3 sm:col-span-2">
+              <h3 class="font-cinzel text-lg font-bold text-white">Structured Fiber/Cat6 Cabling, Routing &amp; Switching</h3>
+              <p class="text-sm text-white/70 font-lora leading-relaxed">
+                Certified structured fiber optic and Cat6 copper cabling, server room patch panels, cable trays, and enterprise-grade core routing and switching hardware backbones with redundant power supplies.
+              </p>
+              <div class="pt-2 flex flex-wrap gap-4 text-xs font-mono text-white/60 border-t border-white/10">
+                <span>Routing and switching backbones</span>
+                <span>Structured fiber and Cat6 cabling</span>
+                <span>Certified cable termination</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Enterprise Data Topology Simulator -->
+          <div class="lg:col-span-6">
+            <div class="glisse-glass rounded-[28px] p-6 sm:p-7 bg-[#09090e]/95 border border-white/15 h-full flex flex-col justify-between space-y-5 shadow-2xl relative overflow-hidden">
+              <div class="glisse-glass-sheen absolute inset-x-0 top-0 h-28 pointer-events-none"></div>
+
+              <!-- Top Controls & Active Tier Selector -->
+              <div class="relative z-10 border-b border-white/10 pb-4">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="font-mono text-xs text-gold uppercase tracking-wider font-semibold">
+                    Architecture Blueprint: Live Topology
+                  </span>
+                  <span class="font-mono text-xs text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+                    Packet tracer active
+                  </span>
+                </div>
+
+                <!-- 3 Facility Scale Tabs -->
+                <div class="grid grid-cols-3 gap-1.5 p-1 bg-black/60 rounded-xl border border-white/10">
+                  <button
+                    type="button"
+                    data-topo-scale="studio"
+                    class="topo-scale-btn active-tab py-1.5 px-2 rounded-lg font-mono text-xs font-semibold text-center transition-colors duration-200 bg-gold text-black shadow-sm"
+                  >
+                    Studio (10 to 30 seats)
+                  </button>
+                  <button
+                    type="button"
+                    data-topo-scale="enterprise"
+                    class="topo-scale-btn py-1.5 px-2 rounded-lg font-mono text-xs font-semibold text-center transition-colors duration-200 text-white/60 hover:text-white"
+                  >
+                    Enterprise (50 to 150)
+                  </button>
+                  <button
+                    type="button"
+                    data-topo-scale="datacenter"
+                    class="topo-scale-btn py-1.5 px-2 rounded-lg font-mono text-xs font-semibold text-center transition-colors duration-200 text-white/60 hover:text-white"
+                  >
+                    AI R&amp;D Center
+                  </button>
+                </div>
+              </div>
+
+              <!-- Interactive Topology Canvas -->
+              <div class="relative z-10 rounded-2xl bg-black/80 border border-white/10 aspect-[16/10] overflow-hidden flex items-center justify-center">
+                <canvas id="topologyCanvas" class="w-full h-full block cursor-crosshair touch-none"></canvas>
+                <div id="topoHoverBadge" class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded bg-black/85 border border-white/15 font-mono text-xs text-white/80 pointer-events-none backdrop-blur-md">
+                  Click or hover any network node
+                </div>
+              </div>
+
+              <!-- Live Telemetry Readout & Bill of Materials -->
+              <div class="relative z-10 space-y-3 pt-2">
+                <div class="grid grid-cols-3 gap-2 text-center">
+                  <div class="p-2.5 rounded-xl bg-white/[0.03] border border-white/10">
+                    <span class="font-mono text-xs text-white/40 block">Bandwidth</span>
+                    <span id="topoBandwidth" class="font-mono text-xs sm:text-sm font-bold text-gold">10 Gbps Fiber</span>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-white/[0.03] border border-white/10">
+                    <span class="font-mono text-xs text-white/40 block">Latency</span>
+                    <span id="topoLatency" class="font-mono text-xs sm:text-sm font-bold text-emerald-400">&lt; 0.4 ms</span>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-white/[0.03] border border-white/10">
+                    <span class="font-mono text-xs text-white/40 block">Sovereignty</span>
+                    <span id="topoSovereignty" class="font-mono text-xs sm:text-sm font-bold text-white">100% On-Premise</span>
+                  </div>
+                </div>
+
+                <div id="topoBOMSummary" class="p-3 rounded-xl bg-white/[0.02] border border-white/10 font-mono text-xs text-white/70 leading-relaxed flex items-center justify-between">
+                  <div>
+                    <span class="text-gold font-bold block mb-0.5">Deployment Hardware Specification</span>
+                    <span id="topoHardwareList">12x Dual-Monitor Workstations &bull; 24-Port 10G SFP+ Switch &bull; 48TB Mirrored NAS &bull; 4x Wi-Fi 6 APs</span>
+                  </div>
+                  <span class="text-white/40 text-xs shrink-0 ml-3">Turnkey on-site</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====== 4. SECTION 03: VIDEO WALLS & KIOSKS ====== -->
+      <section
+        id="visual-command"
+        class="scroll-mt-36 container max-w-[1300px] mx-auto px-5 sm:px-8 md:px-12 mb-20 md:mb-28"
+      >
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 border-b border-white/10 pb-6">
+          <div>
+            <h2 class="font-cinzel text-[clamp(1.85rem,3.2vw,2.75rem)] font-bold tracking-tight text-white mb-2">
+              Giant LED Video Walls &amp; Interactive Touchscreens
+            </h2>
+            <p class="text-sm md:text-base text-white/70 font-lora max-w-2xl leading-relaxed">
+              Brilliant daylight colors, zero visible seams, and durable steel frames for auditoriums, building lobbies, and public halls.
+            </p>
+          </div>
+          <p class="text-sm text-white/60 font-lora max-w-md shrink-0">
+            Modular video wall arrays paired with interactive wayfinding and visitor check-in kiosks.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <!-- Left: Interactive Modular LED Wall Dimension & Pixel Simulator -->
+          <div class="glisse-glass rounded-[28px] p-6 sm:p-8 bg-[#09090e]/95 border border-white/15 flex flex-col justify-between space-y-6 shadow-2xl relative overflow-hidden">
+            <div class="glisse-glass-sheen absolute inset-x-0 top-0 h-28 pointer-events-none"></div>
+
+            <div class="relative z-10 space-y-4">
+              <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <span class="font-mono text-xs text-gold uppercase tracking-wider font-semibold">
+                  LED Video Wall Sizer
+                </span>
+                <span class="font-mono text-xs text-gold bg-gold/10 px-2.5 py-0.5 rounded border border-gold/20">
+                  Live sizer
+                </span>
+              </div>
+
+              <!-- Interactive Simulated Wall Display Preview -->
+              <div class="rounded-2xl bg-black border border-white/10 aspect-[16/10] relative overflow-hidden p-3 flex flex-col justify-between">
+                <canvas id="ledSimCanvas" class="w-full h-full block rounded-xl"></canvas>
+                
+                <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between px-3 py-1.5 rounded-lg bg-black/85 border border-white/10 backdrop-blur-md font-mono text-xs text-white/80">
+                  <span id="ledResLabel">Resolution: 3840 &times; 2160 (4K UHD)</span>
+                  <span id="ledModuleCount" class="text-gold font-bold">40 Modules (8&times;5)</span>
+                </div>
+              </div>
+
+              <!-- Dimension & Pixel Pitch Sliders -->
+              <div class="space-y-3 pt-2">
+                <div class="grid grid-cols-2 gap-4">
+                  <div class="space-y-1">
+                    <div class="flex justify-between font-mono text-xs text-white/70">
+                      <span>Wall Width</span>
+                      <span id="wallWidthVal" class="text-gold font-bold">4.8 m</span>
+                    </div>
+                    <input id="wallWidthSlider" type="range" min="2.0" max="10.0" step="0.4" value="4.8" class="w-full accent-gold cursor-pointer">
+                  </div>
+                  <div class="space-y-1">
+                    <div class="flex justify-between font-mono text-xs text-white/70">
+                      <span>Wall Height</span>
+                      <span id="wallHeightVal" class="text-gold font-bold">2.7 m</span>
+                    </div>
+                    <input id="wallHeightSlider" type="range" min="1.5" max="5.0" step="0.3" value="2.7" class="w-full accent-gold cursor-pointer">
+                  </div>
+                </div>
+
+                <!-- Pixel Pitch Selector Chips -->
+                <div class="space-y-1.5 pt-1">
+                  <span class="font-mono text-xs text-white/40 block">Select Pixel Pitch:</span>
+                  <div class="grid grid-cols-4 gap-1.5">
+                    <button type="button" data-pitch="1.2" class="pitch-chip active px-2.5 py-1 rounded-lg border border-gold bg-gold text-black font-mono text-xs font-bold text-center transition-colors duration-200">P1.2 Studio</button>
+                    <button type="button" data-pitch="1.5" class="pitch-chip px-2.5 py-1 rounded-lg border border-white/10 bg-white/5 text-white/70 hover:text-white font-mono text-xs text-center transition-colors duration-200">P1.5 Board</button>
+                    <button type="button" data-pitch="1.8" class="pitch-chip px-2.5 py-1 rounded-lg border border-white/10 bg-white/5 text-white/70 hover:text-white font-mono text-xs text-center transition-colors duration-200">P1.8 Hall</button>
+                    <button type="button" data-pitch="2.5" class="pitch-chip px-2.5 py-1 rounded-lg border border-white/10 bg-white/5 text-white/70 hover:text-white font-mono text-xs text-center transition-colors duration-200">P2.5 Outdoor</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-white/10 font-mono text-xs text-white/55 flex justify-between">
+              <span>Viewing Distance: <strong id="ledDistance" class="text-white">2.2m to 35m</strong></span>
+              <span class="text-gold">Zero Visible Seams</span>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Digital Kiosk & Wayfinding Terminal -->
+          <div class="glisse-glass rounded-[28px] p-6 sm:p-8 bg-[#09090e]/95 border border-white/15 flex flex-col justify-between space-y-6 shadow-2xl relative overflow-hidden">
+            <div class="glisse-glass-sheen absolute inset-x-0 top-0 h-28 pointer-events-none"></div>
+
+            <div class="relative z-10 space-y-4">
+              <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <span class="font-mono text-xs text-gold uppercase tracking-wider font-semibold">
+                  Interactive Touchscreen Kiosk
+                </span>
+                <span class="font-mono text-xs text-cyan-400 bg-cyan-500/10 px-2.5 py-0.5 rounded border border-cyan-500/20">
+                  Multi-touch
+                </span>
+              </div>
+
+              <!-- Interactive Simulated Kiosk Screen -->
+              <div class="rounded-2xl bg-[#0a0d14] border border-cyan-500/30 aspect-[16/10] relative overflow-hidden p-4 flex flex-col justify-between">
+                <!-- Top Kiosk Header -->
+                <div class="flex items-center justify-between border-b border-white/10 pb-2">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+                    <span class="font-mono text-xs text-white font-bold tracking-wide">Campus Wayfinding Terminal</span>
+                  </div>
+                  <span class="font-mono text-xs text-white/40">Tower A Atrium</span>
+                </div>
+
+                <!-- Interactive Kiosk Functional Screen Content -->
+                <div id="kioskScreenContent" class="py-3 flex-1 flex flex-col justify-center space-y-2">
+                  <!-- Default View: Campus Directory -->
+                  <div id="kioskViewDirectory" class="space-y-1.5">
+                    <div class="p-2.5 rounded-lg bg-white/5 border border-white/10 flex items-center justify-between text-xs font-mono">
+                      <span class="text-white">Floor 4: AI &amp; Robotics Lab</span>
+                      <span class="text-gold font-bold">Room 402</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-white/5 border border-white/10 flex items-center justify-between text-xs font-mono">
+                      <span class="text-white">Floor 3: Executive Boardroom</span>
+                      <span class="text-gold font-bold">Room 310</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-white/5 border border-white/10 flex items-center justify-between text-xs font-mono">
+                      <span class="text-white">Floor 1: Visitor Atrium and Kiosks</span>
+                      <span class="text-emerald-400 font-bold">Current</span>
+                    </div>
+                  </div>
+
+                  <!-- Dynamic Route Map View (Hidden initially) -->
+                  <div id="kioskViewRoute" class="hidden p-3 rounded-lg bg-white/[0.03] border border-cyan-500/30 font-mono text-xs space-y-2 text-cyan-300">
+                    <div class="flex items-center justify-between">
+                      <span>Tracing route to: Room 402</span>
+                      <span class="text-white/40 text-xs">Elevator B &rarr; North Wing</span>
+                    </div>
+                    <div class="w-full bg-white/10 h-1.5 rounded-full overflow-hidden">
+                      <div class="bg-cyan-400 h-full w-3/4"></div>
+                    </div>
+                    <p class="text-xs text-white/70 font-lora">Turn right past Main Atrium, take Elevator B to 4th Floor, suite is first door on the left.</p>
+                  </div>
+
+                  <!-- Dynamic Visitor QR Pass View (Hidden initially) -->
+                  <div id="kioskViewPass" class="hidden p-3 rounded-lg bg-white/[0.03] border border-cyan-500/30 font-mono text-xs space-y-2 text-cyan-300">
+                    <div class="flex items-center justify-between">
+                      <span class="font-bold">Guest Badge: #AST-8840</span>
+                      <span class="text-emerald-400 text-xs px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20">Issued Atrium</span>
+                    </div>
+                    <div class="flex items-center gap-3 py-1">
+                      <div class="w-10 h-10 rounded bg-cyan-950/80 border border-cyan-400/50 flex items-center justify-center text-xs text-cyan-300 font-mono">
+                        [QR]
+                      </div>
+                      <div class="space-y-0.5 text-xs text-white/80 font-mono">
+                        <div>Visitor: Scheduled Guest</div>
+                        <div>Destination: Floor 4 &bull; AI Lab</div>
+                        <div class="text-white/40">Valid: Today &bull; Turnstile Gate B</div>
+                      </div>
+                    </div>
+                    <p class="text-xs text-white/60 font-lora">Tap badge at Turnstile Gate B for automatic barrier clearance.</p>
+                  </div>
+                </div>
+
+                <!-- Interactive Kiosk Action Buttons -->
+                <div class="grid grid-cols-3 gap-2 pt-2 border-t border-white/10">
+                  <button type="button" id="kioskBtnDirectory" class="kiosk-action-btn active py-1.5 px-2 rounded-lg bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 font-mono text-xs font-bold text-center transition-colors duration-200">
+                    Directory
+                  </button>
+                  <button type="button" id="kioskBtnRoute" class="kiosk-action-btn py-1.5 px-2 rounded-lg bg-white/5 border border-white/10 text-white/70 hover:text-white font-mono text-xs text-center transition-colors duration-200">
+                    Wayfinding
+                  </button>
+                  <button type="button" id="kioskBtnPass" class="kiosk-action-btn py-1.5 px-2 rounded-lg bg-white/5 border border-white/10 text-white/70 hover:text-white font-mono text-xs text-center transition-colors duration-200">
+                    Pass QR
+                  </button>
+                </div>
+              </div>
+
+              <!-- Physical Build Specifications -->
+              <div class="grid grid-cols-2 gap-2 pt-1 font-mono text-xs text-white/75">
+                <div>&bull; Responsive Multi-Touch Glass</div>
+                <div>&bull; Scratch-Proof Tempered Glass</div>
+                <div>&bull; Bright 4K Anti-Glare Screen</div>
+                <div>&bull; Remote Content Updates</div>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-white/10 font-mono text-xs text-white/55 flex justify-between">
+              <span>Lobbies, Auditoriums &amp; Campuses</span>
+              <span class="text-gold">Industrial Steel Casing</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====== 5. SECTION 04: COMMAND & CONTROL HUBS ====== -->
+      <section
+        id="command-control"
+        class="scroll-mt-36 container max-w-[1300px] mx-auto px-5 sm:px-8 md:px-12 mb-20 md:mb-28"
+      >
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 border-b border-white/10 pb-6">
+          <div>
+            <h2 class="font-cinzel text-[clamp(1.85rem,3.2vw,2.75rem)] font-bold tracking-tight text-white mb-2">
+              Smart Meeting Rooms, Auditoriums &amp; Control Centers
+            </h2>
+            <p class="text-sm md:text-base text-white/70 font-lora max-w-2xl leading-relaxed">
+              One-touch conference calls, clear audio in every seat, and 24/7 video monitoring matrix setups with redundant power.
+            </p>
+          </div>
+          <p class="text-sm text-white/60 font-lora max-w-md shrink-0">
+            Start video meetings with a single touch without cable clutter. Engineered acoustic soundproofing and auto-framing 4K optics.
+          </p>
+        </div>
+
+        <!-- Interactive Unified Facility AV & Acoustic Hub -->
+        <div class="glisse-glass rounded-[32px] p-6 sm:p-8 md:p-10 bg-[#09090e]/95 border border-white/15 shadow-2xl relative overflow-hidden">
+          <div class="glisse-glass-sheen absolute inset-x-0 top-0 h-32 pointer-events-none"></div>
+
+          <!-- Top Space Selector Tabs -->
+          <div class="relative z-10 border-b border-white/10 pb-5 mb-6">
+            <div class="flex items-center justify-between gap-4 mb-4">
+              <span class="font-mono text-xs text-gold uppercase tracking-wider font-semibold">
+                Facility Acoustic &amp; Matrix Simulator
+              </span>
+              <span class="font-mono text-xs text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded border border-emerald-500/20">
+                Active space simulation
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 p-1.5 bg-black/60 rounded-xl border border-white/10">
+              <button
+                type="button"
+                data-av-space="boardroom"
+                class="av-space-btn active py-2 px-3 rounded-lg font-mono text-xs font-semibold text-center transition-colors duration-200 bg-gold text-black shadow-sm"
+              >
+                Smart Boardroom
+              </button>
+              <button
+                type="button"
+                data-av-space="auditorium"
+                class="av-space-btn py-2 px-3 rounded-lg font-mono text-xs font-semibold text-center transition-colors duration-200 text-white/60 hover:text-white"
+              >
+                Grand Auditorium
+              </button>
+              <button
+                type="button"
+                data-av-space="control"
+                class="av-space-btn py-2 px-3 rounded-lg font-mono text-xs font-semibold text-center transition-colors duration-200 text-white/60 hover:text-white"
+              >
+                24/7 Control Room
+              </button>
+            </div>
+          </div>
+
+          <!-- Dynamic Space Visualizer & Simulation Console -->
+          <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <!-- Left: Interactive Acoustic & Display Floorplan Preview -->
+            <div class="lg:col-span-7">
+              <div class="rounded-2xl bg-black border border-white/15 aspect-[16/10] relative overflow-hidden p-4 flex flex-col justify-between shadow-xl">
+                <canvas id="avSpaceCanvas" class="w-full h-full block rounded-xl cursor-pointer"></canvas>
+                
+                <!-- Overlay Status & Live Zones -->
+                <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between px-3 py-1.5 rounded-lg bg-black/85 border border-white/10 backdrop-blur-md font-mono text-xs text-white/80">
+                  <span id="avSpaceStatusLabel">Beamforming Microphones: 360° Circular Array Active</span>
+                  <span id="avSpaceSubLabel" class="text-emerald-400 font-bold">Latency &lt; 2ms</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Architectural AV Specifications -->
+            <div class="lg:col-span-5 space-y-5">
+              <div class="space-y-2">
+                <span id="avSpecTag" class="font-mono text-xs text-gold uppercase tracking-wider block font-semibold">
+                  Boardroom AV
+                </span>
+                <h3 id="avSpecTitle" class="font-cinzel text-xl sm:text-2xl font-bold text-white">
+                  Smart One-Touch Meeting Room
+                </h3>
+                <p id="avSpecDesc" class="text-sm text-white/70 font-lora leading-relaxed">
+                  One tap on a tabletop touch screen starts your Zoom or Teams call. The 4K camera frames whoever is talking, while ceiling microphones cancel out background air-conditioning noise.
+                </p>
+              </div>
+
+              <!-- Interactive Controls or Sound Presets -->
+              <div id="avSpaceFeatureBox" class="space-y-2 p-4 rounded-xl bg-white/[0.03] border border-white/10 font-mono text-xs">
+                <div class="flex items-center justify-between text-white/80">
+                  <span>Conference Platforms:</span>
+                  <span class="text-gold font-bold">Zoom Rooms &bull; Teams &bull; Meet</span>
+                </div>
+                <div class="flex items-center justify-between text-white/80">
+                  <span>Microphone Coverage:</span>
+                  <span class="text-emerald-400 font-bold">8m Room Pickup (Zero Deadzones)</span>
+                </div>
+                <div class="flex items-center justify-between text-white/80">
+                  <span>Camera Tracking:</span>
+                  <span class="text-cyan-400 font-bold">Auto-Frames Active Speaker</span>
+                </div>
+              </div>
+
+              <!-- Action Link -->
+              <div class="pt-2 flex items-center gap-4">
+                <a
+                  href="connect.html?params=infra&amp;facility=Meeting+Room+AV"
+                  class="inline-flex items-center gap-2 rounded-full px-5 py-2.5 bg-gold text-black font-mono text-xs font-semibold uppercase tracking-wider hover:bg-gold-light transition-colors duration-200 shadow-md"
+                >
+                  Commission AV Setup &rarr;
+                </a>
+                <span class="font-mono text-xs text-white/40">Clean structured cabling</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====== 6. SECTION 05: SMART CLASSROOMS ====== -->
+      <section
+        id="education"
+        class="scroll-mt-36 container max-w-[1300px] mx-auto px-5 sm:px-8 md:px-12 mb-20 md:mb-28"
+      >
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 border-b border-white/10 pb-6">
+          <div>
+            <h2 class="font-cinzel text-[clamp(1.85rem,3.2vw,2.75rem)] font-bold tracking-tight text-white mb-2">
+              Interactive 4K Digital Boards &amp; Automated Lesson Recording
+            </h2>
+            <p class="text-sm md:text-base text-white/70 font-lora max-w-2xl leading-relaxed">
+              Smooth digital writing, wireless sharing from any device, and automatic class recording for hybrid and modern classrooms.
+            </p>
+          </div>
+          <p class="text-sm text-white/60 font-lora max-w-md shrink-0">
+            Upgrade smart classrooms from chalkboards to crisp 4K touch displays with integrated lecture recording cameras.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <!-- Left: Live Interactive 4K Digital Whiteboard Canvas -->
+          <div class="lg:col-span-6">
+            <div class="glisse-glass rounded-[28px] p-6 sm:p-8 bg-[#09090e]/95 border border-white/15 h-full flex flex-col justify-between space-y-4 shadow-2xl relative overflow-hidden">
+              <div class="glisse-glass-sheen absolute inset-x-0 top-0 h-28 pointer-events-none"></div>
+
+              <div class="relative z-10 space-y-3">
+                <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-gold"></span>
+                    <span class="font-mono text-xs text-gold uppercase tracking-wider font-semibold">
+                      Interactive 4K Digital Board
+                    </span>
+                  </div>
+                  <span class="font-mono text-xs text-white/50">Draw with mouse or touch</span>
+                </div>
+
+                <!-- Whiteboard Canvas Viewport -->
+                <div class="rounded-2xl bg-[#080a0f] border border-white/15 aspect-[16/10] relative overflow-hidden shadow-inner flex flex-col justify-between p-3 select-none">
+                  <canvas id="whiteboardCanvas" class="w-full h-full block cursor-crosshair rounded-lg touch-none"></canvas>
+
+                  <!-- Bottom Whiteboard Palette Controls -->
+                  <div class="absolute bottom-2.5 inset-x-2.5 flex items-center justify-between p-2 rounded-xl bg-black/85 border border-white/10 backdrop-blur-md">
+                    <!-- Color Swatches with accessible names -->
+                    <div class="flex items-center gap-2">
+                      <button type="button" aria-label="Gold pen color" data-wb-color="#e6cd99" class="wb-color-btn active w-5 h-5 rounded-full bg-gold border-2 border-white shadow-sm focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"></button>
+                      <button type="button" aria-label="Cyan pen color" data-wb-color="#38bdf8" class="wb-color-btn w-5 h-5 rounded-full bg-cyan-400 border border-white/30 focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"></button>
+                      <button type="button" aria-label="Green pen color" data-wb-color="#10b981" class="wb-color-btn w-5 h-5 rounded-full bg-emerald-400 border border-white/30 focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"></button>
+                      <button type="button" aria-label="White pen color" data-wb-color="#ffffff" class="wb-color-btn w-5 h-5 rounded-full bg-white border border-white/30 focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"></button>
+                    </div>
+
+                    <!-- Whiteboard Action Buttons -->
+                    <div class="flex items-center gap-2">
+                      <button type="button" id="wbClearBtn" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-white font-mono text-xs uppercase transition-colors duration-200">
+                        Clear
+                      </button>
+                      <button type="button" id="wbExportBtn" class="px-3 py-1 rounded bg-gold text-black font-mono text-xs font-bold uppercase transition-colors duration-200 shadow-sm">
+                        Export PDF
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Telemetry Metrics Bar -->
+              <div class="relative z-10 pt-2 border-t border-white/10 flex items-center justify-between font-mono text-xs text-white/60">
+                <span>Pen Response: <strong class="text-emerald-400">&lt; 3 ms</strong></span>
+                <span class="text-gold">Anti-Glare Tough Glass</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Hybrid Pedagogical Capabilities & Wireless Screen-Mirroring Matrix -->
+          <div class="lg:col-span-6 space-y-4">
+            <div class="glisse-glass rounded-[24px] p-6 bg-[#0a0a0f]/90 border border-white/10 hover:border-gold/30 transition-colors duration-200 space-y-3">
+              <h3 class="font-cinzel text-lg font-bold text-white">Wireless Screen Sharing from Any Device</h3>
+              <p class="text-sm text-white/70 font-lora leading-relaxed">
+                No cables or adapters needed. Teachers and students can share up to 4 laptops, iPads, or phones to the board at the same time with full teacher approval controls.
+              </p>
+              <div class="pt-2 flex flex-wrap gap-2 text-xs font-mono">
+                <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-white/80">Apple AirPlay</span>
+                <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-white/80">Windows Miracast</span>
+                <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-white/80">Google Cast &bull; Android</span>
+              </div>
+            </div>
+
+            <div class="glisse-glass rounded-[24px] p-6 bg-[#0a0a0f]/90 border border-white/10 hover:border-gold/30 transition-colors duration-200 space-y-3">
+              <h3 class="font-cinzel text-lg font-bold text-white">Camera Follows Teacher &amp; Records Class</h3>
+              <p class="text-sm text-white/70 font-lora leading-relaxed">
+                The smart 4K camera automatically follows the teacher across the classroom. Clear ceiling microphones capture student questions and save the lesson to your school portal.
+              </p>
+              <div class="pt-2 text-xs font-mono text-white/60 border-t border-white/10 flex items-center justify-between">
+                <span>Uploads to Google Classroom, Canvas, Moodle</span>
+                <span class="text-gold font-bold">100% Automatic</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====== 7. SECTION 06: TURNKEY LABS & DRONE ARENAS ====== -->
+      <section
+        id="turnkey-labs"
+        class="scroll-mt-36 container max-w-[1300px] mx-auto px-5 sm:px-8 md:px-12 mb-20 md:mb-28"
+      >
+        <span id="laboratories" class="scroll-mt-36 -mt-36 block"></span>
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 border-b border-white/10 pb-6">
+          <div>
+            <h2 class="font-cinzel text-[clamp(1.85rem,3.2vw,2.75rem)] font-bold tracking-tight text-white mb-2">
+              Turnkey Drone Arenas &amp; Robotics Research Labs
+            </h2>
+            <p class="text-sm md:text-base text-white/70 font-lora max-w-2xl leading-relaxed">
+              Safe indoor flight cages, training quadcopters, robotics kits, and a complete 3-year curriculum with teacher certifications.
+            </p>
+          </div>
+          <p class="text-sm text-white/60 font-lora max-w-md shrink-0">
+            Turnkey turnkey AI and drone research lab facilities for colleges and high schools, including hardware, safety barriers, and teaching tools.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <!-- Left: Interactive Turnkey Lab Blueprint Floorplan -->
+          <div class="lg:col-span-6">
+            <div class="glisse-glass rounded-[28px] p-6 sm:p-8 bg-[#09090e]/95 border border-white/15 h-full flex flex-col justify-between space-y-5 shadow-2xl relative overflow-hidden">
+              <div class="glisse-glass-sheen absolute inset-x-0 top-0 h-28 pointer-events-none"></div>
+
+              <div class="relative z-10 space-y-3">
+                <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                  <span class="font-mono text-xs text-gold uppercase tracking-wider font-semibold">
+                    Lab Blueprint &amp; Safe Zones
+                  </span>
+                  <span class="font-mono text-xs text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+                    Complete Lab Setup
+                  </span>
+                </div>
+
+                <!-- Interactive Blueprint Floorplan Visualizer Canvas -->
+                <div class="rounded-2xl bg-black border border-white/15 aspect-[16/10] relative overflow-hidden p-3 flex flex-col justify-between">
+                  <canvas id="labFloorplanCanvas" class="w-full h-full block rounded-xl cursor-pointer"></canvas>
+
+                  <!-- Dynamic Zone Overlay Indicator -->
+                  <div class="absolute bottom-2.5 inset-x-2.5 flex items-center justify-between px-3 py-1.5 rounded-lg bg-black/85 border border-white/10 backdrop-blur-md font-mono text-xs text-white/80">
+                    <span id="labZoneTitle">Zone 01: Netted Flight Arena (6m &times; 6m &times; 4m)</span>
+                    <span id="labZoneStatus" class="text-emerald-400 font-bold">Safety Interlocked</span>
+                  </div>
+                </div>
+
+                <!-- Floorplan Zone Selector Tabs -->
+                <div class="grid grid-cols-3 gap-2 pt-1">
+                  <button type="button" data-lab-zone="0" class="lab-zone-btn active py-1.5 px-2.5 rounded-lg bg-gold text-black font-mono text-xs font-bold transition-colors duration-200 shadow-sm">
+                    Zone A: Flight Cage
+                  </button>
+                  <button type="button" data-lab-zone="1" class="lab-zone-btn py-1.5 px-2.5 rounded-lg bg-white/5 border border-white/10 text-white/70 hover:text-white font-mono text-xs font-semibold transition-colors duration-200">
+                    Zone B: Sim Cockpits
+                  </button>
+                  <button type="button" data-lab-zone="2" class="lab-zone-btn py-1.5 px-2.5 rounded-lg bg-white/5 border border-white/10 text-white/70 hover:text-white font-mono text-xs font-semibold transition-colors duration-200">
+                    Zone C: Robotics Bench
+                  </button>
+                </div>
+              </div>
+
+              <!-- Zone Technical Description -->
+              <div id="labZoneDesc" class="relative z-10 p-3.5 rounded-xl bg-white/[0.03] border border-white/10 font-mono text-xs text-white/70 leading-relaxed">
+                Heavy-duty safety netting, soft landing mats, motion sensors, and an emergency kill switch for safe indoor flying.
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive 3-Year Curriculum Progression Engine -->
+          <div class="lg:col-span-6">
+            <div class="glisse-glass rounded-[28px] p-6 sm:p-8 bg-[#09090e]/95 border border-white/15 h-full flex flex-col justify-between space-y-5 shadow-2xl relative overflow-hidden">
+              <div class="glisse-glass-sheen absolute inset-x-0 top-0 h-28 pointer-events-none"></div>
+
+              <div class="relative z-10 space-y-4">
+                <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                  <span class="font-mono text-xs text-gold uppercase tracking-wider font-semibold">
+                    Complete 3-Year Student Curriculum
+                  </span>
+                  <span class="font-mono text-xs text-white/50">Step-by-Step Learning</span>
+                </div>
+
+                <!-- 3 Academic Year Selector Buttons -->
+                <div class="grid grid-cols-3 gap-1.5 p-1 bg-black/60 rounded-xl border border-white/10">
+                  <button type="button" data-curriculum-year="1" class="curr-year-btn active py-2 px-2 rounded-lg font-mono text-xs font-bold text-center transition-colors duration-200 bg-gold text-black shadow-sm">
+                    Year 1: Flight Basics
+                  </button>
+                  <button type="button" data-curriculum-year="2" class="curr-year-btn py-2 px-2 rounded-lg font-mono text-xs font-semibold text-center transition-colors duration-200 text-white/60 hover:text-white">
+                    Year 2: Autonomous Drones
+                  </button>
+                  <button type="button" data-curriculum-year="3" class="curr-year-btn py-2 px-2 rounded-lg font-mono text-xs font-semibold text-center transition-colors duration-200 text-white/60 hover:text-white">
+                    Year 3: Robotics &amp; Swarms
+                  </button>
+                </div>
+
+                <!-- Dynamic Curriculum Content Card -->
+                <div id="currContentBox" class="p-4 rounded-2xl bg-white/[0.03] border border-white/10 space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span id="currModuleTag" class="font-mono text-xs text-gold uppercase font-bold">
+                      Module 101: Flight Foundations
+                    </span>
+                    <span class="px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20 font-mono text-xs text-emerald-400">
+                      DGCA Aligned
+                    </span>
+                  </div>
+
+                  <h3 id="currTitle" class="font-cinzel text-lg font-bold text-white">
+                    Drone Assembly, Safety &amp; Basic Piloting
+                  </h3>
+
+                  <p id="currDesc" class="text-sm text-white/70 font-lora leading-relaxed">
+                    Students build their first quadcopter from scratch, learn safe soldering, practice on PC flight simulators, and take their first indoor flights.
+                  </p>
+
+                  <div id="currChecklist" class="space-y-1.5 pt-2 font-mono text-xs text-white/75 border-t border-white/10">
+                    <div>&check; Hands-on drone assembly, motor wiring and soldering safety</div>
+                    <div>&check; Radio controller setup and emergency safety switches</div>
+                    <div>&check; 20 Hours certified simulator practice (hovering, navigation, winds)</div>
+                    <div>&check; Basic drone flight rules and safety standards</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bottom Turnkey Assurance Strip -->
+              <div class="relative z-10 pt-4 border-t border-white/10 flex items-center justify-between font-mono text-xs text-white/60">
+                <span>Teacher training included</span>
+                <span class="text-gold font-bold">Complete 3-year syllabus</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====== 8. INTERACTIVE FACILITY ESTIMATOR & CTA ====== -->
+      <section class="container max-w-[1300px] mx-auto px-5 sm:px-8 md:px-12">
+        <div
+          class="glisse-glass relative overflow-hidden rounded-[32px] p-8 sm:p-12 md:p-14 bg-[#0a0a0f]/95 border border-white/15 shadow-[0_30px_90px_rgba(0,0,0,0.85)]"
+        >
+          <div
+            class="glisse-glass-sheen absolute inset-x-0 top-0 h-32 pointer-events-none"
+          ></div>
+
+          <div class="relative z-10 max-w-3xl mx-auto text-center space-y-6">
+            <h2
+              class="font-cinzel text-[clamp(1.85rem,3.5vw,2.8rem)] font-bold text-white tracking-wide"
+            >
+              Ready to Upgrade Your Facility?
+            </h2>
+
+            <p
+              class="text-sm md:text-base text-white/70 font-lora leading-relaxed"
+            >
+              Choose your setup below to get a custom equipment list, floorplan blueprint, and transparent price estimate.
+            </p>
+
+            <!-- Interactive Facility Type Selector Chips -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+              <button
+                data-cta-facility="Enterprise Office & Compute"
+                class="cta-facility-chip active-chip px-4 py-2 rounded-full font-mono text-xs border border-gold bg-gold text-black font-semibold transition-colors duration-200"
+              >
+                Offices &amp; Servers
+              </button>
+              <button
+                data-cta-facility="LED Video Wall & Signage"
+                class="cta-facility-chip px-4 py-2 rounded-full font-mono text-xs border border-white/15 bg-white/5 text-white/80 hover:text-white hover:bg-white/15 transition-colors duration-200"
+              >
+                LED Video Walls
+              </button>
+              <button
+                data-cta-facility="24/7 Security Command Center"
+                class="cta-facility-chip px-4 py-2 rounded-full font-mono text-xs border border-white/15 bg-white/5 text-white/80 hover:text-white hover:bg-white/15 transition-colors duration-200"
+              >
+                Meeting &amp; Control Rooms
+              </button>
+              <button
+                data-cta-facility="Smart Digital Classroom"
+                class="cta-facility-chip px-4 py-2 rounded-full font-mono text-xs border border-white/15 bg-white/5 text-white/80 hover:text-white hover:bg-white/15 transition-colors duration-200"
+              >
+                Smart Classrooms
+              </button>
+              <button
+                data-cta-facility="Drone & Robotics STEM Lab"
+                class="cta-facility-chip px-4 py-2 rounded-full font-mono text-xs border border-white/15 bg-white/5 text-white/80 hover:text-white hover:bg-white/15 transition-colors duration-200"
+              >
+                Drone &amp; Robotics Labs
+              </button>
+            </div>
+
+            <!-- Primary Consultation Action -->
+            <div class="pt-6 flex flex-wrap items-center justify-center gap-4">
+              <a
+                id="mainConsultationCta"
+                href="connect.html?params=infra&amp;facility=Enterprise+Office+%26+Compute"
+                class="inline-flex items-center gap-2 rounded-full px-8 py-3.5 bg-gold text-black font-mono text-xs font-bold uppercase tracking-wider hover:bg-gold-light transition-colors duration-200 shadow-lg hover:shadow-gold/20"
+              >
+                Request Free Blueprint &amp; Estimate
                 <span aria-hidden="true">&rarr;</span>
               </a>
               <a
                 href="solutions.html"
-                class="glisse-glass-card inline-flex items-center gap-2 rounded-full px-6 py-3.5 font-mono text-xs uppercase tracking-[2px] text-white/80 hover:text-gold"
+                class="glisse-glass-card inline-flex items-center gap-2 rounded-full px-6 py-3.5 font-mono text-xs uppercase tracking-wider text-white/80 hover:text-gold transition-colors duration-200"
               >
-                <span aria-hidden="true">&larr;</span>
-                All Solutions Domains
+                All Solutions Overview &rarr;
               </a>
             </div>
+
+            <p class="font-mono text-xs text-white/40 pt-2">
+              Free floorplan assessment &bull; No obligation &bull; Typical reply within 24 hours
+            </p>
           </div>
         </div>
       </section>
     </main>
 
     <astr-footer></astr-footer>
+
+    <!-- ====== JAVASCRIPT: HARDWARE INTERACTIVE ENGINE ====== -->
+    <script type="module" src="hardware.js"></script>
 
     <script type="module" src="main.js"></script>
   </body>
