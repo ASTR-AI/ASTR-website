@@ -2226,8 +2226,8 @@ export function initVisualDisplays() {
       const cols = Math.max(2, Math.round(wM / 0.6));
       const rows = Math.max(2, Math.round(hM / 0.3375));
 
-      // Center display in canvas
-      const padX = 25;
+      // Center display in canvas with clean breathing room
+      const padX = 20;
       const padY = 20;
       const availW = cw - padX * 2;
       const availH = ch - padY * 2;
@@ -2246,12 +2246,18 @@ export function initVisualDisplays() {
       const modW = displayW / cols;
       const modH = displayH / rows;
 
-      // Outer Bezel Frame
-      lCtx.strokeStyle = 'rgba(230, 205, 153, 0.5)';
+      // Outer Bezel Frame with refined rounded corners
+      lCtx.strokeStyle = 'rgba(230, 205, 153, 0.6)';
       lCtx.lineWidth = 2;
-      lCtx.strokeRect(startX - 2, startY - 2, displayW + 4, displayH + 4);
+      lCtx.beginPath();
+      if (lCtx.roundRect) {
+        lCtx.roundRect(startX - 2, startY - 2, displayW + 4, displayH + 4, 6);
+      } else {
+        lCtx.rect(startX - 2, startY - 2, displayW + 4, displayH + 4);
+      }
+      lCtx.stroke();
 
-      // Draw Individual Modular Panels with animated video wave
+      // Draw Individual Modular Panels with animated video wave and soft rounded corners
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < cols; c++) {
           const px = startX + c * modW;
@@ -2262,12 +2268,18 @@ export function initVisualDisplays() {
           const alpha = 0.12 + (wave + 1) * 0.12;
 
           lCtx.fillStyle = `rgba(230, 205, 153, ${alpha})`;
-          lCtx.fillRect(px + 1, py + 1, modW - 2, modH - 2);
+          lCtx.beginPath();
+          if (lCtx.roundRect) {
+            lCtx.roundRect(px + 1, py + 1, modW - 2, modH - 2, 2);
+          } else {
+            lCtx.rect(px + 1, py + 1, modW - 2, modH - 2);
+          }
+          lCtx.fill();
 
           // Panel seam line
-          lCtx.strokeStyle = 'rgba(0, 0, 0, 0.4)';
+          lCtx.strokeStyle = 'rgba(0, 0, 0, 0.45)';
           lCtx.lineWidth = 1;
-          lCtx.strokeRect(px, py, modW, modH);
+          lCtx.stroke();
         }
       }
 
@@ -2278,14 +2290,55 @@ export function initVisualDisplays() {
     widthSlider.addEventListener('input', updateLedCalculations);
     heightSlider.addEventListener('input', updateLedCalculations);
 
+    // Signature Glass Pill Slider for Pixel Pitch
+    const pitchSegmented = document.getElementById('pitchSegmented');
+    const pitchSlider = pitchSegmented
+      ? pitchSegmented.querySelector('.nav-highlight')
+      : null;
+    let pitchAnimTimeout = null;
+
+    function movePitchSlider(tab) {
+      if (!pitchSlider || !tab) return;
+      const currentLeft = parseFloat(pitchSlider.style.left) || tab.offsetLeft;
+      const targetLeft = tab.offsetLeft;
+      if (Math.abs(targetLeft - currentLeft) > 2) {
+        const direction =
+          targetLeft > currentLeft ? 'moving-right' : 'moving-left';
+        if (pitchAnimTimeout) clearTimeout(pitchAnimTimeout);
+        pitchSlider.classList.remove('moving-left', 'moving-right', 'pulse');
+        void pitchSlider.offsetWidth;
+        pitchSlider.classList.add(direction, 'pulse');
+        pitchAnimTimeout = setTimeout(() => {
+          pitchSlider.classList.remove('moving-left', 'moving-right', 'pulse');
+        }, 900);
+      }
+      pitchSlider.style.width = `${tab.offsetWidth}px`;
+      pitchSlider.style.left = `${tab.offsetLeft}px`;
+    }
+
+    const initialPitchBtn = pitchSegmented
+      ? pitchSegmented.querySelector('.pitch-chip.active')
+      : null;
+    if (initialPitchBtn) {
+      setTimeout(() => movePitchSlider(initialPitchBtn), 60);
+    }
+    window.addEventListener('resize', () => {
+      const curActive = pitchSegmented
+        ? pitchSegmented.querySelector('.pitch-chip.active')
+        : null;
+      if (curActive) movePitchSlider(curActive);
+    });
+
     pitchChips.forEach((chip) => {
       chip.addEventListener('click', () => {
         pitchChips.forEach((c) => {
-          c.className =
-            'pitch-chip px-2.5 py-1 rounded-lg border border-white/10 bg-white/5 text-white/70 hover:text-white font-mono text-xs text-center transition-colors duration-200';
+          c.classList.remove('active', 'text-white');
+          c.classList.add('text-white/60');
         });
-        chip.className =
-          'pitch-chip active px-2.5 py-1 rounded-lg border border-gold bg-gold text-black font-mono text-xs font-bold text-center transition-colors duration-200';
+        chip.classList.add('active', 'text-white');
+        chip.classList.remove('text-white/60');
+
+        movePitchSlider(chip);
         currentPitch = parseFloat(chip.getAttribute('data-pitch'));
         updateLedCalculations();
       });
@@ -2293,23 +2346,61 @@ export function initVisualDisplays() {
     updateLedCalculations();
   }
 
-  // --- Tactile Kiosk Action Buttons ---
+  // --- Tactile Kiosk Action Buttons with Signature Glass Pill Slider ---
   const btnDir = document.getElementById('kioskBtnDirectory');
   const btnRoute = document.getElementById('kioskBtnRoute');
   const btnPass = document.getElementById('kioskBtnPass');
   const viewDir = document.getElementById('kioskViewDirectory');
   const viewRoute = document.getElementById('kioskViewRoute');
   const viewPass = document.getElementById('kioskViewPass');
+  const kioskSegmented = document.getElementById('kioskSegmented');
+  const kioskSlider = kioskSegmented
+    ? kioskSegmented.querySelector('.nav-highlight')
+    : null;
+  let kioskAnimTimeout = null;
+
+  function moveKioskSlider(tab) {
+    if (!kioskSlider || !tab) return;
+    const currentLeft = parseFloat(kioskSlider.style.left) || tab.offsetLeft;
+    const targetLeft = tab.offsetLeft;
+    if (Math.abs(targetLeft - currentLeft) > 2) {
+      const direction =
+        targetLeft > currentLeft ? 'moving-right' : 'moving-left';
+      if (kioskAnimTimeout) clearTimeout(kioskAnimTimeout);
+      kioskSlider.classList.remove('moving-left', 'moving-right', 'pulse');
+      void kioskSlider.offsetWidth;
+      kioskSlider.classList.add(direction, 'pulse');
+      kioskAnimTimeout = setTimeout(() => {
+        kioskSlider.classList.remove('moving-left', 'moving-right', 'pulse');
+      }, 900);
+    }
+    kioskSlider.style.width = `${tab.offsetWidth}px`;
+    kioskSlider.style.left = `${tab.offsetLeft}px`;
+  }
+
+  const initialKioskBtn = kioskSegmented
+    ? kioskSegmented.querySelector('.kiosk-action-btn.active')
+    : null;
+  if (initialKioskBtn) {
+    setTimeout(() => moveKioskSlider(initialKioskBtn), 60);
+  }
+  window.addEventListener('resize', () => {
+    const curActive = kioskSegmented
+      ? kioskSegmented.querySelector('.kiosk-action-btn.active')
+      : null;
+    if (curActive) moveKioskSlider(curActive);
+  });
 
   function setKioskTab(activeBtn, mode) {
     [btnDir, btnRoute, btnPass].forEach((b) => {
       if (!b) return;
-      b.className =
-        'kiosk-action-btn py-1.5 px-2 rounded-lg bg-white/5 border border-white/10 text-white/70 hover:text-white font-mono text-[0.58rem] text-center';
+      b.classList.remove('active', 'text-white');
+      b.classList.add('text-white/60');
     });
     if (activeBtn) {
-      activeBtn.className =
-        'kiosk-action-btn active py-1.5 px-2 rounded-lg bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 font-mono text-[0.58rem] font-bold text-center';
+      activeBtn.classList.add('active', 'text-white');
+      activeBtn.classList.remove('text-white/60');
+      moveKioskSlider(activeBtn);
     }
 
     if (viewDir) viewDir.classList.toggle('hidden', mode !== 'directory');
@@ -2330,6 +2421,11 @@ export function initAvSpaceSimulator() {
   const aCtx = avCanvas.getContext('2d');
 
   const avBtns = document.querySelectorAll('.av-space-btn');
+  const avSegmented = document.getElementById('avSpaceSegmented');
+  const avSlider = avSegmented
+    ? avSegmented.querySelector('.nav-highlight')
+    : null;
+  const stageHeaderTitle = document.getElementById('avStageHeaderTitle');
   const avStatus = document.getElementById('avSpaceStatusLabel');
   const avSub = document.getElementById('avSpaceSubLabel');
   const specTag = document.getElementById('avSpecTag');
@@ -2339,6 +2435,33 @@ export function initAvSpaceSimulator() {
 
   let activeSpace = 'boardroom';
   let avTick = 0;
+  let avAnimTimeout = null;
+
+  function moveAvSlider(tab) {
+    if (!avSlider || !tab) return;
+    const currentLeft = parseFloat(avSlider.style.left) || tab.offsetLeft;
+    const targetLeft = tab.offsetLeft;
+    if (Math.abs(targetLeft - currentLeft) > 2) {
+      const direction =
+        targetLeft > currentLeft ? 'moving-right' : 'moving-left';
+      if (avAnimTimeout) clearTimeout(avAnimTimeout);
+      avSlider.classList.remove('moving-left', 'moving-right', 'pulse');
+      void avSlider.offsetWidth;
+      avSlider.classList.add(direction, 'pulse');
+      avAnimTimeout = setTimeout(() => {
+        avSlider.classList.remove('moving-left', 'moving-right', 'pulse');
+      }, 900);
+    }
+    avSlider.style.width = `${tab.offsetWidth}px`;
+    avSlider.style.left = `${tab.offsetLeft}px`;
+  }
+
+  const initialAvBtn = avSegmented
+    ? avSegmented.querySelector('.av-space-btn.active')
+    : null;
+  if (initialAvBtn) {
+    setTimeout(() => moveAvSlider(initialAvBtn), 60);
+  }
 
   function resizeAv() {
     const rect = avCanvas.getBoundingClientRect();
@@ -2346,6 +2469,11 @@ export function initAvSpaceSimulator() {
     avCanvas.width = Math.floor(rect.width * dpr);
     avCanvas.height = Math.floor(rect.height * dpr);
     aCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const currActive = avSegmented
+      ? avSegmented.querySelector('.av-space-btn.active')
+      : null;
+    if (currActive) moveAvSlider(currActive);
   }
   window.addEventListener('resize', resizeAv);
   resizeAv();
@@ -2361,7 +2489,7 @@ export function initAvSpaceSimulator() {
       // Draw Conference Room Floorplan
       // Conference Table
       const tx = w / 2;
-      const ty = h / 2 + 10;
+      const ty = h / 2 + 12;
       aCtx.fillStyle = '#111520';
       aCtx.strokeStyle = 'rgba(230, 205, 153, 0.4)';
       aCtx.lineWidth = 1.5;
@@ -2369,6 +2497,29 @@ export function initAvSpaceSimulator() {
       aCtx.roundRect(tx - 110, ty - 32, 220, 64, 28);
       aCtx.fill();
       aCtx.stroke();
+
+      // Attendee seating chairs
+      const seats = [
+        { x: tx - 70, y: ty - 44 },
+        { x: tx, y: ty - 44 },
+        { x: tx + 70, y: ty - 44 },
+        { x: tx - 70, y: ty + 44 },
+        { x: tx, y: ty + 44 },
+        { x: tx + 70, y: ty + 44 },
+      ];
+      seats.forEach((s) => {
+        aCtx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
+        aCtx.lineWidth = 1;
+        aCtx.beginPath();
+        aCtx.arc(s.x, s.y, 5, 0, Math.PI * 2);
+        aCtx.stroke();
+      });
+
+      // Table centerline label
+      aCtx.fillStyle = 'rgba(230, 205, 153, 0.45)';
+      aCtx.font = '8px monospace';
+      aCtx.textAlign = 'center';
+      aCtx.fillText('HYBRID BOARDROOM TABLE', tx, ty + 2);
 
       // Dual Microphone Beamforming Zones
       const m1x = tx - 55;
@@ -2408,16 +2559,30 @@ export function initAvSpaceSimulator() {
       aCtx.fill();
     } else if (activeSpace === 'auditorium') {
       // Draw Grand Auditorium Line-Array Acoustic Throw
-      const stageY = 35;
-      // Stage block
+      const stageY = 32;
+      // Stage block with rounded corners
       aCtx.fillStyle = '#181a24';
-      aCtx.fillRect(w * 0.2, stageY, w * 0.6, 20);
       aCtx.strokeStyle = 'rgba(230, 205, 153, 0.5)';
-      aCtx.strokeRect(w * 0.2, stageY, w * 0.6, 20);
+      aCtx.lineWidth = 1.5;
+      aCtx.beginPath();
+      aCtx.roundRect(w * 0.2, stageY, w * 0.6, 22, 6);
+      aCtx.fill();
+      aCtx.stroke();
+
+      // Stage label
+      aCtx.fillStyle = 'rgba(230, 205, 153, 0.6)';
+      aCtx.font = '8px monospace';
+      aCtx.textAlign = 'center';
+      aCtx.fillText('PODIUM & AUDITORIUM STAGE', w / 2, stageY + 14);
+
+      // Line-array speaker towers
+      aCtx.fillStyle = '#e6cd99';
+      aCtx.fillRect(w * 0.2 - 10, stageY + 2, 6, 18);
+      aCtx.fillRect(w * 0.8 + 4, stageY + 2, 6, 18);
 
       // Acoustic wave arcs propagating down hall
       for (let i = 0; i < 4; i++) {
-        const arcR = ((avTick * 35 + i * 40) % (h - 60)) + 30;
+        const arcR = ((avTick * 35 + i * 40) % (h - 55)) + 30;
         aCtx.strokeStyle = `rgba(230, 205, 153, ${Math.max(0, 0.6 - arcR / h)})`;
         aCtx.lineWidth = 1.5;
         aCtx.beginPath();
@@ -2426,7 +2591,7 @@ export function initAvSpaceSimulator() {
       }
 
       // Balcony seating row markers
-      for (let by = h * 0.55; by < h - 20; by += 22) {
+      for (let by = h * 0.55; by < h - 15; by += 22) {
         aCtx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
         aCtx.beginPath();
         aCtx.arc(w / 2, stageY + 20, by, 0.4, Math.PI - 0.4);
@@ -2449,22 +2614,23 @@ export function initAvSpaceSimulator() {
           aCtx.fillStyle = isAlert
             ? 'rgba(239, 68, 68, 0.2)'
             : 'rgba(10, 16, 26, 0.9)';
-          aCtx.fillRect(mx, my, mw, mh);
-
           aCtx.strokeStyle = isAlert ? '#ef4444' : 'rgba(56, 189, 248, 0.4)';
           aCtx.lineWidth = 1;
-          aCtx.strokeRect(mx, my, mw, mh);
+          aCtx.beginPath();
+          aCtx.roundRect(mx, my, mw, mh, 4);
+          aCtx.fill();
+          aCtx.stroke();
 
           // Feed text
           aCtx.fillStyle = isAlert ? '#ef4444' : 'rgba(255, 255, 255, 0.6)';
-          aCtx.font = '8px monospace';
+          aCtx.font = '9px monospace';
           aCtx.textAlign = 'left';
           aCtx.fillText(
             isAlert
-              ? 'FEED 05: MOTION ALERT'
+              ? 'FEED 05: MOTION'
               : `FEED 0${r * 3 + c + 1} // 60 FPS`,
-            mx + 4,
-            my + 12
+            mx + 6,
+            my + 14
           );
         }
       }
@@ -2478,16 +2644,18 @@ export function initAvSpaceSimulator() {
   avBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       avBtns.forEach((b) => {
-        b.className =
-          'av-space-btn py-2 px-3 rounded-lg font-mono text-xs font-semibold text-center transition-colors duration-200 text-white/60 hover:text-white';
+        b.classList.remove('active', 'text-white');
+        b.classList.add('text-white/60');
       });
-      btn.className =
-        'av-space-btn active py-2 px-3 rounded-lg font-mono text-xs font-semibold text-center transition-colors duration-200 bg-gold text-black shadow-sm';
+      btn.classList.add('active', 'text-white');
+      btn.classList.remove('text-white/60');
+      moveAvSlider(btn);
 
       const sp = btn.getAttribute('data-av-space');
       activeSpace = sp;
 
       if (sp === 'boardroom') {
+        if (stageHeaderTitle) stageHeaderTitle.textContent = 'Smart Boardroom Topology';
         avStatus.textContent = 'Ceiling Microphones: 360° Room Audio Active';
         avSub.textContent = 'LATENCY < 2ms';
         specTag.textContent = 'BOARDROOM AV';
@@ -2495,11 +2663,21 @@ export function initAvSpaceSimulator() {
         specDesc.textContent =
           'One tap on a tabletop touch screen starts your Zoom or Teams call. The 4K camera frames whoever is talking, while ceiling microphones cancel out background air-conditioning noise.';
         featureBox.innerHTML = `
-                  <div class="flex items-center justify-between text-white/80"><span>CONFERENCE PLATFORMS:</span><span class="text-gold font-bold">Zoom Rooms &bull; Teams &bull; Meet</span></div>
-                  <div class="flex items-center justify-between text-white/80"><span>MICROPHONE COVERAGE:</span><span class="text-emerald-400 font-bold">8m Room Pickup (Zero Deadzones)</span></div>
-                  <div class="flex items-center justify-between text-white/80"><span>CAMERA TRACKING:</span><span class="text-cyan-400 font-bold">Auto-Frames Active Speaker</span></div>
-                `;
+          <div class="rounded-xl bg-white/[0.03] border border-white/10 px-3.5 py-2.5 flex items-center justify-between">
+            <span class="text-white/60">Conference Platforms:</span>
+            <span class="text-gold font-semibold">Zoom Rooms &bull; Teams &bull; Meet</span>
+          </div>
+          <div class="rounded-xl bg-white/[0.03] border border-white/10 px-3.5 py-2.5 flex items-center justify-between">
+            <span class="text-white/60">Microphone Coverage:</span>
+            <span class="text-emerald-400 font-semibold">8m Room Pickup (Zero Deadzones)</span>
+          </div>
+          <div class="rounded-xl bg-white/[0.03] border border-white/10 px-3.5 py-2.5 flex items-center justify-between">
+            <span class="text-white/60">Camera Tracking:</span>
+            <span class="text-cyan-400 font-semibold">Auto-Frames Active Speaker</span>
+          </div>
+        `;
       } else if (sp === 'auditorium') {
+        if (stageHeaderTitle) stageHeaderTitle.textContent = 'Grand Auditorium Acoustics';
         avStatus.textContent = 'Line-Array Speakers: Clear Sound in Every Seat';
         avSub.textContent = 'CRYSTAL CLEAR';
         specTag.textContent = 'AUDITORIUM SOUND';
@@ -2507,23 +2685,41 @@ export function initAvSpaceSimulator() {
         specDesc.textContent =
           'Speaker towers tuned so the farthest seat in the back balcony hears every word with the same crisp clarity as the front row.';
         featureBox.innerHTML = `
-                  <div class="flex items-center justify-between text-white/80"><span>ACOUSTIC COVERAGE:</span><span class="text-gold font-bold">Even Sound Throughout Entire Hall</span></div>
-                  <div class="flex items-center justify-between text-white/80"><span>WIRELESS MICS:</span><span class="text-emerald-400 font-bold">Encrypted Handheld &amp; Lapel Mics</span></div>
-                  <div class="flex items-center justify-between text-white/80"><span>STAGE CONTROL:</span><span class="text-cyan-400 font-bold">Motorized Screen &amp; Stage Lighting</span></div>
-                `;
+          <div class="rounded-xl bg-white/[0.03] border border-white/10 px-3.5 py-2.5 flex items-center justify-between">
+            <span class="text-white/60">Acoustic Coverage:</span>
+            <span class="text-gold font-semibold">Even Balcony &amp; Floor Dispersion</span>
+          </div>
+          <div class="rounded-xl bg-white/[0.03] border border-white/10 px-3.5 py-2.5 flex items-center justify-between">
+            <span class="text-white/60">Wireless Mics:</span>
+            <span class="text-emerald-400 font-semibold">Encrypted Handheld &amp; Lapel Mics</span>
+          </div>
+          <div class="rounded-xl bg-white/[0.03] border border-white/10 px-3.5 py-2.5 flex items-center justify-between">
+            <span class="text-white/60">Stage Control:</span>
+            <span class="text-cyan-400 font-semibold">Motorized Screen &amp; Stage Lighting</span>
+          </div>
+        `;
       } else {
-        avStatus.textContent =
-          'Security Matrix: 12 Active Camera Feeds // 60 FPS';
+        if (stageHeaderTitle) stageHeaderTitle.textContent = '24/7 Security Matrix';
+        avStatus.textContent = 'Security Matrix: 12 Active Camera Feeds // 60 FPS';
         avSub.textContent = '24/7/365 ONLINE';
         specTag.textContent = 'CONTROL ROOM';
-        specTitle.textContent = '24/7 Operations &amp; Security Hub';
+        specTitle.textContent = '24/7 Operations & Security Hub';
         specDesc.textContent =
           'Multi-screen video walls paired with heavy-duty operator desks and dual backup battery power so mission-critical feeds never go black.';
         featureBox.innerHTML = `
-                  <div class="flex items-center justify-between text-white/80"><span>DISPLAY WALL:</span><span class="text-gold font-bold">Seamless 3&times;3 or 4&times;2 Matrix</span></div>
-                  <div class="flex items-center justify-between text-white/80"><span>POWER BACKUP:</span><span class="text-emerald-400 font-bold">Dual Batteries (Zero Downtime)</span></div>
-                  <div class="flex items-center justify-between text-white/80"><span>DESK WORKSTATIONS:</span><span class="text-cyan-400 font-bold">Heavy-Duty 24/7 Steel Consoles</span></div>
-                `;
+          <div class="rounded-xl bg-white/[0.03] border border-white/10 px-3.5 py-2.5 flex items-center justify-between">
+            <span class="text-white/60">Display Wall:</span>
+            <span class="text-gold font-semibold">Seamless 3&times;3 or 4&times;2 Matrix</span>
+          </div>
+          <div class="rounded-xl bg-white/[0.03] border border-white/10 px-3.5 py-2.5 flex items-center justify-between">
+            <span class="text-white/60">Power Backup:</span>
+            <span class="text-emerald-400 font-semibold">Dual Batteries (Zero Downtime)</span>
+          </div>
+          <div class="rounded-xl bg-white/[0.03] border border-white/10 px-3.5 py-2.5 flex items-center justify-between">
+            <span class="text-white/60">Desk Workstations:</span>
+            <span class="text-cyan-400 font-semibold">Heavy-Duty 24/7 Steel Consoles</span>
+          </div>
+        `;
       }
     });
   });
@@ -2666,6 +2862,71 @@ export function initWhiteboardCanvas() {
       }, 1800);
     });
   }
+
+  // Smart Board Mode Switcher with Signature Glass Pill Slider
+  const wbSegmented = document.getElementById('wbSegmented');
+  const wbSlider = wbSegmented
+    ? wbSegmented.querySelector('.nav-highlight')
+    : null;
+  const wbModeBtns = document.querySelectorAll('.wb-mode-btn');
+  const wbDrawView = document.getElementById('wbDrawView');
+  const wbCastView = document.getElementById('wbCastView');
+  const wbCaptureView = document.getElementById('wbCaptureView');
+  let wbAnimTimeout = null;
+
+  function moveWbSlider(tab) {
+    if (!wbSlider || !tab) return;
+    const currentLeft = parseFloat(wbSlider.style.left) || tab.offsetLeft;
+    const targetLeft = tab.offsetLeft;
+    if (Math.abs(targetLeft - currentLeft) > 2) {
+      const direction =
+        targetLeft > currentLeft ? 'moving-right' : 'moving-left';
+      if (wbAnimTimeout) clearTimeout(wbAnimTimeout);
+      wbSlider.classList.remove('moving-left', 'moving-right', 'pulse');
+      void wbSlider.offsetWidth;
+      wbSlider.classList.add(direction, 'pulse');
+      wbAnimTimeout = setTimeout(() => {
+        wbSlider.classList.remove('moving-left', 'moving-right', 'pulse');
+      }, 900);
+    }
+    wbSlider.style.width = `${tab.offsetWidth}px`;
+    wbSlider.style.left = `${tab.offsetLeft}px`;
+  }
+
+  const initialWbBtn = wbSegmented
+    ? wbSegmented.querySelector('.wb-mode-btn.active')
+    : null;
+  if (initialWbBtn) {
+    setTimeout(() => moveWbSlider(initialWbBtn), 60);
+  }
+  window.addEventListener('resize', () => {
+    const curActive = wbSegmented
+      ? wbSegmented.querySelector('.wb-mode-btn.active')
+      : null;
+    if (curActive) moveWbSlider(curActive);
+  });
+
+  wbModeBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      wbModeBtns.forEach((b) => {
+        b.classList.remove('active', 'text-white');
+        b.classList.add('text-white/60');
+      });
+      btn.classList.add('active', 'text-white');
+      btn.classList.remove('text-white/60');
+      moveWbSlider(btn);
+
+      const mode = btn.getAttribute('data-wb-mode');
+      if (wbDrawView) wbDrawView.classList.toggle('hidden', mode !== 'draw');
+      if (wbCastView) wbCastView.classList.toggle('hidden', mode !== 'cast');
+      if (wbCaptureView)
+        wbCaptureView.classList.toggle('hidden', mode !== 'capture');
+
+      if (mode === 'draw') {
+        setTimeout(resizeWb, 50);
+      }
+    });
+  });
 }
 
 export function initDroneLabEngine() {

@@ -1072,15 +1072,15 @@
           <div class="relative z-10 border-b border-white/10 pb-3.5 mb-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div>
               <div class="flex items-center gap-2 mb-0.5">
-                <span class="font-cinzel text-sm sm:text-base font-bold text-white tracking-wide">
+                <span class="font-cinzel text-base font-bold text-white tracking-wide">
                   Interactive Topology Blueprint
                 </span>
-                <span class="font-mono text-[10px] text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20 flex items-center gap-1.5 ml-1.5">
+                <span class="font-mono text-xs text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20 flex items-center gap-1.5 ml-1.5">
                   <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
                   Packet tracer active
                 </span>
               </div>
-              <p class="font-lora text-xs text-white/60">
+              <p class="font-lora text-sm text-white/60">
                 Explore real-time data flow simulations tailored for institutional and enterprise scales.
               </p>
             </div>
@@ -1094,21 +1094,21 @@
               <button
                 type="button"
                 data-topo-scale="studio"
-                class="topo-scale-btn nav-item active relative z-10 py-1.5 px-3 rounded-[96px] font-mono text-[11px] sm:text-xs font-semibold text-center transition-colors duration-300 text-white flex-1 whitespace-nowrap cursor-pointer hover:text-white"
+                class="topo-scale-btn nav-item active relative z-10 py-1.5 px-3 rounded-[96px] font-mono text-xs font-semibold text-center transition-colors duration-300 text-white flex-1 whitespace-nowrap cursor-pointer hover:text-white"
               >
                 Studio (10 to 30 seats)
               </button>
               <button
                 type="button"
                 data-topo-scale="enterprise"
-                class="topo-scale-btn nav-item relative z-10 py-1.5 px-3 rounded-[96px] font-mono text-[11px] sm:text-xs font-semibold text-center transition-colors duration-300 text-white/60 hover:text-white flex-1 whitespace-nowrap cursor-pointer"
+                class="topo-scale-btn nav-item relative z-10 py-1.5 px-3 rounded-[96px] font-mono text-xs font-semibold text-center transition-colors duration-300 text-white/60 hover:text-white flex-1 whitespace-nowrap cursor-pointer"
               >
                 Enterprise (50 to 150)
               </button>
               <button
                 type="button"
                 data-topo-scale="datacenter"
-                class="topo-scale-btn nav-item relative z-10 py-1.5 px-3 rounded-[96px] font-mono text-[11px] sm:text-xs font-semibold text-center transition-colors duration-300 text-white/60 hover:text-white flex-1 whitespace-nowrap cursor-pointer"
+                class="topo-scale-btn nav-item relative z-10 py-1.5 px-3 rounded-[96px] font-mono text-xs font-semibold text-center transition-colors duration-300 text-white/60 hover:text-white flex-1 whitespace-nowrap cursor-pointer"
               >
                 AI R&amp;D Center
               </button>
@@ -1118,7 +1118,7 @@
           <!-- Interactive Topology Canvas -->
           <div class="relative z-10 rounded-xl bg-black/80 border border-white/10 h-[200px] sm:h-[220px] md:h-[240px] overflow-hidden flex items-center justify-center">
             <canvas id="topologyCanvas" class="w-full h-full block cursor-crosshair touch-none"></canvas>
-            <div id="topoHoverBadge" class="absolute top-2.5 right-3 font-mono text-[11px] sm:text-xs text-white/45 pointer-events-none tracking-wide select-none transition-colors duration-200">
+            <div id="topoHoverBadge" class="absolute top-2.5 right-3 font-mono text-xs text-white/45 pointer-events-none tracking-wide select-none transition-colors duration-200">
               Click or hover any network node
             </div>
           </div>
@@ -1127,379 +1127,561 @@
           <div class="relative z-10 space-y-2.5 pt-3">
             <div class="grid grid-cols-3 gap-2.5 text-center">
               <div class="p-2 sm:p-2.5 rounded-lg bg-white/[0.02] border border-white/10">
-                <span class="font-mono text-[10px] sm:text-[11px] text-white/40 block mb-0.5">Bandwidth</span>
-                <span id="topoBandwidth" class="font-mono text-xs sm:text-sm font-bold text-gold">10 Gbps Fiber</span>
+                <span class="font-mono text-xs text-white/40 block mb-0.5">Bandwidth</span>
+                <span id="topoBandwidth" class="font-mono text-xs font-bold text-gold">10 Gbps Fiber</span>
               </div>
               <div class="p-2 sm:p-2.5 rounded-lg bg-white/[0.02] border border-white/10">
-                <span class="font-mono text-[10px] sm:text-[11px] text-white/40 block mb-0.5">Latency</span>
-                <span id="topoLatency" class="font-mono text-xs sm:text-sm font-bold text-emerald-400">&lt; 0.4 ms</span>
+                <span class="font-mono text-xs text-white/40 block mb-0.5">Latency</span>
+                <span id="topoLatency" class="font-mono text-xs font-bold text-emerald-400">&lt; 0.4 ms</span>
               </div>
               <div class="p-2 sm:p-2.5 rounded-lg bg-white/[0.02] border border-white/10">
-                <span class="font-mono text-[10px] sm:text-[11px] text-white/40 block mb-0.5">Sovereignty</span>
-                <span id="topoSovereignty" class="font-mono text-xs sm:text-sm font-bold text-white">100% On-Premise</span>
+                <span class="font-mono text-xs text-white/40 block mb-0.5">Sovereignty</span>
+                <span id="topoSovereignty" class="font-mono text-xs font-bold text-white">100% On-Premise</span>
               </div>
             </div>
 
-            <div id="topoBOMSummary" class="p-2.5 sm:p-3 rounded-lg bg-white/[0.02] border border-white/10 font-mono text-[11px] sm:text-xs text-white/70 leading-relaxed flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div id="topoBOMSummary" class="p-2.5 sm:p-3 rounded-lg bg-white/[0.02] border border-white/10 font-mono text-xs text-white/70 leading-relaxed flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
                 <span class="text-gold font-bold block mb-0.5">Deployment Hardware Specification</span>
                 <span id="topoHardwareList">12x Dual-Monitor Workstations &bull; 24-Port 10G SFP+ Switch &bull; 48TB Mirrored NAS &bull; 4x Wi-Fi 6 APs</span>
               </div>
-              <span class="text-white/40 text-[11px] sm:text-xs shrink-0">Turnkey on-site</span>
+              <span class="text-white/40 text-xs shrink-0">Turnkey on-site</span>
             </div>
           </div>
         </div>
       </section>
+
+      <!-- Architectural Buildup Horizon before Section 4 -->
+      <div class="atlas-buildup-horizon relative py-12 sm:py-16 md:py-20 flex items-center justify-center overflow-hidden pointer-events-none" aria-hidden="true">
+        <div class="atlas-horizon-glow absolute w-[360px] sm:w-[500px] h-[90px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(230,205,153,0.08)_0%,transparent_70%)] blur-[40px]"></div>
+        <div class="atlas-horizon-line relative w-full max-w-[1100px] mx-auto px-6 flex items-center justify-center">
+          <div class="h-[1px] flex-1 bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+          <span class="mx-4 font-mono text-xs tracking-wider text-gold/60 uppercase">Domain 03 &bull; Visual Displays &amp; Digital Kiosks</span>
+          <div class="h-[1px] flex-1 bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+        </div>
+      </div>
 
       <!-- ====== 4. SECTION 03: VIDEO WALLS & KIOSKS ====== -->
       <section
         id="visual-command"
         class="scroll-mt-36 container max-w-[1300px] mx-auto px-5 sm:px-8 md:px-12 mb-20 md:mb-28"
       >
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 border-b border-white/10 pb-6">
-          <div>
-            <h2 class="font-cinzel text-[clamp(1.85rem,3.2vw,2.75rem)] font-bold tracking-tight text-white mb-2">
-              Giant LED Video Walls &amp; Interactive Touchscreens
-            </h2>
-            <p class="text-sm md:text-base text-white/70 font-lora max-w-2xl leading-relaxed">
-              Brilliant daylight colors, zero visible seams, and durable steel frames for auditoriums, building lobbies, and public halls.
-            </p>
-          </div>
-          <p class="text-sm text-white/60 font-lora max-w-md shrink-0">
-            Modular video wall arrays paired with interactive wayfinding and visitor check-in kiosks.
+        <!-- Header: Minimal & Elegant Solutions Positioning -->
+        <header class="atlas-header relative z-10 mb-12 md:mb-16">
+          <h2 class="atlas-headline font-cinzel">
+            <span class="atlas-word italic font-serif text-gold">Displays.</span>
+            <span class="atlas-word">Giant</span>
+            <span class="atlas-word">LED</span>
+            <span class="atlas-word">Video</span>
+            <span class="atlas-word">Walls</span>
+            <span class="atlas-word">&amp;</span>
+            <span class="atlas-word">Touchscreens</span>
+          </h2>
+          <p class="text-sm text-white/70 font-lora max-w-2xl mx-auto mb-8 leading-relaxed">
+            Architectural high-lumen LED video walls and interactive touchscreen kiosks for auditoriums, executive boardrooms, and campus atriums.
           </p>
-        </div>
+          <div class="atlas-header-buttons">
+            <a href="connect.html?topic=display-quote" class="atlas-btn atlas-btn-light">GET DISPLAY ESTIMATE &rarr;</a>
+            <a href="connect.html?topic=kiosk-demo" class="atlas-btn atlas-btn-dark">BOOK HARDWARE DEMO</a>
+          </div>
+        </header>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
           <!-- Left: Interactive Modular LED Wall Dimension & Pixel Simulator -->
-          <div class="glisse-glass rounded-[28px] p-6 sm:p-8 bg-[#09090e]/95 border border-white/15 flex flex-col justify-between space-y-6 shadow-2xl relative overflow-hidden">
+          <div class="atlas-card glisse-glass rounded-[24px] p-6 sm:p-7 bg-[#09090e]/95 border border-white/15 flex flex-col justify-between space-y-5 shadow-2xl relative overflow-hidden">
             <div class="glisse-glass-sheen absolute inset-x-0 top-0 h-28 pointer-events-none"></div>
 
             <div class="relative z-10 space-y-4">
               <div class="flex items-center justify-between border-b border-white/10 pb-3">
-                <span class="font-mono text-xs text-gold uppercase tracking-wider font-semibold">
-                  LED Video Wall Sizer
+                <span class="font-cinzel text-base font-bold text-white tracking-wide">
+                  Modular LED Video Wall
                 </span>
-                <span class="font-mono text-xs text-gold bg-gold/10 px-2.5 py-0.5 rounded border border-gold/20">
-                  Live sizer
+                <span class="font-mono text-xs text-gold/80 flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse"></span>
+                  Live Sizer
                 </span>
               </div>
 
-              <!-- Interactive Simulated Wall Display Preview -->
-              <div class="rounded-2xl bg-black border border-white/10 aspect-[16/10] relative overflow-hidden p-3 flex flex-col justify-between">
+              <!-- Interactive Simulated Wall Display Preview Stage -->
+              <div class="rounded-2xl bg-[#08090d] border border-white/10 h-[210px] sm:h-[220px] md:h-[230px] relative overflow-hidden flex items-center justify-center p-3">
                 <canvas id="ledSimCanvas" class="w-full h-full block rounded-xl"></canvas>
-                
-                <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between px-3 py-1.5 rounded-lg bg-black/85 border border-white/10 backdrop-blur-md font-mono text-xs text-white/80">
-                  <span id="ledResLabel">Resolution: 3840 &times; 2160 (4K UHD)</span>
-                  <span id="ledModuleCount" class="text-gold font-bold">40 Modules (8&times;5)</span>
-                </div>
+              </div>
+
+              <!-- Dedicated Telemetry Strip below Canvas (Never Obscures Modules) -->
+              <div class="flex items-center justify-between px-4 sm:px-5 py-2 rounded-xl bg-white/[0.03] border border-white/10 font-mono text-xs text-white/80">
+                <span id="ledResLabel">Resolution: <strong class="text-white">3840 &times; 2160 (4K UHD)</strong></span>
+                <span id="ledModuleCount" class="text-gold font-bold">40 Modules (8&times;5)</span>
               </div>
 
               <!-- Dimension & Pixel Pitch Sliders -->
-              <div class="space-y-3 pt-2">
+              <div class="space-y-3 pt-1">
                 <div class="grid grid-cols-2 gap-4">
-                  <div class="space-y-1">
+                  <div class="space-y-1.5">
                     <div class="flex justify-between font-mono text-xs text-white/70">
                       <span>Wall Width</span>
                       <span id="wallWidthVal" class="text-gold font-bold">4.8 m</span>
                     </div>
-                    <input id="wallWidthSlider" type="range" min="2.0" max="10.0" step="0.4" value="4.8" class="w-full accent-gold cursor-pointer">
+                    <input id="wallWidthSlider" type="range" min="2.0" max="10.0" step="0.4" value="4.8" class="atlas-range w-full cursor-pointer">
                   </div>
-                  <div class="space-y-1">
+                  <div class="space-y-1.5">
                     <div class="flex justify-between font-mono text-xs text-white/70">
                       <span>Wall Height</span>
                       <span id="wallHeightVal" class="text-gold font-bold">2.7 m</span>
                     </div>
-                    <input id="wallHeightSlider" type="range" min="1.5" max="5.0" step="0.3" value="2.7" class="w-full accent-gold cursor-pointer">
+                    <input id="wallHeightSlider" type="range" min="1.5" max="5.0" step="0.3" value="2.7" class="atlas-range w-full cursor-pointer">
                   </div>
                 </div>
 
-                <!-- Pixel Pitch Selector Chips -->
+                <!-- Pixel Pitch Selector with Signature Glass Pill Slider -->
                 <div class="space-y-1.5 pt-1">
                   <span class="font-mono text-xs text-white/40 block">Select Pixel Pitch:</span>
-                  <div class="grid grid-cols-4 gap-1.5">
-                    <button type="button" data-pitch="1.2" class="pitch-chip active px-2.5 py-1 rounded-lg border border-gold bg-gold text-black font-mono text-xs font-bold text-center transition-colors duration-200">P1.2 Studio</button>
-                    <button type="button" data-pitch="1.5" class="pitch-chip px-2.5 py-1 rounded-lg border border-white/10 bg-white/5 text-white/70 hover:text-white font-mono text-xs text-center transition-colors duration-200">P1.5 Board</button>
-                    <button type="button" data-pitch="1.8" class="pitch-chip px-2.5 py-1 rounded-lg border border-white/10 bg-white/5 text-white/70 hover:text-white font-mono text-xs text-center transition-colors duration-200">P1.8 Hall</button>
-                    <button type="button" data-pitch="2.5" class="pitch-chip px-2.5 py-1 rounded-lg border border-white/10 bg-white/5 text-white/70 hover:text-white font-mono text-xs text-center transition-colors duration-200">P2.5 Outdoor</button>
-                  </div>
+                  <nav
+                    id="pitchSegmented"
+                    class="segmented-control relative flex items-center p-[3px] rounded-[96px] bg-[#0a0a0a]/90 border border-white/10 backdrop-blur-[16px] shadow-inner w-full box-border"
+                    aria-label="LED Pixel pitch selector"
+                  >
+                    <span class="nav-highlight"></span>
+                    <button type="button" data-pitch="1.2" class="pitch-chip nav-item active relative z-10 py-1.5 px-2 rounded-[96px] font-mono text-xs font-semibold text-center transition-colors duration-200 text-white flex-1 whitespace-nowrap cursor-pointer hover:text-white">P1.2 Studio</button>
+                    <button type="button" data-pitch="1.5" class="pitch-chip nav-item relative z-10 py-1.5 px-2 rounded-[96px] font-mono text-xs font-semibold text-center transition-colors duration-200 text-white/60 hover:text-white flex-1 whitespace-nowrap cursor-pointer">P1.5 Board</button>
+                    <button type="button" data-pitch="1.8" class="pitch-chip nav-item relative z-10 py-1.5 px-2 rounded-[96px] font-mono text-xs font-semibold text-center transition-colors duration-200 text-white/60 hover:text-white flex-1 whitespace-nowrap cursor-pointer">P1.8 Hall</button>
+                    <button type="button" data-pitch="2.5" class="pitch-chip nav-item relative z-10 py-1.5 px-2 rounded-[96px] font-mono text-xs font-semibold text-center transition-colors duration-200 text-white/60 hover:text-white flex-1 whitespace-nowrap cursor-pointer">P2.5 Outdoor</button>
+                  </nav>
                 </div>
               </div>
             </div>
 
-            <div class="pt-4 border-t border-white/10 font-mono text-xs text-white/55 flex justify-between">
-              <span>Viewing Distance: <strong id="ledDistance" class="text-white">2.2m to 35m</strong></span>
-              <span class="text-gold">Zero Visible Seams</span>
+            <div class="pt-3.5 border-t border-white/10 font-mono text-xs text-white/55 flex justify-between">
+              <span>Viewing Distance: <strong id="ledDistance" class="text-white">1.8m to 30m</strong></span>
+              <span class="text-gold font-semibold">Zero Visible Seams</span>
             </div>
           </div>
 
           <!-- Right: Interactive Digital Kiosk & Wayfinding Terminal -->
-          <div class="glisse-glass rounded-[28px] p-6 sm:p-8 bg-[#09090e]/95 border border-white/15 flex flex-col justify-between space-y-6 shadow-2xl relative overflow-hidden">
+          <div class="atlas-card glisse-glass rounded-[24px] p-6 sm:p-7 bg-[#09090e]/95 border border-white/15 flex flex-col justify-between space-y-5 shadow-2xl relative overflow-hidden">
             <div class="glisse-glass-sheen absolute inset-x-0 top-0 h-28 pointer-events-none"></div>
 
             <div class="relative z-10 space-y-4">
               <div class="flex items-center justify-between border-b border-white/10 pb-3">
-                <span class="font-mono text-xs text-gold uppercase tracking-wider font-semibold">
+                <span class="font-cinzel text-base font-bold text-white tracking-wide">
                   Interactive Touchscreen Kiosk
                 </span>
-                <span class="font-mono text-xs text-cyan-400 bg-cyan-500/10 px-2.5 py-0.5 rounded border border-cyan-500/20">
-                  Multi-touch
+                <span class="font-mono text-xs text-gold/80 flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse"></span>
+                  Multi-Touch Terminal
                 </span>
               </div>
 
-              <!-- Interactive Simulated Kiosk Screen -->
-              <div class="rounded-2xl bg-[#0a0d14] border border-cyan-500/30 aspect-[16/10] relative overflow-hidden p-4 flex flex-col justify-between">
+              <!-- Interactive Simulated Kiosk Screen Stage -->
+              <div class="rounded-2xl bg-[#08090d] border border-white/10 h-[280px] sm:h-[290px] relative px-5 sm:px-6 py-4 flex flex-col justify-between overflow-hidden">
                 <!-- Top Kiosk Header -->
-                <div class="flex items-center justify-between border-b border-white/10 pb-2">
-                  <div class="flex items-center gap-2">
-                    <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+                <div class="flex items-center justify-between border-b border-white/10 pb-2.5 px-1.5">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
                     <span class="font-mono text-xs text-white font-bold tracking-wide">Campus Wayfinding Terminal</span>
                   </div>
                   <span class="font-mono text-xs text-white/40">Tower A Atrium</span>
                 </div>
 
                 <!-- Interactive Kiosk Functional Screen Content -->
-                <div id="kioskScreenContent" class="py-3 flex-1 flex flex-col justify-center space-y-2">
+                <div id="kioskScreenContent" class="py-2 px-1 flex-1 flex flex-col justify-center">
                   <!-- Default View: Campus Directory -->
-                  <div id="kioskViewDirectory" class="space-y-1.5">
-                    <div class="p-2.5 rounded-lg bg-white/5 border border-white/10 flex items-center justify-between text-xs font-mono">
-                      <span class="text-white">Floor 4: AI &amp; Robotics Lab</span>
+                  <div id="kioskViewDirectory" class="space-y-2">
+                    <div class="p-2.5 rounded-xl bg-white/[0.03] border border-white/[0.08] flex items-center justify-between text-xs font-mono hover:border-gold/30 transition-colors">
+                      <span class="text-white/90">Floor 4: AI &amp; Robotics Lab</span>
                       <span class="text-gold font-bold">Room 402</span>
                     </div>
-                    <div class="p-2.5 rounded-lg bg-white/5 border border-white/10 flex items-center justify-between text-xs font-mono">
-                      <span class="text-white">Floor 3: Executive Boardroom</span>
+                    <div class="p-2.5 rounded-xl bg-white/[0.03] border border-white/[0.08] flex items-center justify-between text-xs font-mono hover:border-gold/30 transition-colors">
+                      <span class="text-white/90">Floor 3: Executive Boardroom</span>
                       <span class="text-gold font-bold">Room 310</span>
                     </div>
-                    <div class="p-2.5 rounded-lg bg-white/5 border border-white/10 flex items-center justify-between text-xs font-mono">
-                      <span class="text-white">Floor 1: Visitor Atrium and Kiosks</span>
+                    <div class="p-2.5 rounded-xl bg-white/[0.03] border border-white/[0.08] flex items-center justify-between text-xs font-mono hover:border-gold/30 transition-colors">
+                      <span class="text-white/90">Floor 1: Visitor Atrium &amp; Check-in</span>
                       <span class="text-emerald-400 font-bold">Current</span>
                     </div>
                   </div>
 
-                  <!-- Dynamic Route Map View (Hidden initially) -->
-                  <div id="kioskViewRoute" class="hidden p-3 rounded-lg bg-white/[0.03] border border-cyan-500/30 font-mono text-xs space-y-2 text-cyan-300">
-                    <div class="flex items-center justify-between">
-                      <span>Tracing route to: Room 402</span>
-                      <span class="text-white/40 text-xs">Elevator B &rarr; North Wing</span>
+                  <!-- Dynamic Route Map View -->
+                  <div id="kioskViewRoute" class="hidden p-3 rounded-xl bg-white/[0.03] border border-white/[0.08] font-mono text-xs space-y-2.5 text-white/80">
+                    <div class="flex items-center justify-between text-xs">
+                      <span class="text-gold font-bold">Route &bull; Room 402 (AI Lab)</span>
+                      <span class="text-white/40">Elevator B &rarr; Level 4</span>
                     </div>
-                    <div class="w-full bg-white/10 h-1.5 rounded-full overflow-hidden">
-                      <div class="bg-cyan-400 h-full w-3/4"></div>
+                    <div class="relative w-full h-8 flex items-center justify-between px-3 rounded-lg bg-black/40 border border-white/[0.06] text-xs font-mono">
+                      <span class="text-emerald-400">Atrium [1F]</span>
+                      <span class="text-white/30">&rarr;</span>
+                      <span class="text-gold">Elevator B</span>
+                      <span class="text-white/30">&rarr;</span>
+                      <span class="text-gold font-bold">Suite 402 [4F]</span>
                     </div>
-                    <p class="text-xs text-white/70 font-lora">Turn right past Main Atrium, take Elevator B to 4th Floor, suite is first door on the left.</p>
+                    <p class="text-xs text-white/60 font-lora">Turn right past Atrium Security, take Elevator B to 4th Floor, suite is first door on the left.</p>
                   </div>
 
-                  <!-- Dynamic Visitor QR Pass View (Hidden initially) -->
-                  <div id="kioskViewPass" class="hidden p-3 rounded-lg bg-white/[0.03] border border-cyan-500/30 font-mono text-xs space-y-2 text-cyan-300">
-                    <div class="flex items-center justify-between">
-                      <span class="font-bold">Guest Badge: #AST-8840</span>
-                      <span class="text-emerald-400 text-xs px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20">Issued Atrium</span>
+                  <!-- Dynamic Visitor QR Pass View -->
+                  <div id="kioskViewPass" class="hidden p-3 rounded-xl bg-white/[0.03] border border-white/[0.08] font-mono text-xs space-y-2 text-white/80">
+                    <div class="flex items-center justify-between text-xs">
+                      <span class="text-gold font-bold">Guest Badge: #AST-8840</span>
+                      <span class="text-emerald-400 text-xs px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20">Issued Atrium</span>
                     </div>
                     <div class="flex items-center gap-3 py-1">
-                      <div class="w-10 h-10 rounded bg-cyan-950/80 border border-cyan-400/50 flex items-center justify-center text-xs text-cyan-300 font-mono">
-                        [QR]
+                      <div class="w-12 h-12 rounded-lg bg-black/60 border border-gold/30 p-1 flex items-center justify-center shrink-0">
+                        <svg class="w-full h-full text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <rect width="5" height="5" x="3" y="3" rx="1"/>
+                          <rect width="5" height="5" x="16" y="3" rx="1"/>
+                          <rect width="5" height="5" x="3" y="16" rx="1"/>
+                          <path d="M21 16h-3a2 2 0 0 0-2 2v3"/>
+                          <path d="M21 21v.01"/>
+                          <path d="M12 7v3a2 2 0 0 1-2 2H7"/>
+                          <path d="M3 12h.01"/>
+                          <path d="M12 3h.01"/>
+                          <path d="M12 16v.01"/>
+                          <path d="M16 12h1"/>
+                          <path d="M21 12v.01"/>
+                          <path d="M12 21v-1"/>
+                        </svg>
                       </div>
-                      <div class="space-y-0.5 text-xs text-white/80 font-mono">
+                      <div class="space-y-0.5 text-xs text-white/70 font-mono">
                         <div>Visitor: Scheduled Guest</div>
-                        <div>Destination: Floor 4 &bull; AI Lab</div>
-                        <div class="text-white/40">Valid: Today &bull; Turnstile Gate B</div>
+                        <div>Destination: Level 4 &bull; AI Lab</div>
+                        <div class="text-emerald-400/90">Turnstile Gate B &bull; Fast Pass</div>
                       </div>
                     </div>
-                    <p class="text-xs text-white/60 font-lora">Tap badge at Turnstile Gate B for automatic barrier clearance.</p>
                   </div>
                 </div>
 
-                <!-- Interactive Kiosk Action Buttons -->
-                <div class="grid grid-cols-3 gap-2 pt-2 border-t border-white/10">
-                  <button type="button" id="kioskBtnDirectory" class="kiosk-action-btn active py-1.5 px-2 rounded-lg bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 font-mono text-xs font-bold text-center transition-colors duration-200">
-                    Directory
-                  </button>
-                  <button type="button" id="kioskBtnRoute" class="kiosk-action-btn py-1.5 px-2 rounded-lg bg-white/5 border border-white/10 text-white/70 hover:text-white font-mono text-xs text-center transition-colors duration-200">
-                    Wayfinding
-                  </button>
-                  <button type="button" id="kioskBtnPass" class="kiosk-action-btn py-1.5 px-2 rounded-lg bg-white/5 border border-white/10 text-white/70 hover:text-white font-mono text-xs text-center transition-colors duration-200">
-                    Pass QR
-                  </button>
-                </div>
+                <!-- Signature Glass Pill Slider Navigation for Kiosk Modes -->
+                <nav
+                  id="kioskSegmented"
+                  class="segmented-control relative flex items-center p-[3px] rounded-[96px] bg-[#0a0a0a]/90 border border-white/10 backdrop-blur-[16px] shadow-inner w-full box-border mt-2"
+                  aria-label="Kiosk terminal mode selector"
+                >
+                  <span class="nav-highlight"></span>
+                  <button type="button" id="kioskBtnDirectory" class="kiosk-action-btn nav-item active relative z-10 py-1.5 px-2 rounded-[96px] font-mono text-xs font-semibold text-center transition-colors duration-200 text-white flex-1 whitespace-nowrap cursor-pointer hover:text-white">Directory</button>
+                  <button type="button" id="kioskBtnRoute" class="kiosk-action-btn nav-item relative z-10 py-1.5 px-2 rounded-[96px] font-mono text-xs font-semibold text-center transition-colors duration-200 text-white/60 hover:text-white flex-1 whitespace-nowrap cursor-pointer">Wayfinding</button>
+                  <button type="button" id="kioskBtnPass" class="kiosk-action-btn nav-item relative z-10 py-1.5 px-2 rounded-[96px] font-mono text-xs font-semibold text-center transition-colors duration-200 text-white/60 hover:text-white flex-1 whitespace-nowrap cursor-pointer">Visitor Pass</button>
+                </nav>
               </div>
 
-              <!-- Physical Build Specifications -->
-              <div class="grid grid-cols-2 gap-2 pt-1 font-mono text-xs text-white/75">
-                <div>&bull; Responsive Multi-Touch Glass</div>
-                <div>&bull; Scratch-Proof Tempered Glass</div>
-                <div>&bull; Bright 4K Anti-Glare Screen</div>
-                <div>&bull; Remote Content Updates</div>
+              <!-- Physical Build Specifications in Rounded Badges -->
+              <div class="grid grid-cols-2 gap-2 pt-1 font-mono text-xs">
+                <div class="flex items-center gap-2 p-2 rounded-xl bg-white/[0.02] border border-white/[0.06] text-white/75">
+                  <span class="w-1.5 h-1.5 rounded-full bg-gold/70 shrink-0"></span>
+                  <span>Responsive Multi-Touch Glass</span>
+                </div>
+                <div class="flex items-center gap-2 p-2 rounded-xl bg-white/[0.02] border border-white/[0.06] text-white/75">
+                  <span class="w-1.5 h-1.5 rounded-full bg-gold/70 shrink-0"></span>
+                  <span>Scratch-Proof Tempered Glass</span>
+                </div>
+                <div class="flex items-center gap-2 p-2 rounded-xl bg-white/[0.02] border border-white/[0.06] text-white/75">
+                  <span class="w-1.5 h-1.5 rounded-full bg-gold/70 shrink-0"></span>
+                  <span>Bright 4K Anti-Glare Screen</span>
+                </div>
+                <div class="flex items-center gap-2 p-2 rounded-xl bg-white/[0.02] border border-white/[0.06] text-white/75">
+                  <span class="w-1.5 h-1.5 rounded-full bg-gold/70 shrink-0"></span>
+                  <span>Remote Content Updates</span>
+                </div>
               </div>
             </div>
 
-            <div class="pt-4 border-t border-white/10 font-mono text-xs text-white/55 flex justify-between">
+            <div class="pt-3.5 border-t border-white/10 font-mono text-xs text-white/55 flex justify-between">
               <span>Lobbies, Auditoriums &amp; Campuses</span>
-              <span class="text-gold">Industrial Steel Casing</span>
+              <span class="text-gold font-semibold">Industrial Steel Casing</span>
             </div>
           </div>
         </div>
+
+        <!-- Consultation & Solution Discovery Strip -->
+        <div class="mt-8 pt-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+          <div class="space-y-1">
+            <p class="font-cinzel text-base text-white font-semibold">
+              Looking for the right video wall or interactive display solution?
+            </p>
+            <p class="font-lora text-sm text-white/60">
+              Every facility has distinct dimensions and lighting. Contact our solutions team to curate the ideal screen, pixel pitch, and mounting hardware for your needs.
+            </p>
+          </div>
+          <a
+            href="connect.html?topic=display-quote"
+            class="atlas-card-btn shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-mono text-xs font-semibold text-white bg-white/5 border border-white/15 hover:border-gold hover:text-gold transition-all duration-300"
+          >
+            <span>Consult Display Experts</span>
+            <span class="text-gold">&rarr;</span>
+          </a>
+        </div>
       </section>
+
+      <!-- Architectural Buildup Horizon before Section 5 -->
+      <div class="atlas-buildup-horizon relative py-12 sm:py-16 md:py-20 flex items-center justify-center overflow-hidden pointer-events-none" aria-hidden="true">
+        <div class="atlas-horizon-glow absolute w-[360px] sm:w-[500px] h-[90px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(230,205,153,0.08)_0%,transparent_70%)] blur-[40px]"></div>
+        <div class="atlas-horizon-line relative w-full max-w-[1100px] mx-auto px-6 flex items-center justify-center">
+          <div class="h-[1px] flex-1 bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+          <span class="mx-4 font-mono text-xs tracking-wider text-gold/60 uppercase">Domain 04 &bull; Intelligent AV &amp; Control Centers</span>
+          <div class="h-[1px] flex-1 bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+        </div>
+      </div>
 
       <!-- ====== 5. SECTION 04: COMMAND & CONTROL HUBS ====== -->
       <section
         id="command-control"
         class="scroll-mt-36 container max-w-[1300px] mx-auto px-5 sm:px-8 md:px-12 mb-20 md:mb-28"
       >
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 border-b border-white/10 pb-6">
-          <div>
-            <h2 class="font-cinzel text-[clamp(1.85rem,3.2vw,2.75rem)] font-bold tracking-tight text-white mb-2">
-              Smart Meeting Rooms, Auditoriums &amp; Control Centers
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 md:mb-12 pb-6 border-b border-white/10">
+          <div class="max-w-2xl">
+            <h2 class="font-cinzel text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white leading-tight">
+              <span class="atlas-word italic font-serif text-gold">Acoustics.</span> Smart Meeting Rooms, Auditoriums &amp; Control Centers
             </h2>
-            <p class="text-sm md:text-base text-white/70 font-lora max-w-2xl leading-relaxed">
-              One-touch conference calls, clear audio in every seat, and 24/7 video monitoring matrix setups with redundant power.
-            </p>
           </div>
-          <p class="text-sm text-white/60 font-lora max-w-md shrink-0">
-            Start video meetings with a single touch without cable clutter. Engineered acoustic soundproofing and auto-framing 4K optics.
+          <p class="font-lora text-sm md:text-base text-white/70 leading-relaxed max-w-md shrink-0">
+            One-touch executive boardrooms, balcony-tuned auditorium acoustics, and 24/7 command consoles architected for effortless collaboration and zero downtime.
           </p>
         </div>
 
         <!-- Interactive Unified Facility AV & Acoustic Hub -->
-        <div class="glisse-glass rounded-[32px] p-6 sm:p-8 md:p-10 bg-[#09090e]/95 border border-white/15 shadow-2xl relative overflow-hidden">
+        <div class="atlas-card glisse-glass rounded-[24px] p-6 sm:p-8 md:p-10 bg-[#09090e]/95 border border-white/15 shadow-2xl relative overflow-hidden">
           <div class="glisse-glass-sheen absolute inset-x-0 top-0 h-32 pointer-events-none"></div>
 
-          <!-- Top Space Selector Tabs -->
-          <div class="relative z-10 border-b border-white/10 pb-5 mb-6">
-            <div class="flex items-center justify-between gap-4 mb-4">
-              <span class="font-mono text-xs text-gold uppercase tracking-wider font-semibold">
-                Facility Acoustic &amp; Matrix Simulator
-              </span>
-              <span class="font-mono text-xs text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded border border-emerald-500/20">
-                Active space simulation
-              </span>
+          <!-- Top Space Selector Header with Signature Glass Pill Slider Component -->
+          <div class="relative z-10 border-b border-white/10 pb-4 mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2.5 mb-1">
+                <span class="font-cinzel text-base font-bold text-white tracking-wide">
+                  Facility Acoustic &amp; Matrix Simulator
+                </span>
+                <span class="font-mono text-xs text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/20 flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                  Active space simulation
+                </span>
+              </div>
+              <p class="font-lora text-sm text-white/60">
+                Simulate beamforming pickup cones, acoustic throw dynamics, and multi-monitor surveillance matrices.
+              </p>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 p-1.5 bg-black/60 rounded-xl border border-white/10">
+            <!-- Signature Glass Pill Slider Component -->
+            <nav
+              id="avSpaceSegmented"
+              class="segmented-control relative flex items-center p-[3px] rounded-[96px] bg-[#0a0a0a]/90 border border-white/10 backdrop-blur-[16px] shadow-inner w-full md:w-auto md:min-w-[420px] box-border"
+              aria-label="Facility environment selector"
+            >
+              <span class="nav-highlight"></span>
               <button
                 type="button"
                 data-av-space="boardroom"
-                class="av-space-btn active py-2 px-3 rounded-lg font-mono text-xs font-semibold text-center transition-colors duration-200 bg-gold text-black shadow-sm"
+                class="av-space-btn nav-item active relative z-10 py-1.5 px-3 rounded-[96px] font-mono text-xs font-semibold text-center transition-colors duration-200 text-white flex-1 whitespace-nowrap cursor-pointer hover:text-white"
               >
                 Smart Boardroom
               </button>
               <button
                 type="button"
                 data-av-space="auditorium"
-                class="av-space-btn py-2 px-3 rounded-lg font-mono text-xs font-semibold text-center transition-colors duration-200 text-white/60 hover:text-white"
+                class="av-space-btn nav-item relative z-10 py-1.5 px-3 rounded-[96px] font-mono text-xs font-semibold text-center transition-colors duration-200 text-white/60 hover:text-white flex-1 whitespace-nowrap cursor-pointer"
               >
                 Grand Auditorium
               </button>
               <button
                 type="button"
                 data-av-space="control"
-                class="av-space-btn py-2 px-3 rounded-lg font-mono text-xs font-semibold text-center transition-colors duration-200 text-white/60 hover:text-white"
+                class="av-space-btn nav-item relative z-10 py-1.5 px-3 rounded-[96px] font-mono text-xs font-semibold text-center transition-colors duration-200 text-white/60 hover:text-white flex-1 whitespace-nowrap cursor-pointer"
               >
                 24/7 Control Room
               </button>
-            </div>
+            </nav>
           </div>
 
           <!-- Dynamic Space Visualizer & Simulation Console -->
-          <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8 items-stretch">
             <!-- Left: Interactive Acoustic & Display Floorplan Preview -->
-            <div class="lg:col-span-7">
-              <div class="rounded-2xl bg-black border border-white/15 aspect-[16/10] relative overflow-hidden p-4 flex flex-col justify-between shadow-xl">
-                <canvas id="avSpaceCanvas" class="w-full h-full block rounded-xl cursor-pointer"></canvas>
-                
-                <!-- Overlay Status & Live Zones -->
-                <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between px-3 py-1.5 rounded-lg bg-black/85 border border-white/10 backdrop-blur-md font-mono text-xs text-white/80">
-                  <span id="avSpaceStatusLabel">Beamforming Microphones: 360° Circular Array Active</span>
-                  <span id="avSpaceSubLabel" class="text-emerald-400 font-bold">Latency &lt; 2ms</span>
+            <div class="lg:col-span-7 flex flex-col justify-between">
+              <div class="rounded-2xl bg-[#08090d] border border-white/10 overflow-hidden flex flex-col justify-between shadow-xl h-full">
+                <!-- Stage Header -->
+                <div class="px-5 sm:px-6 py-3 bg-white/[0.02] border-b border-white/10 flex items-center justify-between font-mono text-xs">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+                    <span id="avStageHeaderTitle" class="text-white font-bold tracking-wide">Smart Boardroom Topology</span>
+                  </div>
+                  <span class="text-white/40 font-mono text-xs">Live Simulation</span>
+                </div>
+
+                <!-- Canvas Area -->
+                <div class="relative w-full h-[270px] sm:h-[300px] p-4 flex items-center justify-center bg-black/40">
+                  <canvas id="avSpaceCanvas" class="w-full h-full block cursor-pointer"></canvas>
+                </div>
+
+                <!-- Telemetry Bar (Dedicated strip, no canvas overlap) -->
+                <div class="px-5 sm:px-6 py-3 bg-white/[0.02] border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 font-mono text-xs">
+                  <div class="flex items-center gap-2 text-white/80">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
+                    <span id="avSpaceStatusLabel">Ceiling Microphones: 360° Room Audio Active</span>
+                  </div>
+                  <span id="avSpaceSubLabel" class="text-emerald-400 font-semibold uppercase tracking-wider">Latency &lt; 2ms</span>
                 </div>
               </div>
             </div>
 
             <!-- Right: Architectural AV Specifications -->
-            <div class="lg:col-span-5 space-y-5">
-              <div class="space-y-2">
-                <span id="avSpecTag" class="font-mono text-xs text-gold uppercase tracking-wider block font-semibold">
-                  Boardroom AV
-                </span>
-                <h3 id="avSpecTitle" class="font-cinzel text-xl sm:text-2xl font-bold text-white">
-                  Smart One-Touch Meeting Room
-                </h3>
-                <p id="avSpecDesc" class="text-sm text-white/70 font-lora leading-relaxed">
-                  One tap on a tabletop touch screen starts your Zoom or Teams call. The 4K camera frames whoever is talking, while ceiling microphones cancel out background air-conditioning noise.
-                </p>
-              </div>
+            <div class="lg:col-span-5 flex flex-col justify-between">
+              <div class="rounded-2xl bg-white/[0.02] border border-white/10 p-5 sm:p-6 flex flex-col justify-between h-full space-y-5">
+                <div class="space-y-2">
+                  <span id="avSpecTag" class="font-mono text-xs text-gold uppercase tracking-wider block font-semibold">
+                    BOARDROOM AV
+                  </span>
+                  <h3 id="avSpecTitle" class="font-cinzel text-base text-white font-semibold">
+                    Smart One-Touch Meeting Room
+                  </h3>
+                  <p id="avSpecDesc" class="text-sm text-white/70 font-lora leading-relaxed">
+                    One tap on a tabletop touch screen starts your Zoom or Teams call. The 4K camera frames whoever is talking, while ceiling microphones cancel out background air-conditioning noise.
+                  </p>
+                </div>
 
-              <!-- Interactive Controls or Sound Presets -->
-              <div id="avSpaceFeatureBox" class="space-y-2 p-4 rounded-xl bg-white/[0.03] border border-white/10 font-mono text-xs">
-                <div class="flex items-center justify-between text-white/80">
-                  <span>Conference Platforms:</span>
-                  <span class="text-gold font-bold">Zoom Rooms &bull; Teams &bull; Meet</span>
+                <!-- Dynamic Feature Badges -->
+                <div id="avSpaceFeatureBox" class="space-y-2.5 font-mono text-xs">
+                  <div class="rounded-xl bg-white/[0.03] border border-white/10 px-3.5 py-2.5 flex items-center justify-between">
+                    <span class="text-white/60">Conference Platforms:</span>
+                    <span class="text-gold font-semibold">Zoom Rooms &bull; Teams &bull; Meet</span>
+                  </div>
+                  <div class="rounded-xl bg-white/[0.03] border border-white/10 px-3.5 py-2.5 flex items-center justify-between">
+                    <span class="text-white/60">Microphone Coverage:</span>
+                    <span class="text-emerald-400 font-semibold">8m Room Pickup (Zero Deadzones)</span>
+                  </div>
+                  <div class="rounded-xl bg-white/[0.03] border border-white/10 px-3.5 py-2.5 flex items-center justify-between">
+                    <span class="text-white/60">Camera Tracking:</span>
+                    <span class="text-cyan-400 font-semibold">Auto-Frames Active Speaker</span>
+                  </div>
                 </div>
-                <div class="flex items-center justify-between text-white/80">
-                  <span>Microphone Coverage:</span>
-                  <span class="text-emerald-400 font-bold">8m Room Pickup (Zero Deadzones)</span>
-                </div>
-                <div class="flex items-center justify-between text-white/80">
-                  <span>Camera Tracking:</span>
-                  <span class="text-cyan-400 font-bold">Auto-Frames Active Speaker</span>
-                </div>
-              </div>
 
-              <!-- Action Link -->
-              <div class="pt-2 flex items-center gap-4">
-                <a
-                  href="connect.html?params=infra&amp;facility=Meeting+Room+AV"
-                  class="inline-flex items-center gap-2 rounded-full px-5 py-2.5 bg-gold text-black font-mono text-xs font-semibold uppercase tracking-wider hover:bg-gold-light transition-colors duration-200 shadow-md"
-                >
-                  Commission AV Setup &rarr;
-                </a>
-                <span class="font-mono text-xs text-white/40">Clean structured cabling</span>
+                <!-- Turnkey Installation Link & Guarantee -->
+                <div class="pt-3 border-t border-white/10 space-y-3">
+                  <div class="flex items-center justify-between font-mono text-xs text-white/50">
+                    <span>Turnkey Deployment</span>
+                    <span class="text-gold font-semibold">Single-OEM Warranty</span>
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-3">
+                    <a
+                      href="connect.html?params=infra&amp;facility=Meeting+Room+AV"
+                      class="atlas-card-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-mono text-xs font-semibold text-white bg-white/5 border border-white/15 hover:border-gold hover:text-gold transition-all duration-300"
+                    >
+                      <span>Commission AV Setup</span>
+                      <span class="text-gold">&rarr;</span>
+                    </a>
+                    <span class="font-mono text-xs text-white/40">Clean structured cabling</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
+
+          <!-- Consultation & Solution Discovery Strip -->
+          <div class="mt-8 pt-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+            <div class="space-y-1">
+              <p class="font-cinzel text-base text-white font-semibold">
+                Need engineered acoustics, meeting rooms, or 24/7 command consoles?
+              </p>
+              <p class="font-lora text-sm text-white/60">
+                Our certified AV engineers conduct on-site acoustic mapping and architectural planning for zero-echo sound and seamless collaboration.
+              </p>
+            </div>
+            <a
+              href="connect.html?topic=av-acoustic-quote"
+              class="atlas-card-btn shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-mono text-xs font-semibold text-white bg-white/5 border border-white/15 hover:border-gold hover:text-gold transition-all duration-300"
+            >
+              <span>Consult AV Architects</span>
+              <span class="text-gold">&rarr;</span>
+            </a>
+          </div>
         </div>
       </section>
+
+      <!-- Architectural Buildup Horizon before Section 6 -->
+      <div class="atlas-buildup-horizon relative py-12 sm:py-16 md:py-20 flex items-center justify-center overflow-hidden pointer-events-none" aria-hidden="true">
+        <div class="atlas-horizon-glow absolute w-[360px] sm:w-[500px] h-[90px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(230,205,153,0.08)_0%,transparent_70%)] blur-[40px]"></div>
+        <div class="atlas-horizon-line relative w-full max-w-[1100px] mx-auto px-6 flex items-center justify-center">
+          <div class="h-[1px] flex-1 bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+          <span class="mx-4 font-mono text-xs tracking-wider text-gold/60 uppercase">Domain 05 &bull; Smart Classrooms &amp; Lecture Capture</span>
+          <div class="h-[1px] flex-1 bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+        </div>
+      </div>
 
       <!-- ====== 6. SECTION 05: SMART CLASSROOMS ====== -->
       <section
         id="education"
         class="scroll-mt-36 container max-w-[1300px] mx-auto px-5 sm:px-8 md:px-12 mb-20 md:mb-28"
       >
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 border-b border-white/10 pb-6">
-          <div>
-            <h2 class="font-cinzel text-[clamp(1.85rem,3.2vw,2.75rem)] font-bold tracking-tight text-white mb-2">
-              Interactive 4K Digital Boards &amp; Automated Lesson Recording
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 md:mb-12 pb-6 border-b border-white/10">
+          <div class="max-w-2xl">
+            <h2 class="font-cinzel text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white leading-tight">
+              <span class="atlas-word italic font-serif text-gold">Classrooms.</span> Interactive 4K Digital Boards &amp; Lesson Recording
             </h2>
-            <p class="text-sm md:text-base text-white/70 font-lora max-w-2xl leading-relaxed">
-              Smooth digital writing, wireless sharing from any device, and automatic class recording for hybrid and modern classrooms.
-            </p>
           </div>
-          <p class="text-sm text-white/60 font-lora max-w-md shrink-0">
-            Upgrade smart classrooms from chalkboards to crisp 4K touch displays with integrated lecture recording cameras.
+          <p class="font-lora text-sm md:text-base text-white/70 leading-relaxed max-w-md shrink-0">
+            Ultra-responsive digital writing, wireless multi-device sharing, and automated camera tracking engineered for modern hybrid learning.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          <!-- Left: Live Interactive 4K Digital Whiteboard Canvas -->
-          <div class="lg:col-span-6">
-            <div class="glisse-glass rounded-[28px] p-6 sm:p-8 bg-[#09090e]/95 border border-white/15 h-full flex flex-col justify-between space-y-4 shadow-2xl relative overflow-hidden">
-              <div class="glisse-glass-sheen absolute inset-x-0 top-0 h-28 pointer-events-none"></div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+          <!-- Left: Live Interactive 4K Digital Flat Panel Stage -->
+          <div class="atlas-card glisse-glass rounded-[24px] p-6 sm:p-7 bg-[#09090e]/95 border border-white/15 flex flex-col justify-between space-y-5 shadow-2xl relative overflow-hidden">
+            <div class="glisse-glass-sheen absolute inset-x-0 top-0 h-28 pointer-events-none"></div>
 
-              <div class="relative z-10 space-y-3">
-                <div class="flex items-center justify-between border-b border-white/10 pb-3">
-                  <div class="flex items-center gap-2">
-                    <span class="w-2 h-2 rounded-full bg-gold"></span>
-                    <span class="font-mono text-xs text-gold uppercase tracking-wider font-semibold">
-                      Interactive 4K Digital Board
-                    </span>
-                  </div>
-                  <span class="font-mono text-xs text-white/50">Draw with mouse or touch</span>
-                </div>
+            <div class="relative z-10 space-y-4">
+              <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <h3 class="font-cinzel text-base font-semibold text-white tracking-wide">
+                  Interactive 4K Digital Board
+                </h3>
+                <span class="font-mono text-xs text-gold/80 flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse"></span>
+                  Multi-Touch Display
+                </span>
+              </div>
 
-                <!-- Whiteboard Canvas Viewport -->
-                <div class="rounded-2xl bg-[#080a0f] border border-white/15 aspect-[16/10] relative overflow-hidden shadow-inner flex flex-col justify-between p-3 select-none">
+              <!-- Signature Glass Pill Slider Navigation for Board Modes -->
+              <nav
+                id="wbSegmented"
+                class="segmented-control relative flex items-center p-[3px] rounded-[96px] bg-[#0a0a0a]/90 border border-white/10 backdrop-blur-[16px] shadow-inner w-full box-border"
+                aria-label="Smart board interactive mode selector"
+              >
+                <span class="nav-highlight"></span>
+                <button
+                  type="button"
+                  id="wbTabDraw"
+                  data-wb-mode="draw"
+                  class="wb-mode-btn nav-item active relative z-10 py-1.5 px-3 rounded-[96px] font-mono text-xs font-semibold text-center transition-colors duration-200 text-white flex-1 whitespace-nowrap cursor-pointer hover:text-white"
+                >
+                  Digital Pen
+                </button>
+                <button
+                  type="button"
+                  id="wbTabCast"
+                  data-wb-mode="cast"
+                  class="wb-mode-btn nav-item relative z-10 py-1.5 px-3 rounded-[96px] font-mono text-xs font-semibold text-center transition-colors duration-200 text-white/60 hover:text-white flex-1 whitespace-nowrap cursor-pointer"
+                >
+                  Wireless Cast (4-Up)
+                </button>
+                <button
+                  type="button"
+                  id="wbTabCapture"
+                  data-wb-mode="capture"
+                  class="wb-mode-btn nav-item relative z-10 py-1.5 px-3 rounded-[96px] font-mono text-xs font-semibold text-center transition-colors duration-200 text-white/60 hover:text-white flex-1 whitespace-nowrap cursor-pointer"
+                >
+                  Lesson Recording
+                </button>
+              </nav>
+
+              <!-- Interactive Board Viewport (Mode-Switched) -->
+              <div class="rounded-2xl bg-[#080a0f] border border-white/10 h-[270px] sm:h-[280px] relative overflow-hidden shadow-inner flex flex-col justify-between p-3 select-none">
+                
+                <!-- View 1: Digital Whiteboard Canvas -->
+                <div id="wbDrawView" class="relative w-full h-full flex flex-col justify-between">
                   <canvas id="whiteboardCanvas" class="w-full h-full block cursor-crosshair rounded-lg touch-none"></canvas>
+                  
+                  <!-- Floating Hint & Live Indicator -->
+                  <div class="absolute top-2 left-2 px-2.5 py-1 rounded-full bg-black/70 border border-white/10 text-white/50 font-mono text-xs pointer-events-none flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse"></span>
+                    <span>Touch or draw with mouse</span>
+                  </div>
 
                   <!-- Bottom Whiteboard Palette Controls -->
-                  <div class="absolute bottom-2.5 inset-x-2.5 flex items-center justify-between p-2 rounded-xl bg-black/85 border border-white/10 backdrop-blur-md">
+                  <div class="absolute bottom-2 inset-x-2 flex items-center justify-between p-2 rounded-xl bg-black/85 border border-white/10 backdrop-blur-md">
                     <!-- Color Swatches with accessible names -->
                     <div class="flex items-center gap-2">
                       <button type="button" aria-label="Gold pen color" data-wb-color="#e6cd99" class="wb-color-btn active w-5 h-5 rounded-full bg-gold border-2 border-white shadow-sm focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"></button>
@@ -1510,50 +1692,196 @@
 
                     <!-- Whiteboard Action Buttons -->
                     <div class="flex items-center gap-2">
-                      <button type="button" id="wbClearBtn" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-white font-mono text-xs uppercase transition-colors duration-200">
+                      <button type="button" id="wbClearBtn" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white font-mono text-xs uppercase transition-colors duration-200">
                         Clear
                       </button>
-                      <button type="button" id="wbExportBtn" class="px-3 py-1 rounded bg-gold text-black font-mono text-xs font-bold uppercase transition-colors duration-200 shadow-sm">
+                      <button type="button" id="wbExportBtn" class="px-3 py-1 rounded-lg bg-gold text-black font-mono text-xs font-bold uppercase transition-colors duration-200 shadow-sm">
                         Export PDF
                       </button>
                     </div>
                   </div>
                 </div>
+
+                <!-- View 2: Wireless Screen Share Simulation -->
+                <div id="wbCastView" class="hidden relative w-full h-full flex flex-col justify-between p-2 font-mono text-xs">
+                  <div class="flex items-center justify-between border-b border-white/10 pb-2">
+                    <span class="text-white/80">4-Way Wireless Screen Mirroring</span>
+                    <span class="text-emerald-400 font-semibold">Zero Cables Active</span>
+                  </div>
+                  <!-- 4 Device Grid -->
+                  <div class="grid grid-cols-2 gap-2 my-auto">
+                    <div class="rounded-xl p-2 bg-white/[0.03] border border-white/10 flex flex-col justify-between">
+                      <div class="flex items-center justify-between text-white/50 text-xs">
+                        <span>Teacher Laptop</span>
+                        <span class="text-gold">AirPlay</span>
+                      </div>
+                      <div class="text-white font-semibold text-xs mt-0.5">Physics Lecture Deck</div>
+                    </div>
+                    <div class="rounded-xl p-2 bg-white/[0.03] border border-white/10 flex flex-col justify-between">
+                      <div class="flex items-center justify-between text-white/50 text-xs">
+                        <span>Student Group A</span>
+                        <span class="text-cyan-400">Miracast</span>
+                      </div>
+                      <div class="text-white font-semibold text-xs mt-0.5">Lab Experiment Data</div>
+                    </div>
+                    <div class="rounded-xl p-2 bg-white/[0.03] border border-white/10 flex flex-col justify-between">
+                      <div class="flex items-center justify-between text-white/50 text-xs">
+                        <span>Student Group B</span>
+                        <span class="text-emerald-400">Google Cast</span>
+                      </div>
+                      <div class="text-white font-semibold text-xs mt-0.5">3D Molecular Model</div>
+                    </div>
+                    <div class="rounded-xl p-2 bg-white/[0.03] border border-white/10 flex flex-col justify-between">
+                      <div class="flex items-center justify-between text-white/50 text-xs">
+                        <span>Doc Camera</span>
+                        <span class="text-purple-400">Live 4K</span>
+                      </div>
+                      <div class="text-white font-semibold text-xs mt-0.5">Microscope Specimen</div>
+                    </div>
+                  </div>
+                  <div class="text-white/40 text-xs flex justify-between pt-1 border-t border-white/5">
+                    <span>iOS, macOS, Windows, Android, ChromeOS</span>
+                    <span class="text-gold font-semibold">Teacher Moderated</span>
+                  </div>
+                </div>
+
+                <!-- View 3: Automated Lecture Capture Simulation -->
+                <div id="wbCaptureView" class="hidden relative w-full h-full flex flex-col justify-between p-2 font-mono text-xs">
+                  <div class="flex items-center justify-between border-b border-white/10 pb-2">
+                    <span class="text-white/80">AI Optical PTZ &amp; Lecture Archiving</span>
+                    <span class="text-cyan-400 font-semibold flex items-center gap-1.5">
+                      <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>
+                      REC &bull; 1080p 60FPS
+                    </span>
+                  </div>
+                  <div class="space-y-2 my-auto">
+                    <div class="p-2 rounded-xl bg-white/[0.03] border border-white/10 flex items-center justify-between">
+                      <span class="text-white/60">PTZ Optical Camera:</span>
+                      <span class="text-cyan-400 font-semibold">Auto-Frames Active Speaker</span>
+                    </div>
+                    <div class="p-2 rounded-xl bg-white/[0.03] border border-white/10 flex items-center justify-between">
+                      <span class="text-white/60">Ceiling Microphone:</span>
+                      <span class="text-emerald-400 font-semibold">Noise &amp; Echo Cancellation</span>
+                    </div>
+                    <div class="p-2 rounded-xl bg-white/[0.03] border border-white/10 flex items-center justify-between">
+                      <span class="text-white/60">Cloud Sync:</span>
+                      <span class="text-gold font-semibold">Google Classroom &bull; Canvas &bull; LMS</span>
+                    </div>
+                  </div>
+                  <div class="text-white/40 text-xs flex justify-between pt-1 border-t border-white/5">
+                    <span>Auto-uploads at the bell</span>
+                    <span class="text-emerald-400 font-semibold">Zero Teacher Overhead</span>
+                  </div>
+                </div>
+
               </div>
 
-              <!-- Telemetry Metrics Bar -->
-              <div class="relative z-10 pt-2 border-t border-white/10 flex items-center justify-between font-mono text-xs text-white/60">
-                <span>Pen Response: <strong class="text-emerald-400">&lt; 3 ms</strong></span>
-                <span class="text-gold">Anti-Glare Tough Glass</span>
+              <!-- Physical Build Specifications in Rounded Badges (matching Section 4 Kiosk style) -->
+              <div class="grid grid-cols-2 gap-2 pt-1 font-mono text-xs">
+                <div class="flex items-center gap-2 p-2 rounded-xl bg-white/[0.02] border border-white/[0.06] text-white/75">
+                  <span class="w-1.5 h-1.5 rounded-full bg-gold/70 shrink-0"></span>
+                  <span>Optical Zero-Bonding 4K Glass</span>
+                </div>
+                <div class="flex items-center gap-2 p-2 rounded-xl bg-white/[0.02] border border-white/[0.06] text-white/75">
+                  <span class="w-1.5 h-1.5 rounded-full bg-gold/70 shrink-0"></span>
+                  <span>Anti-Glare Etched Surface</span>
+                </div>
+                <div class="flex items-center gap-2 p-2 rounded-xl bg-white/[0.02] border border-white/[0.06] text-white/75">
+                  <span class="w-1.5 h-1.5 rounded-full bg-gold/70 shrink-0"></span>
+                  <span>Multi-Device Wireless Casting</span>
+                </div>
+                <div class="flex items-center gap-2 p-2 rounded-xl bg-white/[0.02] border border-white/[0.06] text-white/75">
+                  <span class="w-1.5 h-1.5 rounded-full bg-gold/70 shrink-0"></span>
+                  <span>AI PTZ Speaker Tracking</span>
+                </div>
               </div>
+            </div>
+
+            <!-- Telemetry Metrics Bar -->
+            <div class="pt-3.5 border-t border-white/10 font-mono text-xs text-white/55 flex justify-between">
+              <span>Classroom Displays: <strong class="text-white">Interactive Touch &amp; Pen</strong></span>
+              <span class="text-gold font-semibold">Wall &amp; Mobile Mounts</span>
             </div>
           </div>
 
-          <!-- Right: Hybrid Pedagogical Capabilities & Wireless Screen-Mirroring Matrix -->
-          <div class="lg:col-span-6 space-y-4">
-            <div class="glisse-glass rounded-[24px] p-6 bg-[#0a0a0f]/90 border border-white/10 hover:border-gold/30 transition-colors duration-200 space-y-3">
-              <h3 class="font-cinzel text-lg font-bold text-white">Wireless Screen Sharing from Any Device</h3>
-              <p class="text-sm text-white/70 font-lora leading-relaxed">
-                No cables or adapters needed. Teachers and students can share up to 4 laptops, iPads, or phones to the board at the same time with full teacher approval controls.
+          <!-- Right: Turnkey Smart Classroom Architecture -->
+          <div class="atlas-card glisse-glass rounded-[24px] p-6 sm:p-7 bg-[#09090e]/95 border border-white/15 flex flex-col justify-between space-y-5 shadow-2xl relative overflow-hidden">
+            <div class="glisse-glass-sheen absolute inset-x-0 top-0 h-28 pointer-events-none"></div>
+
+            <div class="relative z-10 space-y-5">
+              <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <h3 class="font-cinzel text-base font-semibold text-white tracking-wide">
+                  Turnkey Smart Classroom Architecture
+                </h3>
+                <span class="font-mono text-xs text-gold/80 flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse"></span>
+                  Single-OEM Package
+                </span>
+              </div>
+
+              <p class="font-lora text-sm text-white/70 leading-relaxed">
+                Everything required to transform traditional lecture halls and training rooms into collaborative digital learning spaces—architected, installed, and supported under one roof.
               </p>
-              <div class="pt-2 flex flex-wrap gap-2 text-xs font-mono">
-                <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-white/80">Apple AirPlay</span>
-                <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-white/80">Windows Miracast</span>
-                <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-white/80">Google Cast &bull; Android</span>
+
+              <!-- Editorial Solution Pillars with Hairline Dividers (Gemini Frontend Design standard: no nested card cages) -->
+              <div class="space-y-3.5 divide-y divide-white/10">
+                <div class="pt-2 first:pt-0 space-y-1">
+                  <div class="flex items-center justify-between font-mono text-xs">
+                    <span class="text-white font-semibold">Hardware Sizing &amp; Sightline Planning</span>
+                    <span class="text-gold">65″ to 98″ Panels</span>
+                  </div>
+                  <p class="font-lora text-sm text-white/60 leading-relaxed">
+                    We assess classroom dimensions, student sightlines, and ambient lighting to install the correct panel size on reinforced wall brackets or motorized mobile carts.
+                  </p>
+                </div>
+
+                <div class="pt-3.5 space-y-1">
+                  <div class="flex items-center justify-between font-mono text-xs">
+                    <span class="text-white font-semibold">Universal Wireless Collaboration</span>
+                    <span class="text-cyan-400">Zero Cables</span>
+                  </div>
+                  <p class="font-lora text-sm text-white/60 leading-relaxed">
+                    Cable-free casting across Windows, Mac, iPad, Android, and Chromebooks with integrated teacher moderation to prevent unapproved screen takeovers.
+                  </p>
+                </div>
+
+                <div class="pt-3.5 space-y-1">
+                  <div class="flex items-center justify-between font-mono text-xs">
+                    <span class="text-white font-semibold">Automated Capture &amp; Cloud Archiving</span>
+                    <span class="text-emerald-400">Zero Teacher Overhead</span>
+                  </div>
+                  <p class="font-lora text-sm text-white/60 leading-relaxed">
+                    AI-powered PTZ cameras track the instructor while beamforming ceiling mics capture student discussion, syncing automatically to your campus LMS.
+                  </p>
+                </div>
               </div>
             </div>
 
-            <div class="glisse-glass rounded-[24px] p-6 bg-[#0a0a0f]/90 border border-white/10 hover:border-gold/30 transition-colors duration-200 space-y-3">
-              <h3 class="font-cinzel text-lg font-bold text-white">Camera Follows Teacher &amp; Records Class</h3>
-              <p class="text-sm text-white/70 font-lora leading-relaxed">
-                The smart 4K camera automatically follows the teacher across the classroom. Clear ceiling microphones capture student questions and save the lesson to your school portal.
-              </p>
-              <div class="pt-2 text-xs font-mono text-white/60 border-t border-white/10 flex items-center justify-between">
-                <span>Uploads to Google Classroom, Canvas, Moodle</span>
-                <span class="text-gold font-bold">100% Automatic</span>
-              </div>
+            <!-- Bottom Telemetry & Deployment Assurance Bar -->
+            <div class="pt-3.5 border-t border-white/10 font-mono text-xs text-white/55 flex justify-between">
+              <span>Structured Cabling &amp; Faculty Training</span>
+              <span class="text-gold font-semibold">Direct OEM Coverage</span>
             </div>
           </div>
+        </div>
+
+        <!-- Consultation & Solution Discovery Strip -->
+        <div class="mt-8 pt-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+          <div class="space-y-1">
+            <p class="font-cinzel text-base text-white font-semibold">
+              Looking to modernize your classrooms or corporate training facilities?
+            </p>
+            <p class="font-lora text-sm text-white/60">
+              Our educational technology specialists assess classroom dimensions, acoustics, and network infrastructure to curate the ideal interactive displays.
+            </p>
+          </div>
+          <a
+            href="connect.html?topic=smart-classroom-quote"
+            class="atlas-card-btn shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-mono text-xs font-semibold text-white bg-white/5 border border-white/15 hover:border-gold hover:text-gold transition-all duration-300"
+          >
+            <span>Plan Classroom Upgrade</span>
+            <span class="text-gold">&rarr;</span>
+          </a>
         </div>
       </section>
 
