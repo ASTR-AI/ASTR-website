@@ -2888,6 +2888,7 @@ export function initAtlasLabSection() {
   });
 
   if (prefersReducedMotion) {
+    section.classList.add('atlas-revealed');
     words.forEach((w) => {
       w.style.opacity = '1';
       w.style.transform = 'none';
@@ -2915,69 +2916,82 @@ export function initAtlasLabSection() {
 
   let hasEntered = false;
 
+  const revealSection = () => {
+    if (hasEntered) return;
+    hasEntered = true;
+
+    // 0. Smoothly reveal the entire section and aura bloom
+    section.classList.add('atlas-revealed');
+
+    // 1. Headline words rise first (staggered)
+    words.forEach((word, idx) => {
+      word.animate(
+        [
+          { opacity: 0, transform: 'translateY(16px)' },
+          { opacity: 1, transform: 'translateY(0)' },
+        ],
+        {
+          duration: 650,
+          delay: idx * 45,
+          easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+          fill: 'forwards',
+        }
+      );
+    });
+
+    // 2. Bento cards fade and rise with 90ms stagger
+    cards.forEach((card, idx) => {
+      const cardAnim = card.animate(
+        [
+          { opacity: 0, transform: 'translateY(24px)' },
+          { opacity: 1, transform: 'translateY(0)' },
+        ],
+        {
+          duration: 750,
+          delay: 180 + idx * 90,
+          easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+          fill: 'forwards',
+        }
+      );
+
+      // 3. SVG strokes draw in once as cards appear
+      cardAnim.onfinish = () => {
+        card.querySelectorAll('.atlas-draw-stroke').forEach((path) => {
+          try {
+            const len = path.getTotalLength ? path.getTotalLength() : 800;
+            path.animate(
+              [{ strokeDashoffset: len }, { strokeDashoffset: 0 }],
+              {
+                duration: 1200,
+                easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+                fill: 'forwards',
+              }
+            );
+          } catch {
+            path.style.strokeDashoffset = '0';
+          }
+        });
+      };
+    });
+  };
+
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting && !hasEntered) {
-          hasEntered = true;
-
-          // 1. Headline words rise first (staggered)
-          words.forEach((word, idx) => {
-            word.animate(
-              [
-                { opacity: 0, transform: 'translateY(16px)' },
-                { opacity: 1, transform: 'translateY(0)' },
-              ],
-              {
-                duration: 650,
-                delay: idx * 45,
-                easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
-                fill: 'forwards',
-              }
-            );
-          });
-
-          // 2. Bento cards fade and rise with 90ms stagger
-          cards.forEach((card, idx) => {
-            const cardAnim = card.animate(
-              [
-                { opacity: 0, transform: 'translateY(24px)' },
-                { opacity: 1, transform: 'translateY(0)' },
-              ],
-              {
-                duration: 750,
-                delay: 200 + idx * 90,
-                easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
-                fill: 'forwards',
-              }
-            );
-
-            // 3. SVG strokes draw in once as cards appear
-            cardAnim.onfinish = () => {
-              card.querySelectorAll('.atlas-draw-stroke').forEach((path) => {
-                try {
-                  const len = path.getTotalLength ? path.getTotalLength() : 800;
-                  path.animate(
-                    [{ strokeDashoffset: len }, { strokeDashoffset: 0 }],
-                    {
-                      duration: 1200,
-                      easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)',
-                      fill: 'forwards',
-                    }
-                  );
-                } catch {
-                  path.style.strokeDashoffset = '0';
-                }
-              });
-            };
-          });
-
+        if (entry.isIntersecting) {
+          revealSection();
           observer.unobserve(section);
         }
       });
     },
-    { threshold: 0.15 }
+    { threshold: 0.08 }
   );
+
+  observer.observe(section);
+
+  if (typeof window !== 'undefined' && window.location.hash === '#compute') {
+    revealSection();
+  }
 
   observer.observe(section);
 }

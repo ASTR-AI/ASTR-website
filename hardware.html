@@ -367,37 +367,49 @@
         </div>
       </div>
 
+      <!-- ====== ARCHITECTURAL BUILDUP & AMBIENT HORIZON ====== -->
+      <div class="relative py-14 sm:py-20 md:py-28 flex flex-col items-center justify-center overflow-hidden pointer-events-none select-none" aria-hidden="true">
+        <div class="w-full max-w-[640px] h-[1px] bg-gradient-to-r from-transparent via-white/15 to-transparent"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[380px] h-[90px] bg-[radial-gradient(ellipse_at_center,rgba(230,205,153,0.08)_0%,transparent_75%)] blur-2xl"></div>
+      </div>
+
       <!-- ====== 2. SECTION 01: COMPUTE & SERVERS (HIGH-PERFORMANCE COMPUTE) ====== -->
       <section
         id="compute"
-        class="scroll-mt-36 container max-w-[1300px] mx-auto px-5 sm:px-8 md:px-12 mb-20 md:mb-28"
+        class="scroll-mt-36 container max-w-[1300px] mx-auto px-5 sm:px-8 md:px-12 mb-24 md:mb-36"
       >
-        <div class="atlas-lab-section" aria-label="High-Performance Compute Solutions">
-          <!-- Header: Centered serif headline and two small mono buttons -->
-          <header class="atlas-header">
+        <div class="atlas-lab-section relative" aria-label="High-Performance Compute Solutions">
+          <!-- Ambient Lighting Aura Backdrop -->
+          <div class="atlas-stage-aura" aria-hidden="true"></div>
+
+          <!-- Header: Simple Solutions Positioning -->
+          <header class="atlas-header relative z-10">
             <h2 class="atlas-headline font-cinzel">
-              <span class="atlas-word italic font-serif text-gold">HPC.</span>
-              <span class="atlas-word">Turnkey</span>
-              <span class="atlas-word">Desktops,</span>
-              <span class="atlas-word">Workstations</span>
-              <span class="atlas-word">&amp;</span>
+              <span class="atlas-word italic font-serif text-gold">Compute.</span>
+              <span class="atlas-word">One</span>
+              <span class="atlas-word">Tailored</span>
+              <span class="atlas-word">Solution</span>
+              <span class="atlas-word">From</span>
               <span class="atlas-word-break"></span>
-              <span class="atlas-word">Dedicated</span>
-              <span class="atlas-word">GPU</span>
-              <span class="atlas-word">Clusters</span>
+              <span class="atlas-word">One</span>
+              <span class="atlas-word">Leading</span>
+              <span class="atlas-word">OEM</span>
             </h2>
+            <p class="text-sm md:text-base text-white/70 font-lora max-w-2xl mx-auto mb-8 leading-relaxed">
+              We assess your unique requirements and deliver one cohesive, standardized computing solution from a single trusted OEM (such as HP, Dell, or Acer)—fully configured, installed, and backed by direct manufacturer warranty.
+            </p>
             <div class="atlas-header-buttons">
-              <a href="connect.html?topic=compute-specs" class="atlas-btn atlas-btn-light">CONFIGURE COMPUTE &rarr;</a>
+              <a href="connect.html?topic=compute-quote" class="atlas-btn atlas-btn-light">GET HARDWARE ESTIMATE &rarr;</a>
               <a href="connect.html?topic=compute-consultation" class="atlas-btn atlas-btn-dark">BOOK ARCHITECTURE CALL</a>
             </div>
           </header>
 
-          <!-- Bento Grid: 4 graphite cards -->
+          <!-- Bento Grid: 4 Curated Solution Cards -->
           <div class="atlas-bento">
 
-            <!-- 1. GPU Supercomputing Clusters (Wide full-width row: panel on left, copy on right) -->
+            <!-- 1. Dedicated GPU Servers & AI Clusters (Wide full-width row: panel on left, copy on right) -->
             <article class="atlas-card atlas-card-wide atlas-card-environments" data-card-index="0">
-              <!-- Left: Inner Panel with Diamond Interconnect Diagram -->
+              <!-- Left: Inner Panel with Solution Process Diagram -->
               <div class="atlas-panel-wrapper">
                 <div class="atlas-panel-drift"></div>
                 <div class="atlas-panel-content">
@@ -407,7 +419,7 @@
                     fill="none"
                     xmlns="http://www.w3.org/2000/svg"
                     role="img"
-                    aria-label="High-speed GPU cluster interconnect fabric topology"
+                    aria-label="Tailored single-OEM delivery cycle"
                   >
                     <!-- Coordinate Grid Background -->
                     <defs>
@@ -421,58 +433,55 @@
                     </defs>
                     <rect width="100%" height="100%" fill="url(#envGridCompute)" />
 
-                    <!-- Center: Small × mark and radial guide -->
-                    <circle cx="270" cy="160" r="38" stroke="rgba(230, 205, 153, 0.12)" stroke-width="1" stroke-dasharray="2 4" />
+                    <!-- Center: Core Solutions Hub -->
+                    <circle cx="270" cy="160" r="42" stroke="rgba(230, 205, 153, 0.15)" stroke-width="1" stroke-dasharray="2 4" />
                     <path d="M 265 155 L 275 165 M 275 155 L 265 165" stroke="#e6cd99" stroke-width="1.5" stroke-linecap="round" />
-                    <text x="270" y="180" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" fill="rgba(230,205,153,0.6)" letter-spacing="0.1em">NVLINK FABRIC</text>
+                    <text x="270" y="176" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" font-weight="600" fill="#e6cd99" letter-spacing="0.08em">ONE UNIFIED OEM</text>
+                    <text x="270" y="188" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="7.5" fill="rgba(255,255,255,0.4)">Tailored to You</text>
 
-                    <!-- Diamond Interconnect Loop Strokes (Draw in once) -->
-                    <!-- Top (270, 52) -> Right (424, 160) -->
-                    <path class="atlas-draw-stroke" d="M 326 52 L 424 136" stroke="url(#diamondLineGradCompute)" stroke-width="1.25" stroke-linecap="round" />
+                    <!-- Connecting Process Flow Lines -->
+                    <path class="atlas-draw-stroke" d="M 336 52 L 424 136" stroke="url(#diamondLineGradCompute)" stroke-width="1.25" stroke-linecap="round" />
                     <polygon points="424,136 414,130 420,123" fill="rgba(230,205,153,0.6)" />
 
-                    <!-- Right (424, 160) -> Bottom (270, 268) -->
-                    <path class="atlas-draw-stroke" d="M 424 184 L 326 268" stroke="url(#diamondLineGradCompute)" stroke-width="1.25" stroke-linecap="round" />
-                    <polygon points="326,268 338,266 333,257" fill="rgba(230,205,153,0.6)" />
+                    <path class="atlas-draw-stroke" d="M 424 184 L 336 268" stroke="url(#diamondLineGradCompute)" stroke-width="1.25" stroke-linecap="round" />
+                    <polygon points="336,268 348,266 343,257" fill="rgba(230,205,153,0.6)" />
 
-                    <!-- Bottom (270, 268) -> Left (116, 160) -->
-                    <path class="atlas-draw-stroke" d="M 214 268 L 116 184" stroke="url(#diamondLineGradCompute)" stroke-width="1.25" stroke-linecap="round" />
+                    <path class="atlas-draw-stroke" d="M 204 268 L 116 184" stroke="url(#diamondLineGradCompute)" stroke-width="1.25" stroke-linecap="round" />
                     <polygon points="116,184 128,190 122,197" fill="rgba(230,205,153,0.6)" />
 
-                    <!-- Left (116, 160) -> Top (270, 52) -->
-                    <path class="atlas-draw-stroke" d="M 116 136 L 214 52" stroke="url(#diamondLineGradCompute)" stroke-width="1.25" stroke-linecap="round" />
-                    <polygon points="214,52 202,54 207,63" fill="rgba(230,205,153,0.6)" />
+                    <path class="atlas-draw-stroke" d="M 116 136 L 204 52" stroke="url(#diamondLineGradCompute)" stroke-width="1.25" stroke-linecap="round" />
+                    <polygon points="204,52 192,54 197,63" fill="rgba(230,205,153,0.6)" />
 
-                    <!-- Top Node: GPU NODE 01 (H100) -->
-                    <g transform="translate(204, 30)">
-                      <rect width="132" height="44" rx="8" fill="#141718" stroke="rgba(230, 205, 153, 0.25)" stroke-width="1" />
+                    <!-- Step 1: Requirements -->
+                    <g transform="translate(196, 30)">
+                      <rect width="148" height="44" rx="8" fill="#141718" stroke="rgba(230, 205, 153, 0.25)" stroke-width="1" />
                       <circle cx="16" cy="22" r="3" fill="#e6cd99" />
-                      <text x="26" y="19" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600" fill="#FFFFFF" letter-spacing="0.06em">GPU NODE 01</text>
-                      <text x="26" y="32" font-family="'JetBrains Mono', monospace" font-size="8" fill="rgba(255,255,255,0.5)">8x H100 SXM5 80GB</text>
+                      <text x="26" y="19" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="600" fill="#FFFFFF" letter-spacing="0.04em">01. REQUIREMENTS</text>
+                      <text x="26" y="32" font-family="'JetBrains Mono', monospace" font-size="8" fill="rgba(255,255,255,0.5)">Workload &amp; Sizing</text>
                     </g>
 
-                    <!-- Right Node: GPU NODE 02 (H100) -->
-                    <g transform="translate(362, 138)">
-                      <rect width="132" height="44" rx="8" fill="#141718" stroke="rgba(230, 205, 153, 0.25)" stroke-width="1" />
+                    <!-- Step 2: OEM Selection -->
+                    <g transform="translate(352, 138)">
+                      <rect width="148" height="44" rx="8" fill="#141718" stroke="rgba(230, 205, 153, 0.25)" stroke-width="1" />
                       <circle cx="16" cy="22" r="3" fill="#e6cd99" />
-                      <text x="26" y="19" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600" fill="#FFFFFF" letter-spacing="0.06em">GPU NODE 02</text>
-                      <text x="26" y="32" font-family="'JetBrains Mono', monospace" font-size="8" fill="rgba(255,255,255,0.5)">8x H100 SXM5 80GB</text>
+                      <text x="26" y="19" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="600" fill="#FFFFFF" letter-spacing="0.04em">02. OEM SELECTION</text>
+                      <text x="26" y="32" font-family="'JetBrains Mono', monospace" font-size="8" fill="rgba(255,255,255,0.5)">Single OEM (HP/Dell/Acer)</text>
                     </g>
 
-                    <!-- Bottom Node: GPU NODE 03 (A100) -->
-                    <g transform="translate(204, 246)">
-                      <rect width="132" height="44" rx="8" fill="#141718" stroke="rgba(255, 255, 255, 0.16)" stroke-width="1" />
+                    <!-- Step 3: Configuration -->
+                    <g transform="translate(196, 246)">
+                      <rect width="148" height="44" rx="8" fill="#141718" stroke="rgba(255, 255, 255, 0.16)" stroke-width="1" />
                       <circle cx="16" cy="22" r="3" fill="#34D399" />
-                      <text x="26" y="19" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600" fill="#FFFFFF" letter-spacing="0.06em">GPU NODE 03</text>
-                      <text x="26" y="32" font-family="'JetBrains Mono', monospace" font-size="8" fill="rgba(255,255,255,0.5)">4x A100 PCIe 80GB</text>
+                      <text x="26" y="19" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="600" fill="#FFFFFF" letter-spacing="0.04em">03. CONFIGURATION</text>
+                      <text x="26" y="32" font-family="'JetBrains Mono', monospace" font-size="8" fill="rgba(255,255,255,0.5)">OS &amp; NVIDIA GPU Drivers</text>
                     </g>
 
-                    <!-- Left Node: GPU NODE 04 (L40S) -->
-                    <g transform="translate(46, 138)">
-                      <rect width="132" height="44" rx="8" fill="#141718" stroke="rgba(255, 255, 255, 0.16)" stroke-width="1" />
+                    <!-- Step 4: Turnkey Deployment -->
+                    <g transform="translate(38, 138)">
+                      <rect width="148" height="44" rx="8" fill="#141718" stroke="rgba(255, 255, 255, 0.16)" stroke-width="1" />
                       <circle cx="16" cy="22" r="3" fill="#38BDF8" />
-                      <text x="26" y="19" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600" fill="#FFFFFF" letter-spacing="0.06em">GPU NODE 04</text>
-                      <text x="26" y="32" font-family="'JetBrains Mono', monospace" font-size="8" fill="rgba(255,255,255,0.5)">2x L40S PCIe 48GB</text>
+                      <text x="26" y="19" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="600" fill="#FFFFFF" letter-spacing="0.04em">04. ON-SITE SETUP</text>
+                      <text x="26" y="32" font-family="'JetBrains Mono', monospace" font-size="8" fill="rgba(255,255,255,0.5)">Turnkey &amp; Single Warranty</text>
                     </g>
                   </svg>
                 </div>
@@ -480,72 +489,76 @@
 
               <!-- Right: Copy -->
               <div class="atlas-copy-wrapper">
-                <h3 class="atlas-card-title font-cinzel"><span class="italic text-gold">GPU</span> Supercomputing Clusters</h3>
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded bg-gold/10 border border-gold/25 font-mono text-[10px] text-gold uppercase tracking-wider font-semibold">Tailored Solution</span>
+                </div>
+                <h3 class="atlas-card-title font-cinzel"><span class="italic text-gold">GPU</span> Systems &amp; AI Compute</h3>
                 <p class="atlas-card-desc font-lora">
-                  Multi-node liquid-cooled 42U server racks equipped with NVIDIA H100, A100 &amp; L40S accelerators for local AI fine-tuning and heavy simulation.
+                  We assess your specific AI and simulation workloads to deliver one unified GPU computing solution from a single leading OEM (such as Dell, HP, or Acer) powered by NVIDIA H100, A100, or L40S processors.
                 </p>
                 <ul class="atlas-points-list">
                   <li class="atlas-point-item">
-                    <span class="atlas-point-num font-mono">11.</span>
-                    <span class="atlas-point-text font-lora">High-density 42U rack enclosures delivering 400+ TFLOPS local throughput.</span>
+                    <span class="atlas-point-num font-mono">01.</span>
+                    <span class="atlas-point-text font-lora">In-depth assessment of your compute and memory requirements.</span>
                   </li>
                   <li class="atlas-point-item">
-                    <span class="atlas-point-num font-mono">12.</span>
-                    <span class="atlas-point-text font-lora">Eliminate monthly cloud bills with 100% data sovereignty and on-premise security.</span>
+                    <span class="atlas-point-num font-mono">02.</span>
+                    <span class="atlas-point-text font-lora">One unified OEM platform selected for seamless compatibility—never a mixed patchwork.</span>
                   </li>
                   <li class="atlas-point-item">
-                    <span class="atlas-point-num font-mono">13.</span>
-                    <span class="atlas-point-text font-lora">High-speed NVLink mesh backbones paired with dual N+1 online UPS backup power.</span>
+                    <span class="atlas-point-num font-mono">03.</span>
+                    <span class="atlas-point-text font-lora">Fully pre-configured, installed on-site, and covered by direct manufacturer warranty.</span>
                   </li>
                 </ul>
-                <a href="connect.html?topic=compute-clusters" class="atlas-card-btn font-mono">EXPLORE GPU RACKS &rarr;</a>
+                <div class="pt-2 flex flex-wrap items-center gap-3">
+                  <a href="connect.html?topic=compute-clusters" class="atlas-card-btn font-mono">EXPLORE GPU SYSTEMS &rarr;</a>
+                  <span class="font-mono text-[11px] text-white/40">OEMs: Dell &bull; HP &bull; Acer &bull; NVIDIA</span>
+                </div>
               </div>
             </article>
 
             <!-- 2. Engineering Workstations (Side-by-side with Enterprise Desktops) -->
             <article class="atlas-card atlas-card-half atlas-card-evaluations" data-card-index="1">
-              <!-- Inner Panel: Workstation Telemetry & Benchmark Matrix -->
+              <!-- Inner Panel: Workstation Solution Matrix -->
               <div class="atlas-panel-wrapper">
                 <div class="atlas-panel-drift"></div>
                 <div class="atlas-panel-content">
                   <div class="atlas-eval-panel-inner">
-                    <!-- Hardware Selector Bar -->
                     <div class="atlas-eval-picker-bar">
                       <div class="atlas-eval-picker-text font-mono">
                         <span class="atlas-status-dot"></span>
-                        <span>rig://precision-workstation-01</span>
+                        <span>Single OEM Selection</span>
                       </div>
-                      <span class="atlas-eval-action-bar font-mono">BENCHMARK &rarr;</span>
+                      <span class="atlas-eval-action-bar font-mono">STANDARDIZED</span>
                     </div>
 
-                    <!-- Faint Results List -->
                     <div class="atlas-eval-results-list">
                       <div class="atlas-eval-result-row">
-                        <span class="atlas-eval-bench-name font-mono">SolidWorks Assembly (Large)</span>
+                        <span class="atlas-eval-bench-name font-mono">3D Modeling &amp; CAD</span>
                         <div class="atlas-eval-score-wrap">
-                          <span class="atlas-eval-score font-mono">120 FPS</span>
-                          <span class="atlas-eval-delta font-mono">Smooth Viewport</span>
+                          <span class="atlas-eval-score font-mono">Smooth &amp; Fast</span>
+                          <span class="atlas-eval-delta font-mono">Full Support</span>
                         </div>
                       </div>
                       <div class="atlas-eval-result-row">
-                        <span class="atlas-eval-bench-name font-mono">Blender Cycles Benchmark</span>
+                        <span class="atlas-eval-bench-name font-mono">Engineering Simulation</span>
                         <div class="atlas-eval-score-wrap">
-                          <span class="atlas-eval-score font-mono">14,820 pts</span>
-                          <span class="atlas-eval-delta font-mono">+34% vs Stock</span>
+                          <span class="atlas-eval-score font-mono">GPU Powered</span>
+                          <span class="atlas-eval-delta font-mono">High Speed</span>
                         </div>
                       </div>
                       <div class="atlas-eval-result-row">
-                        <span class="atlas-eval-bench-name font-mono">AutoCAD 3D Simulation</span>
+                        <span class="atlas-eval-bench-name font-mono">Standardized Hardware</span>
                         <div class="atlas-eval-score-wrap">
-                          <span class="atlas-eval-score font-mono">Zero Lag</span>
-                          <span class="atlas-eval-delta font-mono">ECC Stable</span>
+                          <span class="atlas-eval-score font-mono">Single Brand</span>
+                          <span class="atlas-eval-delta font-mono">Easy Upgrades</span>
                         </div>
                       </div>
                       <div class="atlas-eval-result-row">
-                        <span class="atlas-eval-bench-name font-mono">Compilation &amp; Code Builds</span>
+                        <span class="atlas-eval-bench-name font-mono">Manufacturer Warranty</span>
                         <div class="atlas-eval-score-wrap">
-                          <span class="atlas-eval-score font-mono">2.8 min</span>
-                          <span class="atlas-eval-delta font-mono">-48% Build Time</span>
+                          <span class="atlas-eval-score font-mono">3-Year On-Site</span>
+                          <span class="atlas-eval-delta font-mono">Direct Support</span>
                         </div>
                       </div>
                     </div>
@@ -555,31 +568,36 @@
 
               <!-- Copy -->
               <div class="atlas-copy-wrapper">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded bg-white/5 border border-white/10 font-mono text-[10px] text-white/70 uppercase tracking-wider">High-End Engineering</span>
+                </div>
                 <h3 class="atlas-card-title font-cinzel">Engineering Workstations</h3>
                 <p class="atlas-card-desc font-lora">
-                  Custom multi-core engineering workstation rigs configured for heavy CAD, 3D simulation, SolidWorks, and Blender rendering.
+                  For CAD, 3D simulation, and engineering teams, we supply a standardized workstation fleet from one dedicated OEM (such as HP, Dell, or Acer) tailored to your software.
                 </p>
                 <ul class="atlas-points-list">
                   <li class="atlas-point-item">
                     <span class="atlas-point-num font-mono">21.</span>
-                    <span class="atlas-point-text font-lora">Intel Xeon &amp; AMD Threadripper CPUs with ECC high-frequency DDR5 memory.</span>
+                    <span class="atlas-point-text font-lora">Hardware sized precisely to the software your engineers run every day.</span>
                   </li>
                   <li class="atlas-point-item">
                     <span class="atlas-point-num font-mono">22.</span>
-                    <span class="atlas-point-text font-lora">Dual 4K color-calibrated monitor arrays with zero viewport lag in complex assemblies.</span>
+                    <span class="atlas-point-text font-lora">One standardized OEM platform simplifies IT management, drivers, and servicing.</span>
                   </li>
                   <li class="atlas-point-item">
                     <span class="atlas-point-num font-mono">23.</span>
-                    <span class="atlas-point-text font-lora">Acoustically tuned silent chassis engineered for 24/7 sustained thermal workloads.</span>
+                    <span class="atlas-point-text font-lora">Supplied complete with high-resolution monitors, desk setup, and on-site support.</span>
                   </li>
                 </ul>
-                <a href="connect.html?topic=compute-workstations" class="atlas-card-btn font-mono">CUSTOMIZE WORKSTATION &rarr;</a>
+                <div class="pt-2">
+                  <a href="connect.html?topic=compute-workstations" class="atlas-card-btn font-mono">VIEW WORKSTATIONS &rarr;</a>
+                </div>
               </div>
             </article>
 
             <!-- 3. Enterprise Desktops (Side-by-side with Engineering Workstations) -->
             <article class="atlas-card atlas-card-half atlas-card-training" data-card-index="2">
-              <!-- Inner Panel: Thermal & Efficiency Telemetry Curve -->
+              <!-- Inner Panel: Fleet Deployment Telemetry -->
               <div class="atlas-panel-wrapper">
                 <div class="atlas-panel-drift"></div>
                 <div class="atlas-panel-content">
@@ -589,7 +607,7 @@
                     fill="none"
                     xmlns="http://www.w3.org/2000/svg"
                     role="img"
-                    aria-label="Power efficiency and thermal curve chart"
+                    aria-label="Desktop computer fleet deployment rollout"
                   >
                     <defs>
                       <linearGradient id="curveGradientCompute" x1="0" y1="0" x2="0" y2="1">
@@ -611,22 +629,22 @@
                     <line x1="420" y1="50" x2="420" y2="200" stroke="rgba(255,255,255,0.04)" stroke-dasharray="2 3" />
 
                     <!-- Axis Labels -->
-                    <text x="44" y="34" font-family="'JetBrains Mono', monospace" font-size="10" fill="rgba(255,255,255,0.7)" letter-spacing="0.05em">Efficiency &amp; Thermals</text>
-                    <text x="340" y="34" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#e6cd99" letter-spacing="0.05em">92% GOLD PEAK</text>
+                    <text x="44" y="34" font-family="'JetBrains Mono', monospace" font-size="10" fill="rgba(255,255,255,0.7)" letter-spacing="0.05em">Uniform Fleet Rollout</text>
+                    <text x="320" y="34" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#e6cd99" letter-spacing="0.05em">SINGLE OEM PLATFORM</text>
 
-                    <text x="44" y="218" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="rgba(255,255,255,0.4)">0% (Idle)</text>
-                    <text x="138" y="218" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="rgba(255,255,255,0.4)">25%</text>
-                    <text x="232" y="218" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="rgba(255,255,255,0.4)">50%</text>
-                    <text x="326" y="218" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="rgba(255,255,255,0.4)">75%</text>
-                    <text x="420" y="218" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="rgba(255,255,255,0.4)">100% (Peak)</text>
+                    <text x="44" y="218" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="rgba(255,255,255,0.4)">Requirements</text>
+                    <text x="138" y="218" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="rgba(255,255,255,0.4)">Software Setup</text>
+                    <text x="232" y="218" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="rgba(255,255,255,0.4)">Delivery</text>
+                    <text x="326" y="218" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="rgba(255,255,255,0.4)">Desk Setup</text>
+                    <text x="420" y="218" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="rgba(255,255,255,0.4)">Ready to Use</text>
 
-                    <!-- Gradient Area Beneath Curve -->
+                    <!-- Gradient Area -->
                     <path
                       d="M 44 195 L 68 188 L 88 190 L 110 176 L 132 178 L 154 152 L 176 156 L 198 126 L 220 132 L 244 102 L 268 108 L 292 84 L 316 88 L 340 68 L 364 72 L 388 58 L 412 60 L 420 54 L 420 200 L 44 200 Z"
                       fill="url(#curveGradientCompute)"
                     />
 
-                    <!-- Steady Efficiency Curve Rising Left to Right -->
+                    <!-- Stepped Trajectory Line -->
                     <path
                       class="atlas-draw-stroke"
                       d="M 44 195 L 68 188 L 88 190 L 110 176 L 132 178 L 154 152 L 176 156 L 198 126 L 220 132 L 244 102 L 268 108 L 292 84 L 316 88 L 340 68 L 364 72 L 388 58 L 412 60 L 420 54"
@@ -636,7 +654,6 @@
                       stroke-linecap="round"
                     />
 
-                    <!-- Endpoint Active Marker -->
                     <circle cx="420" cy="54" r="3" fill="#e6cd99" />
                     <circle cx="420" cy="54" r="7" stroke="rgba(230,205,153,0.4)" stroke-width="1" />
                   </svg>
@@ -645,94 +662,105 @@
 
               <!-- Copy -->
               <div class="atlas-copy-wrapper">
-                <h3 class="atlas-card-title font-cinzel">Enterprise Desktops</h3>
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded bg-white/5 border border-white/10 font-mono text-[10px] text-white/70 uppercase tracking-wider">Offices, Schools &amp; Labs</span>
+                </div>
+                <h3 class="atlas-card-title font-cinzel">Commercial Desktops &amp; PC Fleets</h3>
                 <p class="atlas-card-desc font-lora">
-                  Standardized, high-reliability commercial desktop fleets and mini-PCs engineered for corporate offices and technical teams.
+                  For corporate offices, universities, and training computer labs, we supply and deploy standardized desktop fleets from a single OEM platform (such as Dell, HP, or Acer).
                 </p>
                 <ul class="atlas-points-list">
                   <li class="atlas-point-item">
                     <span class="atlas-point-num font-mono">31.</span>
-                    <span class="atlas-point-text font-lora">Turnkey mass deployment with unified OS imaging and enterprise device management.</span>
+                    <span class="atlas-point-text font-lora">Bulk institutional pricing with direct manufacturer discounts.</span>
                   </li>
                   <li class="atlas-point-item">
                     <span class="atlas-point-num font-mono">32.</span>
-                    <span class="atlas-point-text font-lora">High-efficiency 80-Plus Gold power delivery with ultra-quiet thermal fans.</span>
+                    <span class="atlas-point-text font-lora">Uniform fleet setup from one chosen OEM makes IT maintenance effortless.</span>
                   </li>
                   <li class="atlas-point-item">
                     <span class="atlas-point-num font-mono">33.</span>
-                    <span class="atlas-point-text font-lora">Full lifecycle support, on-site installation, and 3-year enterprise hardware warranty.</span>
+                    <span class="atlas-point-text font-lora">Delivered ready to use with operating systems pre-installed and 3-year warranty.</span>
                   </li>
                 </ul>
-                <a href="connect.html?topic=compute-desktops" class="atlas-card-btn font-mono">FLEET SPECIFICATIONS &rarr;</a>
+                <div class="pt-2">
+                  <a href="connect.html?topic=compute-desktops" class="atlas-card-btn font-mono">REQUEST DESKTOP QUOTE &rarr;</a>
+                </div>
               </div>
             </article>
 
-            <!-- 4. Private NVMe Storage & Fabrics (Wide full-width row, Mirrored: copy on left, panel on right) -->
+            <!-- 4. Turnkey Procurement & Storage Fabrics (Wide full-width row, Mirrored: copy on left, panel on right) -->
             <article class="atlas-card atlas-card-wide atlas-card-inference" data-card-index="3">
               <!-- Left: Copy (Mirrored position on desktop) -->
               <div class="atlas-copy-wrapper">
-                <h3 class="atlas-card-title font-cinzel">Private NVMe Storage &amp; Fabrics</h3>
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded bg-gold/10 border border-gold/25 font-mono text-[10px] text-gold uppercase tracking-wider font-semibold">End-to-End Service</span>
+                </div>
+                <h3 class="atlas-card-title font-cinzel">Turnkey Setup &amp; Lifecycle Care</h3>
                 <p class="atlas-card-desc font-lora">
-                  Central on-premise server cabinets with ultra-fast NVMe storage pools, redundant NAS backups, and isolated fiber networks.
+                  From initial requirement sizing to procurement from your selected OEM, desk installation, shared storage, and battery backup, we take care of the entire rollout.
                 </p>
                 <ul class="atlas-points-list">
                   <li class="atlas-point-item">
                     <span class="atlas-point-num font-mono">41.</span>
-                    <span class="atlas-point-text font-lora">Sub-millisecond PCIe Gen5 NVMe storage pools delivering up to 64 GB/s local bandwidth.</span>
+                    <span class="atlas-point-text font-lora">A single point of contact for consulting, OEM delivery, and warranty calls.</span>
                   </li>
                   <li class="atlas-point-item">
                     <span class="atlas-point-num font-mono">42.</span>
-                    <span class="atlas-point-text font-lora">Automated nightly snapshots with off-site mirrored NAS data redundancy.</span>
+                    <span class="atlas-point-text font-lora">Central shared storage and automated backups tailored to your team.</span>
                   </li>
                   <li class="atlas-point-item">
                     <span class="atlas-point-num font-mono">43.</span>
-                    <span class="atlas-point-text font-lora">Dual N+1 online UPS backup battery banks for seamless power outage protection.</span>
+                    <span class="atlas-point-text font-lora">Battery backup power systems to protect your equipment from power cuts.</span>
                   </li>
                 </ul>
-                <a href="connect.html?topic=compute-storage" class="atlas-card-btn font-mono">CONFIGURE STORAGE FABRIC &rarr;</a>
+                <div class="pt-2 flex flex-wrap items-center gap-3">
+                  <a href="connect.html?topic=compute-turnkey" class="atlas-card-btn font-mono">GET TURNKEY ESTIMATE &rarr;</a>
+                  <span class="font-mono text-[11px] text-white/40">Free on-site assessment &bull; Commercial SLA</span>
+                </div>
               </div>
 
-              <!-- Right: Inner Panel with Stacked Storage Array Rows -->
+              <!-- Right: Inner Panel with Solution Architecture Stack -->
               <div class="atlas-panel-wrapper">
                 <div class="atlas-panel-drift"></div>
                 <div class="atlas-panel-content">
                   <div class="atlas-infer-panel-inner">
-                    <!-- Row 1: NVMe High-Speed Array -->
+                    <!-- Row 1: High-Speed Enterprise Storage -->
                     <div class="atlas-infer-row">
                       <div class="atlas-infer-id-group">
                         <span class="atlas-status-dot"></span>
-                        <span class="atlas-infer-id font-mono">cluster-nvme-pool-01</span>
-                        <span class="atlas-lora-tag font-mono">Gen5 U.2 NVMe (128TB)</span>
+                        <span class="atlas-infer-id font-mono">Central Storage System</span>
+                        <span class="atlas-lora-tag font-mono">Unified OEM Platform</span>
                       </div>
                       <div class="atlas-infer-metrics font-mono">
-                        <span class="atlas-metric-pill">64 GB/s Bandwidth</span>
-                        <span>0.18ms p99</span>
+                        <span class="atlas-metric-pill">Fast Shared Access</span>
+                        <span>High Speed</span>
                       </div>
                     </div>
 
-                    <!-- Row 2: Enterprise Mirrored NAS -->
+                    <!-- Row 2: Automated NAS Redundancy -->
                     <div class="atlas-infer-row">
                       <div class="atlas-infer-id-group">
                         <span class="atlas-status-dot"></span>
-                        <span class="atlas-infer-id font-mono">backup-nas-vault-02</span>
-                        <span class="atlas-lora-tag font-mono">RAID-Z2 Redundant (500TB)</span>
+                        <span class="atlas-infer-id font-mono">Automated Daily Backups</span>
+                        <span class="atlas-lora-tag font-mono">Secure Vault</span>
                       </div>
                       <div class="atlas-infer-metrics font-mono">
-                        <span class="atlas-metric-pill">Mirrored Local Backup</span>
-                        <span>10GbE SFP+</span>
+                        <span class="atlas-metric-pill">Zero Data Loss</span>
+                        <span>Auto-Sync</span>
                       </div>
                     </div>
 
-                    <!-- Row 3: Dual N+1 Online UPS Power -->
+                    <!-- Row 3: Dual Online UPS Battery Protection -->
                     <div class="atlas-infer-row">
                       <div class="atlas-infer-id-group">
                         <span class="atlas-status-dot" style="background-color: #e6cd99; box-shadow: 0 0 8px rgba(230, 205, 153, 0.6);"></span>
-                        <span class="atlas-infer-id font-mono">ups-power-bank-01</span>
-                        <span class="atlas-lora-tag font-mono">Dual N+1 Online UPS (30kVA)</span>
+                        <span class="atlas-infer-id font-mono">Battery Backup Power (UPS)</span>
+                        <span class="atlas-lora-tag font-mono">Surge Protection</span>
                       </div>
                       <div class="atlas-infer-metrics font-mono">
-                        <span class="atlas-metric-pill">Battery Protected</span>
-                        <span>Zero Cutover</span>
+                        <span class="atlas-metric-pill">No Downtime</span>
+                        <span>Clean Power</span>
                       </div>
                     </div>
                   </div>

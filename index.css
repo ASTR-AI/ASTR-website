@@ -2053,6 +2053,33 @@
   position: relative;
   width: 100%;
   box-sizing: border-box;
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.atlas-lab-section.atlas-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.atlas-stage-aura {
+  position: absolute;
+  top: -100px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(100%, 880px);
+  height: 380px;
+  background: radial-gradient(ellipse 70% 50% at 50% 30%, rgba(230, 205, 153, 0.09), rgba(255, 255, 255, 0.02) 45%, transparent 75%);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.atlas-lab-section.atlas-revealed .atlas-stage-aura {
+  opacity: 1;
 }
 
 .atlas-header {
