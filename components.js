@@ -109,11 +109,22 @@ class AstrNavbar extends HTMLElement {
               </a>
               <a
                 href="drones.html"
-                class="min-h-[48px] flex items-center justify-between px-4 py-2 rounded-xl text-[1rem] font-lora text-white/85 hover:text-white hover:bg-white/[0.06] active:bg-white/[0.1] transition-colors focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
+                aria-disabled="true"
+                tabindex="-1"
+                onclick="return false;"
+                class="min-h-[48px] flex items-center justify-between px-4 py-2 rounded-xl text-[1rem] font-lora text-white/45 cursor-not-allowed transition-colors outline-none"
               >
-                <span>Drones</span>
+                <div class="flex items-center gap-2">
+                  <span>Drones</span>
+                  <span
+                    class="font-mono text-[0.55rem] tracking-[1px] uppercase px-1.5 py-0.5 rounded border border-white/15 text-white/50 bg-white/5 flex items-center gap-1"
+                  >
+                    <svg class="w-2.5 h-2.5 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    Soon
+                  </span>
+                </div>
                 <span
-                  class="font-mono text-[0.65rem] tracking-[2px] text-gold/80 uppercase"
+                  class="font-mono text-[0.65rem] tracking-[2px] text-white/30 uppercase"
                   >03</span
                 >
               </a>
@@ -214,50 +225,85 @@ class AstrNavbar extends HTMLElement {
                   </a>
                   <a
                     href="software.html#orbit-ems"
-                    class="glisse-menu-item group flex items-center justify-between text-[0.85rem] font-lora text-white/85 hover:text-white py-1.5 px-2.5 rounded-xl focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
+                    aria-disabled="true"
+                    tabindex="-1"
+                    onclick="return false;"
+                    class="glisse-menu-item group flex items-center justify-between text-[0.85rem] font-lora text-white/50 py-1.5 px-2.5 rounded-xl cursor-not-allowed select-none transition-colors"
                   >
-                    <span class="group-hover:text-gold transition-colors font-medium">ORBIT EMS</span>
-                    <span class="text-[0.7rem] text-white/30 group-hover:text-gold opacity-0 group-hover:opacity-100 transition-all transform group-hover:translate-x-0.5">↗</span>
+                    <div class="flex items-center gap-1.5">
+                      <span class="font-medium text-white/60">ORBIT EMS</span>
+                    </div>
+                    <span
+                      class="font-mono text-[0.55rem] tracking-[1px] uppercase px-1.5 py-0.5 rounded border border-white/15 text-white/50 bg-white/5 flex items-center gap-1"
+                    >
+                      <svg class="w-2.5 h-2.5 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                      Soon
+                    </span>
                   </a>
                   <a
                     href="software.html#custom-software"
-                    class="glisse-menu-item group flex items-center justify-between text-[0.85rem] font-lora text-white/85 hover:text-white py-1.5 px-2.5 rounded-xl focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
+                    aria-disabled="true"
+                    tabindex="-1"
+                    onclick="return false;"
+                    class="glisse-menu-item group flex items-center justify-between text-[0.85rem] font-lora text-white/50 py-1.5 px-2.5 rounded-xl cursor-not-allowed select-none transition-colors"
                   >
-                    <span class="group-hover:text-gold transition-colors font-medium">Custom Software Dev</span>
-                    <span class="text-[0.7rem] text-white/30 group-hover:text-gold opacity-0 group-hover:opacity-100 transition-all transform group-hover:translate-x-0.5">↗</span>
+                    <div class="flex items-center gap-1.5">
+                      <span class="font-medium text-white/60">Custom Software Dev</span>
+                    </div>
+                    <span
+                      class="font-mono text-[0.55rem] tracking-[1px] uppercase px-1.5 py-0.5 rounded border border-white/15 text-white/50 bg-white/5 flex items-center gap-1"
+                    >
+                      <svg class="w-2.5 h-2.5 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                      Soon
+                    </span>
                   </a>
                 </nav>
               </div>
 
               <!-- Column 3: Drones & Robotics -->
               <div data-menu-col="drones" class="flex flex-col md:pl-5 pt-3 md:pt-1">
-                <div class="pb-2 mb-2 border-b border-white/10">
+                <div class="pb-2 mb-2 border-b border-white/10 flex items-center justify-between">
                   <span
-                    class="font-mono text-[0.65rem] tracking-[2px] text-gold uppercase block font-semibold"
+                    class="font-mono text-[0.65rem] tracking-[2px] text-white/45 uppercase block font-semibold"
                     >ROBOTICS &amp; DRONES // 03</span
                   >
+                  <span
+                    class="font-mono text-[0.55rem] tracking-[1px] uppercase px-1.5 py-0.5 rounded border border-white/15 text-white/50 bg-white/5 flex items-center gap-1"
+                  >
+                    <svg class="w-2.5 h-2.5 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    Soon
+                  </span>
                 </div>
                 <nav class="flex flex-col space-y-1">
                   <a
                     href="drones.html#autonomous-systems"
-                    class="glisse-menu-item group flex items-center justify-between text-[0.85rem] font-lora text-white/85 hover:text-white py-1.5 px-2.5 rounded-xl focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
+                    aria-disabled="true"
+                    tabindex="-1"
+                    onclick="return false;"
+                    class="glisse-menu-item group flex items-center justify-between text-[0.85rem] font-lora text-white/50 py-1.5 px-2.5 rounded-xl cursor-not-allowed select-none transition-colors"
                   >
-                    <span class="group-hover:text-gold transition-colors font-medium">Autonomous Systems</span>
-                    <span class="text-[0.7rem] text-white/30 group-hover:text-gold opacity-0 group-hover:opacity-100 transition-all transform group-hover:translate-x-0.5">↗</span>
+                    <span class="text-white/60 font-medium">Autonomous Systems</span>
+                    <span class="text-[0.65rem] text-white/30">🔒</span>
                   </a>
                   <a
                     href="drones.html#surveillance-drones"
-                    class="glisse-menu-item group flex items-center justify-between text-[0.85rem] font-lora text-white/85 hover:text-white py-1.5 px-2.5 rounded-xl focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
+                    aria-disabled="true"
+                    tabindex="-1"
+                    onclick="return false;"
+                    class="glisse-menu-item group flex items-center justify-between text-[0.85rem] font-lora text-white/50 py-1.5 px-2.5 rounded-xl cursor-not-allowed select-none transition-colors"
                   >
-                    <span class="group-hover:text-gold transition-colors font-medium">Surveillance Drones</span>
-                    <span class="text-[0.7rem] text-white/30 group-hover:text-gold opacity-0 group-hover:opacity-100 transition-all transform group-hover:translate-x-0.5">↗</span>
+                    <span class="text-white/60 font-medium">Surveillance Drones</span>
+                    <span class="text-[0.65rem] text-white/30">🔒</span>
                   </a>
                   <a
                     href="drones.html#drone-labs"
-                    class="glisse-menu-item group flex items-center justify-between text-[0.85rem] font-lora text-white/85 hover:text-white py-1.5 px-2.5 rounded-xl focus-visible:ring-2 focus-visible:ring-gold/50 outline-none"
+                    aria-disabled="true"
+                    tabindex="-1"
+                    onclick="return false;"
+                    class="glisse-menu-item group flex items-center justify-between text-[0.85rem] font-lora text-white/50 py-1.5 px-2.5 rounded-xl cursor-not-allowed select-none transition-colors"
                   >
-                    <span class="group-hover:text-gold transition-colors font-medium">Turnkey Drone Labs</span>
-                    <span class="text-[0.7rem] text-white/30 group-hover:text-gold opacity-0 group-hover:opacity-100 transition-all transform group-hover:translate-x-0.5">↗</span>
+                    <span class="text-white/60 font-medium">Turnkey Drone Labs</span>
+                    <span class="text-[0.65rem] text-white/30">🔒</span>
                   </a>
                 </nav>
               </div>

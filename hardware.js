@@ -3,16 +3,42 @@
  * Turnkey Facility Deployments, 3D Isometric Viewport, Live Engineering Simulators
  */
 
+// --- Consolidated Window Resize Dispatcher ---
+const resizeCallbacks = new Set();
+let resizeRafId = null;
+
+function onWindowResize(cb) {
+  resizeCallbacks.add(cb);
+  return () => resizeCallbacks.delete(cb);
+}
+
+if (typeof window !== 'undefined') {
+  window.addEventListener(
+    'resize',
+    () => {
+      if (resizeRafId) return;
+      resizeRafId = requestAnimationFrame(() => {
+        resizeRafId = null;
+        resizeCallbacks.forEach((cb) => {
+          try {
+            cb();
+          } catch (e) {
+            console.error('Resize callback error:', e);
+          }
+        });
+      });
+    },
+    { passive: true }
+  );
+}
+
 export function initHeroConsole() {
-  // --- 5 Solutions Data with Detailed Telemetry & 3D Hotspots ---
+  // --- 4 Solutions Data with Detailed Telemetry & 3D Hotspots ---
   const solutions = [
     {
       tag: 'Computing Infrastructure',
       title: 'High-Performance Workstations & Servers',
       desc: 'Enterprise GPU clusters (H100, A100, L40S), high-throughput engineering workstations, and full-campus Wi-Fi 6 mesh built for deep learning and 3D simulation.',
-      img: '/Pictures/hardware/core-infra.png',
-      badge: 'Turnkey On-Site Deployment',
-      jumpAnchor: '#compute',
       bullets: [
         {
           label: 'Engineering Workstations',
@@ -30,7 +56,7 @@ export function initHeroConsole() {
           label: 'Campus Mesh Wi-Fi & Routing',
           text: 'Zero-deadzone Wi-Fi 6 roaming paired with enterprise structured fiber spine switching.',
           metric: '10 GbE Spine',
-          cameraYaw: 0.60,
+          cameraYaw: 0.6,
         },
       ],
       hotspots: [
@@ -84,9 +110,6 @@ export function initHeroConsole() {
       tag: 'Displays and Wayfinding',
       title: 'Seamless LED Video Walls & Touch Kiosks',
       desc: 'Daylight-visible seamless video walls for auditoriums, paired with interactive steel touchscreen kiosks for guest wayfinding and lobby check-in.',
-      img: '/Pictures/hardware/led-walls.png',
-      badge: 'Daylight Readable 5000 Nits',
-      jumpAnchor: '#visual-command',
       bullets: [
         {
           label: 'Curved Modular Video Wall',
@@ -136,9 +159,6 @@ export function initHeroConsole() {
       tag: 'Acoustic and Operations Hubs',
       title: 'Smart Meeting Rooms & 24/7 Control Hubs',
       desc: 'Single-touch Zoom and Teams conference rooms, grand auditorium acoustic sound systems, and multi-monitor operations walls with CCTV surveillance feeds.',
-      img: '/Pictures/hardware/control-centre.png',
-      badge: 'Mission Critical 24/7 Operations',
-      jumpAnchor: '#command-control',
       bullets: [
         {
           label: 'Curved Operations Matrix Wall',
@@ -188,9 +208,6 @@ export function initHeroConsole() {
       tag: 'Smart Learning Technology',
       title: 'Interactive 4K Digital Classrooms',
       desc: 'Anti-glare touch whiteboards that feel natural to write on, one-tap wireless student screen casting from any device, and smart cameras that record lessons automatically.',
-      img: '/Pictures/hardware/smart-classroom.png',
-      badge: 'Hybrid and Cloud Ready',
-      jumpAnchor: '#education',
       bullets: [
         {
           label: '85" 4K Interactive Whiteboard',
@@ -202,7 +219,7 @@ export function initHeroConsole() {
           label: 'One-Tap Wireless Screen Casting',
           text: 'One-click screen mirror from laptops or tablets with zero app installation needed.',
           metric: 'AirPlay / Miracast',
-          cameraYaw: 0.70,
+          cameraYaw: 0.7,
         },
         {
           label: 'AI Auto-Tracking PTZ Lecture Camera',
@@ -243,21 +260,14 @@ export function initHeroConsole() {
   const tagEl = document.getElementById('heroConsoleTag');
   const titleEl = document.getElementById('heroConsoleTitle');
   const descEl = document.getElementById('heroConsoleDesc');
-  const imgEl = document.getElementById('heroConsoleImg');
-  const badgeEl = document.getElementById('heroConsoleBadge');
-  const jumpBtn = document.getElementById('heroConsoleJumpBtn');
   const bulletsContainer = document.getElementById('heroConsoleBullets');
 
   const storyProgressBadge = document.getElementById('storyProgressBadge');
   const storySegmentBars = document.getElementById('storySegmentBars');
-  const storyPrevBtn = document.getElementById('storyPrevBtn');
-  const storyNextBtn = document.getElementById('storyNextBtn');
-  const hardwareStageContainer = document.getElementById('hardwareStageContainer');
+  const hardwareStageContainer = document.getElementById(
+    'hardwareStageContainer'
+  );
 
-  const hero3DViewport = document.getElementById('hero3DViewport');
-  const heroPhotoViewport = document.getElementById('heroPhotoViewport');
-  const viewMode3DBtn = document.getElementById('viewMode3DBtn');
-  const viewModePhotoBtn = document.getElementById('viewModePhotoBtn');
   const resetOrbitBtn = document.getElementById('resetOrbitBtn');
   const canvasModeLabel = document.getElementById('canvasModeLabel');
 
@@ -270,6 +280,11 @@ export function initHeroConsole() {
   const canvas = document.getElementById('hardwareIsometricCanvas');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
+
+  const prefersReducedMotion =
+    typeof window !== 'undefined' &&
+    window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   let currentIndex = 0;
   let activeStepIndex = 0;
@@ -305,7 +320,7 @@ export function initHeroConsole() {
     canvas.height = Math.floor(rect.height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
-  window.addEventListener('resize', resizeCanvas);
+  onWindowResize(resizeCanvas);
   resizeCanvas();
 
   // 3D Isometric projection
@@ -918,7 +933,13 @@ export function initHeroConsole() {
     const lensP = project(45, -50, -20, cx, cy);
     ctx.fillStyle = '#10b981';
     ctx.beginPath();
-    ctx.arc(lensP.x, lensP.y, (isCamActive ? 4.5 : 3) * lensP.scale, 0, Math.PI * 2);
+    ctx.arc(
+      lensP.x,
+      lensP.y,
+      (isCamActive ? 4.5 : 3) * lensP.scale,
+      0,
+      Math.PI * 2
+    );
     ctx.fill();
 
     // Step 2: Auto-Recording Laser Tracking Frustum & Targeting Lock
@@ -1057,7 +1078,8 @@ export function initHeroConsole() {
 
   // --- Main 3D Render Loop with Vector Shape Morphing ---
   function render() {
-    if (!isRunning) return;
+    if (!isRunning || (typeof document !== 'undefined' && document.hidden))
+      return;
 
     const rect = canvas.getBoundingClientRect();
     const cx = rect.width / 2;
@@ -1070,7 +1092,7 @@ export function initHeroConsole() {
     angleY += (targetAngleY - angleY) * 0.12;
 
     // Idle slow orbit when user is not dragging
-    if (!isDragging && !hoveredHotspot) {
+    if (!isDragging && !hoveredHotspot && !prefersReducedMotion) {
       targetAngleY += 0.0022;
     }
 
@@ -1116,7 +1138,9 @@ export function initHeroConsole() {
     // Render interactive hotspots
     renderHotspots(cx, cy);
 
-    requestAnimationFrame(render);
+    if (!prefersReducedMotion || morphState.progress < 1 || isDragging) {
+      requestAnimationFrame(render);
+    }
   }
   render();
 
@@ -1220,51 +1244,10 @@ export function initHeroConsole() {
     resetOrbitBtn.addEventListener('click', () => {
       targetAngleX = -0.42;
       targetAngleY = 0.65;
+      if (prefersReducedMotion) {
+        requestAnimationFrame(render);
+      }
     });
-  }
-
-  // View Mode Switcher: 3D Blueprint vs Real Photo
-  function setViewMode(mode) {
-    if (mode === '3d') {
-      if (hero3DViewport) {
-        hero3DViewport.style.opacity = '1';
-        hero3DViewport.style.pointerEvents = 'auto';
-      }
-      if (heroPhotoViewport) {
-        heroPhotoViewport.style.opacity = '0';
-        heroPhotoViewport.style.pointerEvents = 'none';
-      }
-      if (viewMode3DBtn) {
-        viewMode3DBtn.className =
-          'view-mode-btn active px-3 py-1 rounded bg-gold text-black font-mono text-xs font-bold uppercase tracking-wider transition-colors duration-200 shadow-sm';
-      }
-      if (viewModePhotoBtn) {
-        viewModePhotoBtn.className =
-          'view-mode-btn px-3 py-1 rounded bg-black/60 hover:bg-white/10 border border-white/20 text-white/70 hover:text-white font-mono text-xs uppercase tracking-wider transition-colors duration-200';
-      }
-    } else {
-      if (hero3DViewport) {
-        hero3DViewport.style.opacity = '0';
-        hero3DViewport.style.pointerEvents = 'none';
-      }
-      if (heroPhotoViewport) {
-        heroPhotoViewport.style.opacity = '1';
-        heroPhotoViewport.style.pointerEvents = 'auto';
-      }
-      if (viewModePhotoBtn) {
-        viewModePhotoBtn.className =
-          'view-mode-btn active px-3 py-1 rounded bg-gold text-black font-mono text-xs font-bold uppercase tracking-wider transition-colors duration-200 shadow-sm';
-      }
-      if (viewMode3DBtn) {
-        viewMode3DBtn.className =
-          'view-mode-btn px-3 py-1 rounded bg-black/60 hover:bg-white/10 border border-white/20 text-white/70 hover:text-white font-mono text-xs uppercase tracking-wider transition-colors duration-200';
-      }
-    }
-  }
-
-  if (viewMode3DBtn && viewModePhotoBtn) {
-    viewMode3DBtn.addEventListener('click', () => setViewMode('3d'));
-    viewModePhotoBtn.addEventListener('click', () => setViewMode('photo'));
   }
 
   // --- Concept 1 + Boomerang Architecture: Interactive Subsystem Cards (Subtle & Clean) ---
@@ -1294,14 +1277,18 @@ export function initHeroConsole() {
               <div class="flex items-center justify-between gap-2 mb-2">
                 <div class="flex items-center gap-2 min-w-0">
                   <span class="w-1.5 h-1.5 rounded-full shrink-0 ${
-                    isActive ? 'bg-gold shadow-[0_0_8px_#e6cd99]' : 'bg-white/30'
+                    isActive
+                      ? 'bg-gold shadow-[0_0_8px_#e6cd99]'
+                      : 'bg-white/30'
                   }"></span>
                   <span class="font-mono text-xs ${
                     isActive ? 'text-gold' : 'text-white/40'
                   } font-semibold shrink-0">${num}</span>
                   <span class="text-white/20 shrink-0">/</span>
                   <span class="font-mono text-xs sm:text-[13px] ${
-                    isActive ? 'text-gold font-bold' : 'text-white/90 font-medium'
+                    isActive
+                      ? 'text-gold font-bold'
+                      : 'text-white/90 font-medium'
                   } tracking-tight truncate">
                     ${b.label}
                   </span>
@@ -1326,7 +1313,9 @@ export function initHeroConsole() {
             </div>
 
             <div class="flex items-center justify-between pt-1 text-[11px] font-mono ${
-              isActive ? 'text-gold/80 font-semibold' : 'text-white/30 group-hover:text-white/60'
+              isActive
+                ? 'text-gold/80 font-semibold'
+                : 'text-white/30 group-hover:text-white/60'
             }">
               <span>${isActive ? 'Active Blueprint Focus' : 'Focus 3D View'}</span>
               <span class="transition-transform duration-200 group-hover:translate-x-0.5">&rarr;</span>
@@ -1460,16 +1449,14 @@ export function initHeroConsole() {
     if (tagEl) tagEl.textContent = s.tag;
     if (titleEl) titleEl.textContent = s.title;
     if (descEl) descEl.textContent = s.desc;
-    if (imgEl) imgEl.src = s.img;
-    if (badgeEl) badgeEl.textContent = s.badge;
-    if (jumpBtn) jumpBtn.href = s.jumpAnchor;
 
     // Update 3D hotspots & drawer for this pillar
     currentPillarHotspots = s.hotspots || [];
     renderStorySteps(s, activeStepIndex);
 
     if (currentPillarHotspots.length > 0) {
-      const activeH = currentPillarHotspots[activeStepIndex] || currentPillarHotspots[0];
+      const activeH =
+        currentPillarHotspots[activeStepIndex] || currentPillarHotspots[0];
       updateDrawer(activeH);
     }
 
@@ -1494,33 +1481,6 @@ export function initHeroConsole() {
       resetAutoplay();
     });
   });
-
-  // Story Prev / Next Buttons
-  if (storyPrevBtn) {
-    storyPrevBtn.addEventListener('click', () => {
-      isUserInteracting = true;
-      if (activeStepIndex > 0) {
-        selectStoryStep(activeStepIndex - 1, true);
-      } else {
-        const prevSol = (currentIndex - 1 + solutions.length) % solutions.length;
-        updateHeroShowcase(prevSol, 2, true);
-      }
-      resetAutoplay();
-    });
-  }
-
-  if (storyNextBtn) {
-    storyNextBtn.addEventListener('click', () => {
-      isUserInteracting = true;
-      if (activeStepIndex < 2) {
-        selectStoryStep(activeStepIndex + 1, true);
-      } else {
-        const nextSol = (currentIndex + 1) % solutions.length;
-        updateHeroShowcase(nextSol, 0, true);
-      }
-      resetAutoplay();
-    });
-  }
 
   // Graceful GSAP Viewport Reveal (Zero scroll-trapping, smooth natural page flow)
   if (typeof window !== 'undefined' && window.ScrollTrigger && window.gsap) {
@@ -1575,8 +1535,7 @@ export function initHeroConsole() {
   }
 
   // IntersectionObserver to pause 3D loop when off-screen
-  const heroSection = document.querySelector('section');
-  if (heroSection && 'IntersectionObserver' in window) {
+  if (canvas && 'IntersectionObserver' in window) {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -1592,7 +1551,15 @@ export function initHeroConsole() {
       },
       { threshold: 0.05 }
     );
-    observer.observe(heroSection);
+    observer.observe(canvas);
+  }
+
+  if (typeof document !== 'undefined') {
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && isRunning) {
+        render();
+      }
+    });
   }
 }
 
@@ -1791,6 +1758,12 @@ export function initTopologySimulator() {
   let currentTier = 'studio';
   let topoTick = 0;
   let hoveredNode = null;
+  let isTopoRunning = true;
+
+  const prefersReducedMotion =
+    typeof window !== 'undefined' &&
+    window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function resizeTopo() {
     const rect = topoCanvas.getBoundingClientRect();
@@ -1799,10 +1772,13 @@ export function initTopologySimulator() {
     topoCanvas.height = Math.floor(rect.height * dpr);
     tCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
-  window.addEventListener('resize', resizeTopo);
+  onWindowResize(resizeTopo);
   resizeTopo();
 
   function renderTopology() {
+    if (!isTopoRunning || (typeof document !== 'undefined' && document.hidden))
+      return;
+
     const rect = topoCanvas.getBoundingClientRect();
     const w = rect.width;
     const h = rect.height;
@@ -1883,9 +1859,38 @@ export function initTopologySimulator() {
       tCtx.fillText(node.sub, node.sx, node.sy + r + 11);
     });
 
-    requestAnimationFrame(renderTopology);
+    if (!prefersReducedMotion) {
+      requestAnimationFrame(renderTopology);
+    }
   }
   renderTopology();
+
+  if ('IntersectionObserver' in window) {
+    const topoObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            if (!isTopoRunning) {
+              isTopoRunning = true;
+              renderTopology();
+            }
+          } else {
+            isTopoRunning = false;
+          }
+        });
+      },
+      { threshold: 0.05 }
+    );
+    topoObserver.observe(topoCanvas);
+  }
+
+  if (typeof document !== 'undefined') {
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && isTopoRunning) {
+        renderTopology();
+      }
+    });
+  }
 
   // Pointer & touch hit test
   function handleTopoPointer(clientX, clientY) {
@@ -1912,6 +1917,10 @@ export function initTopologySimulator() {
       hoverBadge.textContent = 'Click or hover any network node';
       hoverBadge.style.color = '';
       topoCanvas.style.cursor = 'crosshair';
+    }
+
+    if (prefersReducedMotion && isTopoRunning) {
+      renderTopology();
     }
   }
 
@@ -1965,7 +1974,7 @@ export function initTopologySimulator() {
     setTimeout(() => moveTopoSlider(initialActiveBtn), 60);
   }
 
-  window.addEventListener('resize', () => {
+  onWindowResize(() => {
     const curActive = topoSegmented
       ? topoSegmented.querySelector('.topo-scale-btn.active')
       : null;
@@ -1993,6 +2002,10 @@ export function initTopologySimulator() {
         sovereigntyEl.textContent = cfg.sovereignty;
         hwListEl.textContent = cfg.hardware;
       }
+
+      if (prefersReducedMotion && isTopoRunning) {
+        renderTopology();
+      }
     });
   });
 }
@@ -2013,6 +2026,12 @@ export function initVisualDisplays() {
     const lCtx = ledCanvas.getContext('2d');
     let currentPitch = 1.2;
     let ledTick = 0;
+    let isLedRunning = true;
+
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     function resizeLed() {
       const rect = ledCanvas.getBoundingClientRect();
@@ -2021,7 +2040,7 @@ export function initVisualDisplays() {
       ledCanvas.height = Math.floor(rect.height * dpr);
       lCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
-    window.addEventListener('resize', resizeLed);
+    onWindowResize(resizeLed);
     resizeLed();
 
     function updateLedCalculations() {
@@ -2050,6 +2069,9 @@ export function initVisualDisplays() {
     }
 
     function drawLedWall() {
+      if (!isLedRunning || (typeof document !== 'undefined' && document.hidden))
+        return;
+
       const rect = ledCanvas.getBoundingClientRect();
       const cw = rect.width;
       const ch = rect.height;
@@ -2118,12 +2140,47 @@ export function initVisualDisplays() {
         }
       }
 
-      requestAnimationFrame(drawLedWall);
+      if (!prefersReducedMotion) {
+        requestAnimationFrame(drawLedWall);
+      }
     }
     drawLedWall();
 
-    widthSlider.addEventListener('input', updateLedCalculations);
-    heightSlider.addEventListener('input', updateLedCalculations);
+    if ('IntersectionObserver' in window) {
+      const ledObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              if (!isLedRunning) {
+                isLedRunning = true;
+                drawLedWall();
+              }
+            } else {
+              isLedRunning = false;
+            }
+          });
+        },
+        { threshold: 0.05 }
+      );
+      ledObserver.observe(ledCanvas);
+    }
+
+    if (typeof document !== 'undefined') {
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && isLedRunning) {
+          drawLedWall();
+        }
+      });
+    }
+
+    const onDimensionInput = () => {
+      updateLedCalculations();
+      if (prefersReducedMotion && isLedRunning) {
+        drawLedWall();
+      }
+    };
+    widthSlider.addEventListener('input', onDimensionInput);
+    heightSlider.addEventListener('input', onDimensionInput);
 
     // Signature Glass Pill Slider for Pixel Pitch
     const pitchSegmented = document.getElementById('pitchSegmented');
@@ -2157,7 +2214,7 @@ export function initVisualDisplays() {
     if (initialPitchBtn) {
       setTimeout(() => movePitchSlider(initialPitchBtn), 60);
     }
-    window.addEventListener('resize', () => {
+    onWindowResize(() => {
       const curActive = pitchSegmented
         ? pitchSegmented.querySelector('.pitch-chip.active')
         : null;
@@ -2176,6 +2233,9 @@ export function initVisualDisplays() {
         movePitchSlider(chip);
         currentPitch = parseFloat(chip.getAttribute('data-pitch'));
         updateLedCalculations();
+        if (prefersReducedMotion && isLedRunning) {
+          drawLedWall();
+        }
       });
     });
     updateLedCalculations();
@@ -2219,7 +2279,7 @@ export function initVisualDisplays() {
   if (initialKioskBtn) {
     setTimeout(() => moveKioskSlider(initialKioskBtn), 60);
   }
-  window.addEventListener('resize', () => {
+  onWindowResize(() => {
     const curActive = kioskSegmented
       ? kioskSegmented.querySelector('.kiosk-action-btn.active')
       : null;
@@ -2271,6 +2331,12 @@ export function initAvSpaceSimulator() {
   let activeSpace = 'boardroom';
   let avTick = 0;
   let avAnimTimeout = null;
+  let isAvRunning = true;
+
+  const prefersReducedMotion =
+    typeof window !== 'undefined' &&
+    window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function moveAvSlider(tab) {
     if (!avSlider || !tab) return;
@@ -2310,10 +2376,13 @@ export function initAvSpaceSimulator() {
       : null;
     if (currActive) moveAvSlider(currActive);
   }
-  window.addEventListener('resize', resizeAv);
+  onWindowResize(resizeAv);
   resizeAv();
 
   function drawAvSpace() {
+    if (!isAvRunning || (typeof document !== 'undefined' && document.hidden))
+      return;
+
     const rect = avCanvas.getBoundingClientRect();
     const w = rect.width;
     const h = rect.height;
@@ -2461,9 +2530,7 @@ export function initAvSpaceSimulator() {
           aCtx.font = '9px monospace';
           aCtx.textAlign = 'left';
           aCtx.fillText(
-            isAlert
-              ? 'FEED 05: MOTION'
-              : `FEED 0${r * 3 + c + 1} // 60 FPS`,
+            isAlert ? 'FEED 05: MOTION' : `FEED 0${r * 3 + c + 1} // 60 FPS`,
             mx + 6,
             my + 14
           );
@@ -2471,9 +2538,38 @@ export function initAvSpaceSimulator() {
       }
     }
 
-    requestAnimationFrame(drawAvSpace);
+    if (!prefersReducedMotion) {
+      requestAnimationFrame(drawAvSpace);
+    }
   }
   drawAvSpace();
+
+  if ('IntersectionObserver' in window) {
+    const avObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            if (!isAvRunning) {
+              isAvRunning = true;
+              drawAvSpace();
+            }
+          } else {
+            isAvRunning = false;
+          }
+        });
+      },
+      { threshold: 0.05 }
+    );
+    avObserver.observe(avCanvas);
+  }
+
+  if (typeof document !== 'undefined') {
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && isAvRunning) {
+        drawAvSpace();
+      }
+    });
+  }
 
   // Space Buttons Switcher
   avBtns.forEach((btn) => {
@@ -2490,7 +2586,8 @@ export function initAvSpaceSimulator() {
       activeSpace = sp;
 
       if (sp === 'boardroom') {
-        if (stageHeaderTitle) stageHeaderTitle.textContent = 'Smart Boardroom Topology';
+        if (stageHeaderTitle)
+          stageHeaderTitle.textContent = 'Smart Boardroom Topology';
         avStatus.textContent = 'Ceiling Microphones: 360° Room Audio Active';
         avSub.textContent = 'LATENCY < 2ms';
         specTag.textContent = 'BOARDROOM AV';
@@ -2512,7 +2609,8 @@ export function initAvSpaceSimulator() {
           </div>
         `;
       } else if (sp === 'auditorium') {
-        if (stageHeaderTitle) stageHeaderTitle.textContent = 'Grand Auditorium Acoustics';
+        if (stageHeaderTitle)
+          stageHeaderTitle.textContent = 'Grand Auditorium Acoustics';
         avStatus.textContent = 'Line-Array Speakers: Clear Sound in Every Seat';
         avSub.textContent = 'CRYSTAL CLEAR';
         specTag.textContent = 'AUDITORIUM SOUND';
@@ -2534,8 +2632,10 @@ export function initAvSpaceSimulator() {
           </div>
         `;
       } else {
-        if (stageHeaderTitle) stageHeaderTitle.textContent = '24/7 Security Matrix';
-        avStatus.textContent = 'Security Matrix: 12 Active Camera Feeds // 60 FPS';
+        if (stageHeaderTitle)
+          stageHeaderTitle.textContent = '24/7 Security Matrix';
+        avStatus.textContent =
+          'Security Matrix: 12 Active Camera Feeds // 60 FPS';
         avSub.textContent = '24/7/365 ONLINE';
         specTag.textContent = 'CONTROL ROOM';
         specTitle.textContent = '24/7 Operations & Security Hub';
@@ -2555,6 +2655,10 @@ export function initAvSpaceSimulator() {
             <span class="text-cyan-400 font-semibold">Heavy-Duty 24/7 Steel Consoles</span>
           </div>
         `;
+      }
+
+      if (prefersReducedMotion && isAvRunning) {
+        drawAvSpace();
       }
     });
   });
@@ -2576,7 +2680,7 @@ export function initWhiteboardCanvas() {
     wCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
     drawInitialWhiteboardDiagram();
   }
-  window.addEventListener('resize', resizeWb);
+  onWindowResize(resizeWb);
 
   function drawInitialWhiteboardDiagram() {
     const rect = wb.getBoundingClientRect();
@@ -2734,7 +2838,7 @@ export function initWhiteboardCanvas() {
   if (initialWbBtn) {
     setTimeout(() => moveWbSlider(initialWbBtn), 60);
   }
-  window.addEventListener('resize', () => {
+  onWindowResize(() => {
     const curActive = wbSegmented
       ? wbSegmented.querySelector('.wb-mode-btn.active')
       : null;
@@ -2763,8 +2867,6 @@ export function initWhiteboardCanvas() {
     });
   });
 }
-
-export function initDroneLabEngine() {}
 
 export function initAtlasLabSection() {
   if (typeof document === 'undefined') return;
@@ -2862,14 +2964,11 @@ export function initAtlasLabSection() {
         card.querySelectorAll('.atlas-draw-stroke').forEach((path) => {
           try {
             const len = path.getTotalLength ? path.getTotalLength() : 800;
-            path.animate(
-              [{ strokeDashoffset: len }, { strokeDashoffset: 0 }],
-              {
-                duration: 1200,
-                easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)',
-                fill: 'forwards',
-              }
-            );
+            path.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], {
+              duration: 1200,
+              easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+              fill: 'forwards',
+            });
           } catch {
             path.style.strokeDashoffset = '0';
           }
