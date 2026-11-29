@@ -2307,6 +2307,11 @@
   z-index: 2;
 }
 
+.atlas-panel-compact {
+  min-height: 175px;
+  max-height: 190px;
+}
+
 .atlas-panel-drift {
   position: absolute;
   inset: -50%;

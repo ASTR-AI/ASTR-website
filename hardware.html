@@ -772,135 +772,383 @@
         </div>
       </section>
 
+      <!-- Architectural Buildup Horizon before Section 3 -->
+      <div class="atlas-buildup-horizon relative py-12 sm:py-16 md:py-20 flex items-center justify-center overflow-hidden pointer-events-none" aria-hidden="true">
+        <div class="atlas-horizon-glow absolute w-[360px] sm:w-[500px] h-[90px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(230,205,153,0.08)_0%,transparent_70%)] blur-[40px]"></div>
+        <div class="atlas-horizon-line relative w-full max-w-[1100px] mx-auto px-6 flex items-center justify-center">
+          <div class="h-[1px] flex-1 bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+          <span class="mx-4 font-mono text-[10px] tracking-[0.25em] text-gold/60 uppercase">Domain 02 &bull; Networking &amp; Surveillance</span>
+          <div class="h-[1px] flex-1 bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+        </div>
+      </div>
+
       <!-- ====== 3. SECTION 02: NETWORKING & SURVEILLANCE ====== -->
       <section
         id="networking-surveillance"
         class="scroll-mt-36 container max-w-[1300px] mx-auto px-5 sm:px-8 md:px-12 mb-20 md:mb-28"
       >
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 border-b border-white/10 pb-6">
-          <div>
-            <h2 class="font-cinzel text-[clamp(1.85rem,3.2vw,2.75rem)] font-bold tracking-tight text-white mb-2">
-              Campus Wi-Fi 6 Mesh, Structured Cabling &amp; 4K CCTV Surveillance
-            </h2>
-            <p class="text-sm md:text-base text-white/70 font-lora max-w-2xl leading-relaxed">
-              Enterprise routing and switching, structured fiber and Cat6 cabling, zero-deadzone roaming, and 24/7 AI-powered CCTV surveillance.
-            </p>
-          </div>
-          <p class="text-sm text-white/60 font-lora max-w-md shrink-0">
-            High-speed backbones engineered so video calls never drop between rooms, paired with encrypted local video storage.
+        <!-- Header: Minimal & Elegant Solutions Positioning -->
+        <header class="atlas-header relative z-10 mb-12 md:mb-16">
+          <h2 class="atlas-headline font-cinzel">
+            <span class="atlas-word italic font-serif text-gold">Networking.</span>
+            <span class="atlas-word">Campus</span>
+            <span class="atlas-word">Connectivity</span>
+            <span class="atlas-word">&amp;</span>
+            <span class="atlas-word">4K</span>
+            <span class="atlas-word">Surveillance</span>
+          </h2>
+          <p class="text-sm md:text-base text-white/70 font-lora max-w-2xl mx-auto mb-8 leading-relaxed">
+            End-to-end networking and security tailored to your space, from high-density Wi-Fi 6 mesh and structured fiber backbones to 24/7 4K CCTV surveillance.
           </p>
+          <div class="atlas-header-buttons">
+            <a href="connect.html?topic=networking-quote" class="atlas-btn atlas-btn-light">GET NETWORK ESTIMATE &rarr;</a>
+            <a href="connect.html?topic=cctv-survey" class="atlas-btn atlas-btn-dark">BOOK SITE SURVEY</a>
+          </div>
+        </header>
+
+        <!-- Bento Grid: 3 Refined Solution Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 items-stretch">
+
+          <!-- 1. Wi-Fi Networking -->
+          <article class="atlas-card glisse-glass flex flex-col justify-between p-6 sm:p-7 space-y-5 rounded-[20px]">
+            <div class="space-y-4">
+              <!-- Technical Line Illustration Panel -->
+              <div class="atlas-panel-wrapper atlas-panel-compact min-h-[175px] w-full rounded-xl bg-[#141617] border border-white/[0.06] relative overflow-hidden flex items-center justify-center">
+                <div class="atlas-panel-drift"></div>
+                <div class="atlas-panel-content relative z-10 w-full h-full flex items-center justify-center p-3">
+                  <svg class="w-full h-[155px]" viewBox="0 0 320 160" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wi-Fi 6 mesh wave pattern">
+                    <defs>
+                      <pattern id="wifiGridNet" width="16" height="16" patternUnits="userSpaceOnUse">
+                        <path d="M 16 0 L 0 0 0 16" fill="none" stroke="rgba(255, 255, 255, 0.03)" stroke-width="1" />
+                      </pattern>
+                      <radialGradient id="wifiPulseGrad" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#10b981" stop-opacity="0.25" />
+                        <stop offset="100%" stop-color="#10b981" stop-opacity="0" />
+                      </radialGradient>
+                    </defs>
+                    <rect width="100%" height="100%" fill="url(#wifiGridNet)" />
+
+                    <!-- Center AP Transmitter Node -->
+                    <circle cx="160" cy="85" r="48" fill="url(#wifiPulseGrad)" />
+                    <circle cx="160" cy="85" r="38" stroke="rgba(16, 185, 129, 0.3)" stroke-width="1" stroke-dasharray="3 3" />
+                    <circle cx="160" cy="85" r="22" stroke="rgba(230, 205, 153, 0.4)" stroke-width="1.2" />
+                    <circle cx="160" cy="85" r="6" fill="#e6cd99" />
+
+                    <!-- Mesh Wave Radiations -->
+                    <path d="M 125 50 A 50 50 0 0 1 195 50" stroke="#10b981" stroke-width="1.5" stroke-linecap="round" opacity="0.8" />
+                    <path d="M 110 35 A 72 72 0 0 1 210 35" stroke="#e6cd99" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="4 2" opacity="0.6" />
+
+                    <!-- Connected Roaming Client Nodes -->
+                    <circle cx="68" cy="118" r="4" fill="#38bdf8" />
+                    <line x1="160" y1="85" x2="68" y2="118" stroke="rgba(56, 189, 248, 0.35)" stroke-width="1" stroke-dasharray="2 4" />
+                    <text x="68" y="136" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="7.5" fill="rgba(255,255,255,0.45)">Client 01</text>
+
+                    <circle cx="252" cy="118" r="4" fill="#38bdf8" />
+                    <line x1="160" y1="85" x2="252" y2="118" stroke="rgba(56, 189, 248, 0.35)" stroke-width="1" stroke-dasharray="2 4" />
+                    <text x="252" y="136" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="7.5" fill="rgba(255,255,255,0.45)">Client 02</text>
+
+                    <!-- Telemetry Badges -->
+                    <text x="160" y="18" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" font-weight="600" fill="#10b981" letter-spacing="0.08em">WI-FI 6 MESH</text>
+                    <text x="160" y="114" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="7" fill="#e6cd99">802.11ax &bull; 0ms Handoff</text>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Card Copy -->
+              <div>
+                <h3 class="atlas-card-title font-cinzel text-lg sm:text-xl font-bold text-white mb-2">
+                  <span class="italic text-gold">Campus</span> Wi-Fi 6 Mesh
+                </h3>
+                <p class="atlas-card-desc font-lora text-sm text-white/70 leading-relaxed">
+                  High-density wireless access points engineered for zero-deadzone coverage across offices, classrooms, and halls.
+                </p>
+              </div>
+
+              <!-- 3 Clean Numbered Points -->
+              <ul class="atlas-points-list space-y-2.5 pt-1">
+                <li class="atlas-point-item flex items-start gap-2.5">
+                  <span class="atlas-point-num font-mono text-xs text-gold shrink-0">01.</span>
+                  <span class="atlas-point-text font-lora text-xs sm:text-sm text-white/80">High-density support for hundreds of concurrent users per access point.</span>
+                </li>
+                <li class="atlas-point-item flex items-start gap-2.5">
+                  <span class="atlas-point-num font-mono text-xs text-gold shrink-0">02.</span>
+                  <span class="atlas-point-text font-lora text-xs sm:text-sm text-white/80">Seamless roaming handoffs keep video and voice calls uninterrupted.</span>
+                </li>
+                <li class="atlas-point-item flex items-start gap-2.5">
+                  <span class="atlas-point-num font-mono text-xs text-gold shrink-0">03.</span>
+                  <span class="atlas-point-text font-lora text-xs sm:text-sm text-white/80">Centralized controller with guest isolation and bandwidth controls.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="pt-3 border-t border-white/[0.08] flex items-center justify-between">
+              <a href="connect.html?topic=networking-quote" class="atlas-card-btn font-mono text-[11px] uppercase tracking-wider text-white/80 hover:text-white transition-colors">
+                EXPLORE WI-FI &rarr;
+              </a>
+              <span class="font-mono text-[10px] text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">Zero Deadzones</span>
+            </div>
+          </article>
+
+          <!-- 2. CCTV Surveillance Networking -->
+          <article class="atlas-card glisse-glass flex flex-col justify-between p-6 sm:p-7 space-y-5 rounded-[20px]">
+            <div class="space-y-4">
+              <!-- Technical Line Illustration Panel -->
+              <div class="atlas-panel-wrapper atlas-panel-compact min-h-[175px] w-full rounded-xl bg-[#141617] border border-white/[0.06] relative overflow-hidden flex items-center justify-center">
+                <div class="atlas-panel-drift"></div>
+                <div class="atlas-panel-content relative z-10 w-full h-full flex items-center justify-center p-3">
+                  <svg class="w-full h-[155px]" viewBox="0 0 320 160" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="4K CCTV optical reticle">
+                    <defs>
+                      <pattern id="cctvGridNet" width="16" height="16" patternUnits="userSpaceOnUse">
+                        <path d="M 16 0 L 0 0 0 16" fill="none" stroke="rgba(255, 255, 255, 0.03)" stroke-width="1" />
+                      </pattern>
+                      <linearGradient id="camConeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.2" />
+                        <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.02" />
+                      </linearGradient>
+                    </defs>
+                    <rect width="100%" height="100%" fill="url(#cctvGridNet)" />
+
+                    <!-- Optical Field of View Cone -->
+                    <polygon points="50,42 270,22 270,138 50,118" fill="url(#camConeGrad)" />
+                    <line x1="50" y1="42" x2="270" y2="22" stroke="rgba(56, 189, 248, 0.35)" stroke-width="1" stroke-dasharray="2 3" />
+                    <line x1="50" y1="118" x2="270" y2="138" stroke="rgba(56, 189, 248, 0.35)" stroke-width="1" stroke-dasharray="2 3" />
+
+                    <!-- Camera Sensor Pod -->
+                    <rect x="36" y="66" width="32" height="28" rx="6" fill="#181c20" stroke="#38bdf8" stroke-width="1.2" />
+                    <circle cx="52" cy="80" r="7" fill="#0d1117" stroke="#e6cd99" stroke-width="1" />
+                    <circle cx="52" cy="80" r="2.5" fill="#38bdf8" />
+
+                    <!-- 4K Optical Reticle -->
+                    <circle cx="180" cy="80" r="26" stroke="rgba(230, 205, 153, 0.35)" stroke-width="1" stroke-dasharray="4 4" />
+                    <path d="M 162 70 L 162 66 L 168 66 M 198 66 L 198 70 M 162 90 L 162 94 L 168 94 M 198 94 L 198 90" stroke="#e6cd99" stroke-width="1.2" />
+                    <circle cx="180" cy="80" r="2" fill="#ef4444" />
+
+                    <!-- Vault Recording Status -->
+                    <text x="180" y="18" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" font-weight="600" fill="#38bdf8" letter-spacing="0.08em">4K OPTICAL RETICLE</text>
+                    <text x="180" y="124" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="7" fill="rgba(255,255,255,0.5)">3840 &times; 2160 &bull; Local NVR Vault</text>
+                    <circle cx="236" cy="122" r="2.5" fill="#ef4444" />
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Card Copy -->
+              <div>
+                <h3 class="atlas-card-title font-cinzel text-lg sm:text-xl font-bold text-white mb-2">
+                  <span class="italic text-gold">4K CCTV</span> &amp; Surveillance
+                </h3>
+                <p class="atlas-card-desc font-lora text-sm text-white/70 leading-relaxed">
+                  High-definition optical cameras with infrared night vision, smart motion alerts, and encrypted local storage.
+                </p>
+              </div>
+
+              <!-- 3 Clean Numbered Points -->
+              <ul class="atlas-points-list space-y-2.5 pt-1">
+                <li class="atlas-point-item flex items-start gap-2.5">
+                  <span class="atlas-point-num font-mono text-xs text-gold shrink-0">01.</span>
+                  <span class="atlas-point-text font-lora text-xs sm:text-sm text-white/80">4K optical clarity with low-light night vision across all perimeters.</span>
+                </li>
+                <li class="atlas-point-item flex items-start gap-2.5">
+                  <span class="atlas-point-num font-mono text-xs text-gold shrink-0">02.</span>
+                  <span class="atlas-point-text font-lora text-xs sm:text-sm text-white/80">Encrypted on-premise NVR vault with 30-day continuous video retention.</span>
+                </li>
+                <li class="atlas-point-item flex items-start gap-2.5">
+                  <span class="atlas-point-num font-mono text-xs text-gold shrink-0">03.</span>
+                  <span class="atlas-point-text font-lora text-xs sm:text-sm text-white/80">Multi-screen live monitoring with instant motion and tamper alerts.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="pt-3 border-t border-white/[0.08] flex items-center justify-between">
+              <a href="connect.html?topic=cctv-survey" class="atlas-card-btn font-mono text-[11px] uppercase tracking-wider text-white/80 hover:text-white transition-colors">
+                SURVEILLANCE SPECS &rarr;
+              </a>
+              <span class="font-mono text-[10px] text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded border border-cyan-500/20">24/7 Encrypted</span>
+            </div>
+          </article>
+
+          <!-- 3. Structured Cabling & Switching Backbone -->
+          <article class="atlas-card glisse-glass flex flex-col justify-between p-6 sm:p-7 space-y-5 rounded-[20px]">
+            <div class="space-y-4">
+              <!-- Technical Line Illustration Panel -->
+              <div class="atlas-panel-wrapper atlas-panel-compact min-h-[175px] w-full rounded-xl bg-[#141617] border border-white/[0.06] relative overflow-hidden flex items-center justify-center">
+                <div class="atlas-panel-drift"></div>
+                <div class="atlas-panel-content relative z-10 w-full h-full flex items-center justify-center p-3">
+                  <svg class="w-full h-[155px]" viewBox="0 0 320 160" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Structured fiber and switch backbone">
+                    <defs>
+                      <pattern id="cableGridNet" width="16" height="16" patternUnits="userSpaceOnUse">
+                        <path d="M 16 0 L 0 0 0 16" fill="none" stroke="rgba(255, 255, 255, 0.03)" stroke-width="1" />
+                      </pattern>
+                      <linearGradient id="fiberGlowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#e6cd99" stop-opacity="0.2" />
+                        <stop offset="50%" stop-color="#e6cd99" stop-opacity="0.8" />
+                        <stop offset="100%" stop-color="#10b981" stop-opacity="0.3" />
+                      </linearGradient>
+                    </defs>
+                    <rect width="100%" height="100%" fill="url(#cableGridNet)" />
+
+                    <!-- Core Switch Faceplate -->
+                    <rect x="40" y="52" width="240" height="56" rx="6" fill="#14171a" stroke="rgba(230, 205, 153, 0.35)" stroke-width="1.2" />
+                    
+                    <!-- Port Matrix LEDs -->
+                    <g transform="translate(56, 62)">
+                      <rect x="0" y="0" width="12" height="10" rx="1.5" fill="#1e242b" stroke="#38bdf8" stroke-width="0.75" />
+                      <circle cx="6" cy="5" r="1.5" fill="#38bdf8" />
+                      <rect x="18" y="0" width="12" height="10" rx="1.5" fill="#1e242b" stroke="#10b981" stroke-width="0.75" />
+                      <circle cx="24" cy="5" r="1.5" fill="#10b981" />
+                      <rect x="36" y="0" width="12" height="10" rx="1.5" fill="#1e242b" stroke="#10b981" stroke-width="0.75" />
+                      <circle cx="42" cy="5" r="1.5" fill="#10b981" />
+                      <rect x="54" y="0" width="12" height="10" rx="1.5" fill="#1e242b" stroke="#e6cd99" stroke-width="0.75" />
+                      <circle cx="60" cy="5" r="1.5" fill="#e6cd99" />
+
+                      <rect x="0" y="16" width="12" height="10" rx="1.5" fill="#1e242b" stroke="#10b981" stroke-width="0.75" />
+                      <circle cx="6" cy="21" r="1.5" fill="#10b981" />
+                      <rect x="18" y="16" width="12" height="10" rx="1.5" fill="#1e242b" stroke="#38bdf8" stroke-width="0.75" />
+                      <circle cx="24" cy="21" r="1.5" fill="#38bdf8" />
+                      <rect x="36" y="16" width="12" height="10" rx="1.5" fill="#1e242b" stroke="#10b981" stroke-width="0.75" />
+                      <circle cx="42" cy="21" r="1.5" fill="#10b981" />
+                      <rect x="54" y="16" width="12" height="10" rx="1.5" fill="#1e242b" stroke="#10b981" stroke-width="0.75" />
+                      <circle cx="60" cy="21" r="1.5" fill="#10b981" />
+                    </g>
+
+                    <!-- Dual 10G/40G SFP+ Optical Uplink Cages -->
+                    <rect x="194" y="64" width="28" height="32" rx="3" fill="#1a1e24" stroke="#e6cd99" stroke-width="1" />
+                    <text x="208" y="83" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="6.5" fill="#e6cd99">SFP+ 1</text>
+                    <rect x="232" y="64" width="28" height="32" rx="3" fill="#1a1e24" stroke="#10b981" stroke-width="1" />
+                    <text x="246" y="83" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="6.5" fill="#10b981">SFP+ 2</text>
+
+                    <!-- High-Speed Optical Fiber Transmission Lines -->
+                    <path d="M 20 134 C 80 134, 120 120, 208 96" stroke="url(#fiberGlowGrad)" stroke-width="1.5" fill="none" />
+                    <path d="M 300 134 C 260 134, 255 120, 246 96" stroke="rgba(16, 185, 129, 0.7)" stroke-width="1.5" fill="none" />
+
+                    <!-- Backbone Labels -->
+                    <text x="160" y="18" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" font-weight="600" fill="#e6cd99" letter-spacing="0.08em">ROUTING &amp; SWITCHING</text>
+                    <text x="160" y="132" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="7" fill="rgba(255,255,255,0.5)">10G Fiber Backbone &bull; Certified Cat6</text>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Card Copy -->
+              <div>
+                <h3 class="atlas-card-title font-cinzel text-lg sm:text-xl font-bold text-white mb-2">
+                  <span class="italic text-gold">Structured</span> Fiber, Routing &amp; Switching
+                </h3>
+                <p class="atlas-card-desc font-lora text-sm text-white/70 leading-relaxed">
+                  Turnkey fiber backbones, certified Cat6 cabling, server racks, and enterprise Routing &amp; Switching backbones.
+                </p>
+              </div>
+
+              <!-- 3 Clean Numbered Points -->
+              <ul class="atlas-points-list space-y-2.5 pt-1">
+                <li class="atlas-point-item flex items-start gap-2.5">
+                  <span class="atlas-point-num font-mono text-xs text-gold shrink-0">01.</span>
+                  <span class="atlas-point-text font-lora text-xs sm:text-sm text-white/80">High-speed 10G and 40G optical fiber backbones connecting floors and data rooms.</span>
+                </li>
+                <li class="atlas-point-item flex items-start gap-2.5">
+                  <span class="atlas-point-num font-mono text-xs text-gold shrink-0">02.</span>
+                  <span class="atlas-point-text font-lora text-xs sm:text-sm text-white/80">Certified structured Cat6 copper cabling with labeled patch panels and racks.</span>
+                </li>
+                <li class="atlas-point-item flex items-start gap-2.5">
+                  <span class="atlas-point-num font-mono text-xs text-gold shrink-0">03.</span>
+                  <span class="atlas-point-text font-lora text-xs sm:text-sm text-white/80">Enterprise managed core routing and PoE+ switching with redundant power.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="pt-3 border-t border-white/[0.08] flex items-center justify-between">
+              <a href="connect.html?topic=cabling-quote" class="atlas-card-btn font-mono text-[11px] uppercase tracking-wider text-white/80 hover:text-white transition-colors">
+                CABLING DETAILS &rarr;
+              </a>
+              <span class="font-mono text-[10px] text-gold bg-gold/10 px-2 py-0.5 rounded border border-gold/20">Certified 10G/40G</span>
+            </div>
+          </article>
+
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          <!-- Left: 3 Feature Bento Cards -->
-          <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div class="glisse-glass rounded-[24px] p-6 bg-[#0a0a0f]/90 border border-white/10 hover:border-gold/30 transition-colors duration-200 space-y-3">
-              <h3 class="font-cinzel text-lg font-bold text-white">Full-Campus Wi-Fi 6 Mesh</h3>
-              <p class="text-sm text-white/70 font-lora leading-relaxed">
-                Ceiling access points engineered for zero-deadzone 802.11ax roaming so voice and video calls stay crystal clear while walking through the building.
-              </p>
-              <div class="pt-2 text-xs font-mono text-emerald-400 border-t border-white/10 flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                Fast 802.11k/v/r seamless roaming handoffs.
+        <!-- Interactive Enterprise Data Topology Simulator with Signature Glass Pill Slider -->
+        <div class="atlas-card glisse-glass rounded-[24px] p-6 sm:p-8 bg-[#09090e]/95 border border-white/15 shadow-2xl relative overflow-hidden">
+          <div class="glisse-glass-sheen absolute inset-x-0 top-0 h-28 pointer-events-none"></div>
+
+          <!-- Top Controls & Signature Glass Pill Slider Component -->
+          <div class="relative z-10 border-b border-white/10 pb-5 mb-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="font-cinzel text-base sm:text-lg font-bold text-white">
+                  Interactive Topology Blueprint
+                </span>
+                <span class="font-mono text-[11px] text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20 flex items-center gap-1.5 ml-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                  Packet tracer active
+                </span>
               </div>
+              <p class="font-lora text-xs sm:text-sm text-white/60">
+                Explore real-time data flow simulations tailored for institutional and enterprise scales.
+              </p>
             </div>
 
-            <div class="glisse-glass rounded-[24px] p-6 bg-[#0a0a0f]/90 border border-white/10 hover:border-gold/30 transition-colors duration-200 space-y-3">
-              <h3 class="font-cinzel text-lg font-bold text-white">CCTV &amp; AI Surveillance</h3>
-              <p class="text-sm text-white/70 font-lora leading-relaxed">
-                High-definition optical 4K CCTV surveillance cameras with night vision, AI motion detection alerts, and encrypted on-premise NVR storage vault.
-              </p>
-              <div class="pt-2 text-xs font-mono text-cyan-400 border-t border-white/10 flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
-                Local encrypted 30-day continuous recording.
-              </div>
-            </div>
+            <!-- Signature Glass Pill Slider Component -->
+            <nav
+              class="segmented-control relative flex items-center p-[4px] rounded-[96px] bg-[#0a0a0a]/90 border border-white/10 backdrop-blur-[16px] shadow-inner w-full md:w-auto md:min-w-[440px] box-border"
+              aria-label="Network facility scale selector"
+            >
+              <span class="nav-highlight"></span>
+              <button
+                type="button"
+                data-topo-scale="studio"
+                class="topo-scale-btn nav-item active relative z-10 py-1.5 px-3 rounded-[96px] font-mono text-xs font-semibold text-center transition-colors duration-300 text-white flex-1 whitespace-nowrap cursor-pointer hover:text-white"
+              >
+                Studio (10 to 30 seats)
+              </button>
+              <button
+                type="button"
+                data-topo-scale="enterprise"
+                class="topo-scale-btn nav-item relative z-10 py-1.5 px-3 rounded-[96px] font-mono text-xs font-semibold text-center transition-colors duration-300 text-white/60 hover:text-white flex-1 whitespace-nowrap cursor-pointer"
+              >
+                Enterprise (50 to 150)
+              </button>
+              <button
+                type="button"
+                data-topo-scale="datacenter"
+                class="topo-scale-btn nav-item relative z-10 py-1.5 px-3 rounded-[96px] font-mono text-xs font-semibold text-center transition-colors duration-300 text-white/60 hover:text-white flex-1 whitespace-nowrap cursor-pointer"
+              >
+                AI R&amp;D Center
+              </button>
+            </nav>
+          </div>
 
-            <div class="glisse-glass rounded-[24px] p-6 bg-[#0a0a0f]/90 border border-white/10 hover:border-gold/30 transition-colors duration-200 space-y-3 sm:col-span-2">
-              <h3 class="font-cinzel text-lg font-bold text-white">Structured Fiber/Cat6 Cabling, Routing &amp; Switching</h3>
-              <p class="text-sm text-white/70 font-lora leading-relaxed">
-                Certified structured fiber optic and Cat6 copper cabling, server room patch panels, cable trays, and enterprise-grade core routing and switching hardware backbones with redundant power supplies.
-              </p>
-              <div class="pt-2 flex flex-wrap gap-4 text-xs font-mono text-white/60 border-t border-white/10">
-                <span>Routing and switching backbones</span>
-                <span>Structured fiber and Cat6 cabling</span>
-                <span>Certified cable termination</span>
-              </div>
+          <!-- Interactive Topology Canvas -->
+          <div class="relative z-10 rounded-2xl bg-black/80 border border-white/10 aspect-[21/9] min-h-[260px] sm:min-h-[300px] overflow-hidden flex items-center justify-center">
+            <canvas id="topologyCanvas" class="w-full h-full block cursor-crosshair touch-none"></canvas>
+            <div id="topoHoverBadge" class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded bg-black/85 border border-white/15 font-mono text-xs text-white/80 pointer-events-none backdrop-blur-md">
+              Click or hover any network node
             </div>
           </div>
 
-          <!-- Right: Interactive Enterprise Data Topology Simulator -->
-          <div class="lg:col-span-6">
-            <div class="glisse-glass rounded-[28px] p-6 sm:p-7 bg-[#09090e]/95 border border-white/15 h-full flex flex-col justify-between space-y-5 shadow-2xl relative overflow-hidden">
-              <div class="glisse-glass-sheen absolute inset-x-0 top-0 h-28 pointer-events-none"></div>
-
-              <!-- Top Controls & Active Tier Selector -->
-              <div class="relative z-10 border-b border-white/10 pb-4">
-                <div class="flex items-center justify-between gap-2 mb-3">
-                  <span class="font-mono text-xs text-gold uppercase tracking-wider font-semibold">
-                    Architecture Blueprint: Live Topology
-                  </span>
-                  <span class="font-mono text-xs text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
-                    Packet tracer active
-                  </span>
-                </div>
-
-                <!-- 3 Facility Scale Tabs -->
-                <div class="grid grid-cols-3 gap-1.5 p-1 bg-black/60 rounded-xl border border-white/10">
-                  <button
-                    type="button"
-                    data-topo-scale="studio"
-                    class="topo-scale-btn active-tab py-1.5 px-2 rounded-lg font-mono text-xs font-semibold text-center transition-colors duration-200 bg-gold text-black shadow-sm"
-                  >
-                    Studio (10 to 30 seats)
-                  </button>
-                  <button
-                    type="button"
-                    data-topo-scale="enterprise"
-                    class="topo-scale-btn py-1.5 px-2 rounded-lg font-mono text-xs font-semibold text-center transition-colors duration-200 text-white/60 hover:text-white"
-                  >
-                    Enterprise (50 to 150)
-                  </button>
-                  <button
-                    type="button"
-                    data-topo-scale="datacenter"
-                    class="topo-scale-btn py-1.5 px-2 rounded-lg font-mono text-xs font-semibold text-center transition-colors duration-200 text-white/60 hover:text-white"
-                  >
-                    AI R&amp;D Center
-                  </button>
-                </div>
+          <!-- Live Telemetry Readout & Bill of Materials -->
+          <div class="relative z-10 space-y-3 pt-4">
+            <div class="grid grid-cols-3 gap-3 text-center">
+              <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10">
+                <span class="font-mono text-xs text-white/40 block mb-0.5">Bandwidth</span>
+                <span id="topoBandwidth" class="font-mono text-xs sm:text-sm font-bold text-gold">10 Gbps Fiber</span>
               </div>
-
-              <!-- Interactive Topology Canvas -->
-              <div class="relative z-10 rounded-2xl bg-black/80 border border-white/10 aspect-[16/10] overflow-hidden flex items-center justify-center">
-                <canvas id="topologyCanvas" class="w-full h-full block cursor-crosshair touch-none"></canvas>
-                <div id="topoHoverBadge" class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded bg-black/85 border border-white/15 font-mono text-xs text-white/80 pointer-events-none backdrop-blur-md">
-                  Click or hover any network node
-                </div>
+              <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10">
+                <span class="font-mono text-xs text-white/40 block mb-0.5">Latency</span>
+                <span id="topoLatency" class="font-mono text-xs sm:text-sm font-bold text-emerald-400">&lt; 0.4 ms</span>
               </div>
+              <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10">
+                <span class="font-mono text-xs text-white/40 block mb-0.5">Sovereignty</span>
+                <span id="topoSovereignty" class="font-mono text-xs sm:text-sm font-bold text-white">100% On-Premise</span>
+              </div>
+            </div>
 
-              <!-- Live Telemetry Readout & Bill of Materials -->
-              <div class="relative z-10 space-y-3 pt-2">
-                <div class="grid grid-cols-3 gap-2 text-center">
-                  <div class="p-2.5 rounded-xl bg-white/[0.03] border border-white/10">
-                    <span class="font-mono text-xs text-white/40 block">Bandwidth</span>
-                    <span id="topoBandwidth" class="font-mono text-xs sm:text-sm font-bold text-gold">10 Gbps Fiber</span>
-                  </div>
-                  <div class="p-2.5 rounded-xl bg-white/[0.03] border border-white/10">
-                    <span class="font-mono text-xs text-white/40 block">Latency</span>
-                    <span id="topoLatency" class="font-mono text-xs sm:text-sm font-bold text-emerald-400">&lt; 0.4 ms</span>
-                  </div>
-                  <div class="p-2.5 rounded-xl bg-white/[0.03] border border-white/10">
-                    <span class="font-mono text-xs text-white/40 block">Sovereignty</span>
-                    <span id="topoSovereignty" class="font-mono text-xs sm:text-sm font-bold text-white">100% On-Premise</span>
-                  </div>
-                </div>
-
-                <div id="topoBOMSummary" class="p-3 rounded-xl bg-white/[0.02] border border-white/10 font-mono text-xs text-white/70 leading-relaxed flex items-center justify-between">
-                  <div>
-                    <span class="text-gold font-bold block mb-0.5">Deployment Hardware Specification</span>
-                    <span id="topoHardwareList">12x Dual-Monitor Workstations &bull; 24-Port 10G SFP+ Switch &bull; 48TB Mirrored NAS &bull; 4x Wi-Fi 6 APs</span>
-                  </div>
+            <div id="topoBOMSummary" class="p-3.5 rounded-xl bg-white/[0.02] border border-white/10 font-mono text-xs text-white/70 leading-relaxed flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <span class="text-gold font-bold block mb-0.5">Deployment Hardware Specification</span>
+                <span id="topoHardwareList">12x Dual-Monitor Workstations &bull; 24-Port 10G SFP+ Switch &bull; 48TB Mirrored NAS &bull; 4x Wi-Fi 6 APs</span>
+              </div>
+              <span class="text-white/40 text-xs shrink-0">Turnkey on-site</span>
+            </div>
+          </div>
+        </div>
                   <span class="text-white/40 text-xs shrink-0 ml-3">Turnkey on-site</span>
                 </div>
               </div>

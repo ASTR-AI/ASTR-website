@@ -2093,15 +2093,61 @@ export function initTopologySimulator() {
     { passive: true }
   );
 
+  // Glass Pill Slider Component Support
+  const topoSegmented = document.querySelector(
+    '#networking-surveillance .segmented-control'
+  );
+  const topoSlider = topoSegmented
+    ? topoSegmented.querySelector('.nav-highlight')
+    : null;
+  let topoAnimTimeout = null;
+
+  function moveTopoSlider(tab) {
+    if (!topoSlider || !tab) return;
+    const currentLeft = parseFloat(topoSlider.style.left) || 0;
+    const targetLeft = tab.offsetLeft;
+
+    if (currentLeft !== 0 && Math.abs(currentLeft - targetLeft) > 5) {
+      const direction =
+        targetLeft > currentLeft ? 'moving-right' : 'moving-left';
+      if (topoAnimTimeout) clearTimeout(topoAnimTimeout);
+      topoSlider.classList.remove('moving-left', 'moving-right', 'pulse');
+      void topoSlider.offsetWidth; // trigger reflow
+      topoSlider.classList.add(direction, 'pulse');
+      topoAnimTimeout = setTimeout(() => {
+        topoSlider.classList.remove('moving-left', 'moving-right', 'pulse');
+      }, 900);
+    }
+    topoSlider.style.width = `${tab.offsetWidth}px`;
+    topoSlider.style.left = `${tab.offsetLeft}px`;
+  }
+
+  // Initial slider alignment
+  const initialActiveBtn = topoSegmented
+    ? topoSegmented.querySelector('.topo-scale-btn.active')
+    : null;
+  if (initialActiveBtn) {
+    setTimeout(() => moveTopoSlider(initialActiveBtn), 60);
+  }
+
+  window.addEventListener('resize', () => {
+    const curActive = topoSegmented
+      ? topoSegmented.querySelector('.topo-scale-btn.active')
+      : null;
+    if (curActive) moveTopoSlider(curActive);
+  });
+
   // Scale Tab Click Switcher
   scaleBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       scaleBtns.forEach((b) => {
-        b.className =
-          'topo-scale-btn py-1.5 px-2 rounded-lg font-mono text-xs font-semibold text-center transition-colors duration-200 text-white/60 hover:text-white';
+        b.classList.remove('active', 'text-white');
+        b.classList.add('text-white/60');
       });
-      btn.className =
-        'topo-scale-btn active-tab py-1.5 px-2 rounded-lg font-mono text-xs font-semibold text-center transition-colors duration-200 bg-gold text-black shadow-sm';
+      btn.classList.add('active', 'text-white');
+      btn.classList.remove('text-white/60');
+
+      moveTopoSlider(btn);
 
       const scale = btn.getAttribute('data-topo-scale');
       currentTier = scale;
